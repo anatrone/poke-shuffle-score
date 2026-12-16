@@ -1,0 +1,6277 @@
+{
+ "version": 1,
+ "species": {
+  "abra": {
+   "name": "Abra",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 2,
+   "printed_count": 2,
+   "types": [
+    "psiquico"
+   ],
+   "scoring": null
+  },
+  "aerodactyl": {
+   "name": "Aerodactyl",
+   "kind": "pokemon",
+   "expansion": "promo",
+   "cost": 1,
+   "printed_count": 1,
+   "types": [
+    "voador"
+   ],
+   "text": "3",
+   "scoring": {
+    "type": "fixed",
+    "points": 3
+   }
+  },
+  "arena_fogo": {
+   "name": "Arena de batalha de Fogo",
+   "kind": "arena",
+   "expansion": "hoenn",
+   "cost": 2,
+   "printed_count": 4,
+   "arena": "fogo",
+   "scoring": null
+  },
+  "arena_planta": {
+   "name": "Arena de batalha de Planta",
+   "kind": "arena",
+   "expansion": "hoenn",
+   "cost": 2,
+   "printed_count": 4,
+   "arena": "planta",
+   "scoring": null
+  },
+  "arena_veneno": {
+   "name": "Arena de batalha de Veneno",
+   "kind": "arena",
+   "expansion": "hoenn",
+   "cost": 2,
+   "printed_count": 4,
+   "arena": "veneno",
+   "scoring": null
+  },
+  "articuno_galar": {
+   "name": "Articuno Galar",
+   "kind": "pokemon",
+   "expansion": "sinnoh",
+   "cost": 2,
+   "printed_count": 1,
+   "types": [
+    "voador"
+   ],
+   "text": "1 x inseto, água",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:inseto",
+     "type:agua"
+    ],
+    "points": 1
+   }
+  },
+  "azalea": {
+   "name": "Ginásio de Azalea",
+   "kind": "gym",
+   "expansion": "johto",
+   "cost": 2,
+   "printed_count": 7,
+   "gym": "azalea",
+   "text": "1 x J (cartas da Liga Johto)",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "expansion:johto"
+    ],
+    "points": 1
+   }
+  },
+  "beautifly": {
+   "name": "Beautifly",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 0,
+   "printed_count": 4,
+   "types": [
+    "venenoso",
+    "inseto"
+   ],
+   "text": "venenoso diferentes tabela",
+   "scoring": {
+    "type": "distinct_set_table",
+    "of": [
+     "type:venenoso"
+    ],
+    "table": [
+     0,
+     3,
+     6,
+     12,
+     20,
+     35,
+     55
+    ]
+   }
+  },
+  "bellossom": {
+   "name": "Bellossom",
+   "kind": "pokemon",
+   "expansion": "johto",
+   "cost": 0,
+   "printed_count": 3,
+   "types": [
+    "planta"
+   ],
+   "text": "3 x venenoso",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:venenoso"
+    ],
+    "points": 3
+   }
+  },
+  "bellsprout": {
+   "name": "Bellsprout",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 0,
+   "printed_count": 3,
+   "types": [
+    "planta"
+   ],
+   "text": "10 se ao menos 8 Ginásios diferentes",
+   "scoring": {
+    "type": "distinct_at_least",
+    "of": [
+     "gyms"
+    ],
+    "n": 8,
+    "base": 0,
+    "points": 10
+   }
+  },
+  "bulbasaur": {
+   "name": "Bulbasaur",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 0,
+   "printed_count": 3,
+   "types": [
+    "planta"
+   ],
+   "text": "2 x planta",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:planta"
+    ],
+    "points": 2
+   }
+  },
+  "bulbassauro_apaixonado": {
+   "name": "Bulbassauro apaixonado",
+   "kind": "pokemon",
+   "expansion": "promo",
+   "cost": 1,
+   "printed_count": 1,
+   "types": [
+    "planta"
+   ],
+   "text": "2",
+   "scoring": {
+    "type": "fixed",
+    "points": 2
+   }
+  },
+  "butterfree": {
+   "name": "Butterfree",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 0,
+   "printed_count": 4,
+   "types": [
+    "venenoso",
+    "inseto"
+   ],
+   "text": "venenoso diferentes 0,3,6,12,20,35,55",
+   "scoring": {
+    "type": "distinct_set_table",
+    "of": [
+     "type:venenoso"
+    ],
+    "table": [
+     0,
+     3,
+     6,
+     12,
+     20,
+     35,
+     55
+    ]
+   }
+  },
+  "caterpie": {
+   "name": "Caterpie",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 1,
+   "printed_count": 4,
+   "types": [
+    "inseto"
+   ],
+   "text": "Não pontua; o Ginásio em que está conta como um adicional do mesmo tipo",
+   "scoring": null,
+   "host_gym_counts_double": true
+  },
+  "celadon": {
+   "name": "Ginásio de Celadon",
+   "kind": "gym",
+   "expansion": "kanto",
+   "cost": 2,
+   "printed_count": 6,
+   "gym": "celadon",
+   "text": "1 x Ginásio",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "gyms"
+    ],
+    "points": 1
+   }
+  },
+  "celebi": {
+   "name": "Celebi",
+   "kind": "pokemon",
+   "expansion": "sinnoh",
+   "cost": 0,
+   "printed_count": 1,
+   "types": [
+    "planta"
+   ],
+   "text": "Este Ginásio é considerado uma Pokédex; 1 x planta",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:planta"
+    ],
+    "points": 1
+   },
+   "gym_counts_as_pokedex": true
+  },
+  "celebi_promo": {
+   "name": "Celebi",
+   "kind": "pokemon",
+   "expansion": "promo",
+   "cost": 0,
+   "printed_count": 1,
+   "types": [
+    "planta"
+   ],
+   "text": "0 pontos para este Ginásio; 1 x planta",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:planta"
+    ],
+    "points": 1
+   },
+   "host_gym_scores_zero": true
+  },
+  "cerulean": {
+   "name": "Ginásio de Cerulean",
+   "kind": "gym",
+   "expansion": "kanto",
+   "cost": 2,
+   "printed_count": 7,
+   "gym": "cerulean",
+   "text": "5",
+   "scoring": {
+    "type": "fixed",
+    "points": 5
+   }
+  },
+  "charizard": {
+   "name": "Charizard",
+   "kind": "pokemon",
+   "expansion": "promo",
+   "cost": 2,
+   "printed_count": 1,
+   "types": [
+    "voador"
+   ],
+   "text": "7 se este Ginásio não tiver fogo, elétrico",
+   "scoring": {
+    "type": "host_lacks",
+    "of": [
+     "type:fogo",
+     "type:eletrico"
+    ],
+    "points": 7
+   }
+  },
+  "charmander": {
+   "name": "Charmander",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 1,
+   "printed_count": 3,
+   "types": [
+    "fogo"
+   ],
+   "scoring": {
+    "type": "distinct_at_least",
+    "of": [
+     "type:fogo"
+    ],
+    "n": 3,
+    "base": 0,
+    "points": 5
+   }
+  },
+  "charmander_promo": {
+   "name": "Charmander",
+   "kind": "pokemon",
+   "expansion": "promo",
+   "cost": 1,
+   "printed_count": 1,
+   "types": [
+    "terrestre"
+   ],
+   "text": "Diglett 1..5 → 0,3,6,12,20",
+   "scoring": {
+    "type": "count_table",
+    "of": [
+     "name:Diglett"
+    ],
+    "table": [
+     0,
+     3,
+     6,
+     12,
+     20
+    ]
+   }
+  },
+  "chikorita": {
+   "name": "Chikorita",
+   "kind": "pokemon",
+   "expansion": "johto",
+   "cost": 1,
+   "printed_count": 2,
+   "types": [
+    "planta"
+   ],
+   "text": "3",
+   "scoring": {
+    "type": "fixed",
+    "points": 3
+   }
+  },
+  "cinnabar": {
+   "name": "Ginásio de Cinnabar",
+   "kind": "gym",
+   "expansion": "kanto",
+   "cost": 0,
+   "printed_count": 10,
+   "gym": "cinnabar",
+   "text": "1",
+   "scoring": {
+    "type": "fixed",
+    "points": 1
+   }
+  },
+  "clefairy": {
+   "name": "Clefairy",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 1,
+   "printed_count": 3,
+   "types": [
+    "terrestre"
+   ],
+   "text": "2 x venenoso",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:venenoso"
+    ],
+    "points": 2
+   }
+  },
+  "corsola_galar": {
+   "name": "Corsola Galar",
+   "kind": "pokemon",
+   "expansion": "promo",
+   "cost": 3,
+   "printed_count": 1,
+   "types": [
+    "fantasma",
+    "agua"
+   ],
+   "text": "1 x terrestre, água, voador, elétrico, sombrio",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:terrestre",
+     "type:agua",
+     "type:voador",
+     "type:eletrico",
+     "type:sombrio"
+    ],
+    "points": 1
+   }
+  },
+  "cubone": {
+   "name": "Cubone",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 1,
+   "printed_count": 5,
+   "types": [
+    "terrestre"
+   ],
+   "text": "5 por Ginásio totalmente ocupado",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "full_gym"
+    ],
+    "points": 5
+   }
+  },
+  "cyndaquil": {
+   "name": "Cyndaquil",
+   "kind": "pokemon",
+   "expansion": "johto",
+   "cost": 1,
+   "printed_count": 3,
+   "types": [
+    "fogo"
+   ],
+   "scoring": {
+    "type": "distinct_at_least",
+    "of": [
+     "type:fogo"
+    ],
+    "n": 3,
+    "base": 0,
+    "points": 5
+   }
+  },
+  "dewpider": {
+   "name": "Dewpider",
+   "kind": "pokemon",
+   "expansion": "promo",
+   "cost": 1,
+   "printed_count": 1,
+   "types": [
+    "inseto"
+   ],
+   "text": "2 por carta na parte debaixo de um Ginásio",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "slot:bottom"
+    ],
+    "points": 2
+   }
+  },
+  "diglett": {
+   "name": "Diglett",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 0,
+   "printed_count": 11,
+   "types": [
+    "terrestre"
+   ],
+   "text": "Qualquer número de Diglett no espaço; 1 x Diglett",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "name:Diglett"
+    ],
+    "points": 1
+   },
+   "allows_stack": "name:Diglett"
+  },
+  "diglett_alola": {
+   "name": "Diglett Alola",
+   "kind": "pokemon",
+   "expansion": "johto",
+   "cost": 0,
+   "printed_count": 3,
+   "types": [
+    "terrestre"
+   ],
+   "text": "Conta como Diglett comum; 1 x Diglett",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "name:Diglett"
+    ],
+    "points": 1
+   },
+   "counts_as": "Diglett"
+  },
+  "ditto": {
+   "name": "Ditto",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 1,
+   "printed_count": 4,
+   "types": [
+    "terrestre"
+   ],
+   "scoring": null
+  },
+  "dugtrio_alola": {
+   "name": "Dugtrio Alola",
+   "kind": "pokemon",
+   "expansion": "promo",
+   "cost": 0,
+   "printed_count": 1,
+   "types": [
+    "terrestre"
+   ],
+   "text": "Conta como Diglett; qualquer número de Digletts no espaço; 1 x Diglett",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "name:Diglett"
+    ],
+    "points": 1
+   },
+   "counts_as": "Diglett",
+   "allows_stack": "name:Diglett"
+  },
+  "durant": {
+   "name": "Durant",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 1,
+   "printed_count": 3,
+   "types": [
+    "inseto"
+   ],
+   "text": "2 por carta na parte debaixo de um Ginásio",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "slot:bottom"
+    ],
+    "points": 2
+   }
+  },
+  "dustox": {
+   "name": "Dustox",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 0,
+   "printed_count": 4,
+   "types": [
+    "venenoso",
+    "inseto"
+   ],
+   "text": "venenoso diferentes tabela",
+   "scoring": {
+    "type": "distinct_set_table",
+    "of": [
+     "type:venenoso"
+    ],
+    "table": [
+     0,
+     3,
+     6,
+     12,
+     20,
+     35,
+     55
+    ]
+   }
+  },
+  "eevee": {
+   "name": "Eevee",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 2,
+   "printed_count": 5,
+   "types": [
+    "terrestre"
+   ],
+   "text": "2 x Diglett",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "name:Diglett"
+    ],
+    "points": 2
+   }
+  },
+  "electabuzz": {
+   "name": "Electabuzz",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 2,
+   "printed_count": 5,
+   "types": [
+    "eletrico",
+    "normal"
+   ],
+   "text": "1 x Ginásio, planta",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "gyms",
+     "type:planta"
+    ],
+    "points": 1
+   }
+  },
+  "electabuzz_promo": {
+   "name": "Electabuzz",
+   "kind": "pokemon",
+   "expansion": "promo",
+   "cost": 2,
+   "printed_count": 1,
+   "types": [
+    "eletrico",
+    "normal"
+   ],
+   "scoring": {
+    "type": "per",
+    "of": [
+     "gyms",
+     "type:planta"
+    ],
+    "points": 1
+   }
+  },
+  "electrike": {
+   "name": "Electrike",
+   "kind": "pokemon",
+   "expansion": "hoenn",
+   "cost": 3,
+   "printed_count": 3,
+   "types": [
+    "eletrico"
+   ],
+   "text": "2 x Park Ball, Safari Ball",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "ball:park",
+     "ball:safari"
+    ],
+    "points": 2
+   }
+  },
+  "eterna": {
+   "name": "Ginásio de Eterna",
+   "kind": "gym",
+   "expansion": "promo",
+   "cost": 2,
+   "printed_count": 1,
+   "gym": "eterna",
+   "text": "1 x planta, Arena",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:planta",
+     "arena"
+    ],
+    "points": 1
+   }
+  },
+  "exeggcute": {
+   "name": "Exeggcute",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 2,
+   "printed_count": 2,
+   "types": [
+    "psiquico"
+   ],
+   "scoring": null
+  },
+  "farfetch_d": {
+   "name": "Farfetch'd",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 1,
+   "printed_count": 4,
+   "types": [
+    "voador"
+   ],
+   "text": "3",
+   "scoring": {
+    "type": "fixed",
+    "points": 3
+   }
+  },
+  "fuchsia": {
+   "name": "Ginásio de Fuchsia",
+   "kind": "gym",
+   "expansion": "kanto",
+   "cost": 1,
+   "printed_count": 10,
+   "gym": "fuchsia",
+   "text": "5 se tiver ao menos 4 Fuchsia",
+   "scoring": {
+    "type": "count_at_least",
+    "of": [
+     "gym:fuchsia"
+    ],
+    "n": 4,
+    "points": 5
+   }
+  },
+  "gengar": {
+   "name": "Gengar",
+   "kind": "pokemon",
+   "expansion": "promo",
+   "cost": 1,
+   "printed_count": 1,
+   "types": [
+    "fantasma",
+    "voador"
+   ],
+   "text": "1 x voador",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:voador"
+    ],
+    "points": 1
+   }
+  },
+  "geodude": {
+   "name": "Geodude",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 0,
+   "printed_count": 4,
+   "types": [
+    "terrestre"
+   ],
+   "text": "5 se estiver no Ginásio de Pewter",
+   "scoring": {
+    "type": "on_host",
+    "of": [
+     "gym:pewter"
+    ],
+    "points": 5
+   }
+  },
+  "gigantamax_eevee": {
+   "name": "Gigantamax Eevee",
+   "kind": "pokemon",
+   "expansion": "sinnoh",
+   "cost": 2,
+   "printed_count": 1,
+   "types": [
+    "terrestre"
+   ],
+   "text": "2 x Diglett",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "name:Diglett"
+    ],
+    "points": 2
+   }
+  },
+  "gigantamax_lapras": {
+   "name": "Gigantamax Lapras",
+   "kind": "pokemon",
+   "expansion": "sinnoh",
+   "cost": 1,
+   "printed_count": 1,
+   "types": [
+    "agua"
+   ],
+   "text": "Lapras tabela 5/15/25",
+   "scoring": {
+    "type": "set_table",
+    "of": [
+     "name:Lapras"
+    ],
+    "table": [
+     5,
+     15,
+     25
+    ]
+   },
+   "counts_as": "Lapras"
+  },
+  "goldenrod": {
+   "name": "Ginásio de Goldenrod",
+   "kind": "gym",
+   "expansion": "johto",
+   "cost": 1,
+   "printed_count": 7,
+   "gym": "goldenrod",
+   "text": "3",
+   "scoring": {
+    "type": "fixed",
+    "points": 3
+   }
+  },
+  "growlithe": {
+   "name": "Growlithe",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 1,
+   "printed_count": 3,
+   "types": [
+    "fogo"
+   ],
+   "scoring": {
+    "type": "distinct_at_least",
+    "of": [
+     "type:fogo"
+    ],
+    "n": 3,
+    "base": 0,
+    "points": 5
+   }
+  },
+  "gyarados": {
+   "name": "Gyarados",
+   "kind": "pokemon",
+   "expansion": "promo",
+   "cost": 1,
+   "printed_count": 1,
+   "types": [
+    "voador"
+   ],
+   "text": "1 x inseto, água",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:inseto",
+     "type:agua"
+    ],
+    "points": 1
+   }
+  },
+  "heracross": {
+   "name": "Heracross",
+   "kind": "pokemon",
+   "expansion": "hoenn",
+   "cost": 1,
+   "printed_count": 3,
+   "types": [
+    "inseto"
+   ],
+   "text": "1 x planta",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:planta"
+    ],
+    "points": 1
+   }
+  },
+  "ho_oh": {
+   "name": "Ho-Oh",
+   "kind": "pokemon",
+   "expansion": "johto",
+   "cost": 1,
+   "printed_count": 3,
+   "types": [
+    "voador"
+   ],
+   "text": "1 x terrestre + 1 x água",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:terrestre",
+     "type:agua"
+    ],
+    "points": 1
+   }
+  },
+  "hoothoot": {
+   "name": "Hoothoot",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 2,
+   "printed_count": 4,
+   "types": [
+    "voador"
+   ],
+   "text": "5",
+   "scoring": {
+    "type": "fixed",
+    "points": 5
+   }
+  },
+  "hoppip": {
+   "name": "Hoppip",
+   "kind": "pokemon",
+   "expansion": "johto",
+   "cost": 1,
+   "printed_count": 4,
+   "types": [
+    "voador"
+   ],
+   "text": "1 x planta",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:planta"
+    ],
+    "points": 1
+   }
+  },
+  "illumise": {
+   "name": "Illumise",
+   "kind": "pokemon",
+   "expansion": "sinnoh",
+   "cost": 0,
+   "printed_count": 1,
+   "types": [
+    "inseto"
+   ],
+   "text": "conta como Volbeat; tabela Volbeat",
+   "scoring": {
+    "type": "set_table",
+    "of": [
+     "name:Volbeat"
+    ],
+    "table": [
+     0,
+     10,
+     15,
+     20
+    ]
+   },
+   "counts_as": "Volbeat"
+  },
+  "jigglypuff": {
+   "name": "Jigglypuff",
+   "kind": "pokemon",
+   "expansion": "sinnoh",
+   "cost": 1,
+   "printed_count": 1,
+   "types": [
+    "terrestre"
+   ],
+   "text": "1 x Ginásio",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "gyms"
+    ],
+    "points": 1
+   }
+  },
+  "jumpluff": {
+   "name": "Jumpluff",
+   "kind": "pokemon",
+   "expansion": "johto",
+   "cost": 1,
+   "printed_count": 2,
+   "types": [
+    "planta"
+   ],
+   "text": "2 por voador diferente",
+   "scoring": {
+    "type": "per_distinct",
+    "of": [
+     "type:voador"
+    ],
+    "points": 2
+   }
+  },
+  "jynx": {
+   "name": "Jynx",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 2,
+   "printed_count": 2,
+   "types": [
+    "psiquico"
+   ],
+   "scoring": null
+  },
+  "kangaskhan": {
+   "name": "Kangaskhan",
+   "kind": "pokemon",
+   "expansion": "promo",
+   "cost": 1,
+   "printed_count": 1,
+   "types": [
+    "terrestre"
+   ],
+   "text": "5",
+   "scoring": {
+    "type": "fixed",
+    "points": 5
+   }
+  },
+  "lapras": {
+   "name": "Lapras",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 1,
+   "printed_count": 3,
+   "types": [
+    "agua"
+   ],
+   "text": "Lapras 1/2/3 → 5/15/25",
+   "scoring": {
+    "type": "set_table",
+    "of": [
+     "name:Lapras"
+    ],
+    "table": [
+     5,
+     15,
+     25
+    ]
+   }
+  },
+  "lavaridge": {
+   "name": "Ginásio de Lavaridge",
+   "kind": "gym",
+   "expansion": "sinnoh",
+   "cost": 0,
+   "printed_count": 1,
+   "gym": "lavaridge",
+   "text": "1",
+   "scoring": {
+    "type": "fixed",
+    "points": 1
+   }
+  },
+  "ledyba": {
+   "name": "Ledyba",
+   "kind": "pokemon",
+   "expansion": "johto",
+   "cost": 0,
+   "printed_count": 4,
+   "types": [
+    "venenoso",
+    "inseto"
+   ],
+   "scoring": {
+    "type": "distinct_set_table",
+    "of": [
+     "type:venenoso"
+    ],
+    "table": [
+     0,
+     3,
+     6,
+     12,
+     20,
+     35,
+     55
+    ]
+   }
+  },
+  "lickitung": {
+   "name": "Lickitung",
+   "kind": "pokemon",
+   "expansion": "sinnoh",
+   "cost": 1,
+   "printed_count": 1,
+   "types": [
+    "terrestre"
+   ],
+   "text": "3 x terrestre",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:terrestre"
+    ],
+    "points": 3
+   }
+  },
+  "lugia": {
+   "name": "Lugia",
+   "kind": "pokemon",
+   "expansion": "sinnoh",
+   "cost": 1,
+   "printed_count": 1,
+   "types": [
+    "voador"
+   ],
+   "text": "1 x inseto",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:inseto"
+    ],
+    "points": 1
+   }
+  },
+  "machamp": {
+   "name": "Machamp",
+   "kind": "pokemon",
+   "expansion": "promo",
+   "cost": 2,
+   "printed_count": 1,
+   "types": [
+    "terrestre"
+   ],
+   "text": "1 por carta no seu Pokécentro",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "cave_card"
+    ],
+    "points": 1
+   }
+  },
+  "magnemite": {
+   "name": "Magnemite",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 2,
+   "printed_count": 4,
+   "types": [
+    "eletrico",
+    "normal"
+   ],
+   "text": "3 x elétrico",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:eletrico"
+    ],
+    "points": 3
+   }
+  },
+  "mankey": {
+   "name": "Mankey",
+   "kind": "pokemon",
+   "expansion": "promo",
+   "cost": 2,
+   "printed_count": 1,
+   "types": [
+    "terrestre"
+   ],
+   "text": "5 ou 15 se tiver ao menos 3 planta diferentes",
+   "scoring": {
+    "type": "distinct_at_least",
+    "of": [
+     "type:planta"
+    ],
+    "n": 3,
+    "base": 5,
+    "points": 15
+   }
+  },
+  "mareep": {
+   "name": "Mareep",
+   "kind": "pokemon",
+   "expansion": "johto",
+   "cost": 1,
+   "printed_count": 3,
+   "types": [
+    "eletrico"
+   ],
+   "text": "3 x cartas com a mesma Pokébola",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "ball:same_as_self"
+    ],
+    "points": 3
+   }
+  },
+  "marowak_alola": {
+   "name": "Marowak Alola",
+   "kind": "pokemon",
+   "expansion": "sinnoh",
+   "cost": 1,
+   "printed_count": 1,
+   "types": [
+    "terrestre"
+   ],
+   "text": "5",
+   "scoring": {
+    "type": "fixed",
+    "points": 5
+   }
+  },
+  "masquerain": {
+   "name": "Masquerain",
+   "kind": "pokemon",
+   "expansion": "hoenn",
+   "cost": 0,
+   "printed_count": 4,
+   "types": [
+    "venenoso",
+    "inseto"
+   ],
+   "scoring": {
+    "type": "distinct_set_table",
+    "of": [
+     "type:venenoso"
+    ],
+    "table": [
+     0,
+     3,
+     6,
+     12,
+     20,
+     35,
+     55
+    ]
+   }
+  },
+  "mauville": {
+   "name": "Ginásio de Mauville",
+   "kind": "gym",
+   "expansion": "sinnoh",
+   "cost": 1,
+   "printed_count": 1,
+   "gym": "mauville",
+   "text": "1 x elétrico",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:eletrico"
+    ],
+    "points": 1
+   }
+  },
+  "mega_ampharos": {
+   "name": "Mega Ampharos",
+   "kind": "pokemon",
+   "expansion": "promo",
+   "cost": 2,
+   "printed_count": 1,
+   "types": [
+    "eletrico"
+   ],
+   "text": "3 x elétrico",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:eletrico"
+    ],
+    "points": 3
+   }
+  },
+  "mega_manectric": {
+   "name": "Mega Manectric",
+   "kind": "pokemon",
+   "expansion": "sinnoh",
+   "cost": 3,
+   "printed_count": 1,
+   "types": [
+    "eletrico"
+   ],
+   "text": "2 x Park Ball, Safari Ball",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "ball:park",
+     "ball:safari"
+    ],
+    "points": 2
+   }
+  },
+  "mega_pidgeot": {
+   "name": "Mega Pidgeot",
+   "kind": "pokemon",
+   "expansion": "sinnoh",
+   "cost": 1,
+   "printed_count": 1,
+   "types": [
+    "voador"
+   ],
+   "text": "1 x planta",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:planta"
+    ],
+    "points": 1
+   }
+  },
+  "mew": {
+   "name": "Mew",
+   "kind": "pokemon",
+   "expansion": "promo",
+   "cost": 4,
+   "printed_count": 1,
+   "types": [
+    "dragao"
+   ],
+   "text": "1 x Pokémon",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "pokemon"
+    ],
+    "points": 1
+   }
+  },
+  "mewtwo": {
+   "name": "Mewtwo",
+   "kind": "pokemon",
+   "expansion": "promo",
+   "cost": 4,
+   "printed_count": 1,
+   "types": [
+    "dragao"
+   ],
+   "text": "? escolha uma carta de outro treinador e pontue conforme as cartas em seu campo",
+   "scoring": {
+    "type": "manual"
+   }
+  },
+  "moltres_galar": {
+   "name": "Moltres Galar",
+   "kind": "pokemon",
+   "expansion": "promo",
+   "cost": 1,
+   "printed_count": 1,
+   "types": [
+    "fogo"
+   ],
+   "scoring": {
+    "type": "distinct_at_least",
+    "of": [
+     "type:fogo"
+    ],
+    "n": 3,
+    "base": 0,
+    "points": 5
+   }
+  },
+  "mothim": {
+   "name": "Mothim",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 0,
+   "printed_count": 4,
+   "types": [
+    "venenoso",
+    "inseto"
+   ],
+   "scoring": {
+    "type": "distinct_set_table",
+    "of": [
+     "type:venenoso"
+    ],
+    "table": [
+     0,
+     3,
+     6,
+     12,
+     20,
+     35,
+     55
+    ]
+   }
+  },
+  "mr_mime": {
+   "name": "Mr. Mime",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 2,
+   "printed_count": 2,
+   "types": [
+    "terrestre"
+   ],
+   "scoring": null
+  },
+  "mudkip": {
+   "name": "Mudkip",
+   "kind": "pokemon",
+   "expansion": "hoenn",
+   "cost": 2,
+   "printed_count": 3,
+   "types": [
+    "terrestre"
+   ],
+   "text": "10 se sozinho em Ginásio/Arena",
+   "scoring": {
+    "type": "alone_on_host",
+    "points": 10
+   }
+  },
+  "murkrow": {
+   "name": "Murkrow",
+   "kind": "pokemon",
+   "expansion": "johto",
+   "cost": 1,
+   "printed_count": 3,
+   "types": [
+    "voador"
+   ],
+   "text": "1 por carta no seu Pokécentro",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "cave_card"
+    ],
+    "points": 1
+   }
+  },
+  "natu": {
+   "name": "Natu",
+   "kind": "pokemon",
+   "expansion": "johto",
+   "cost": 1,
+   "printed_count": 2,
+   "types": [
+    "voador"
+   ],
+   "text": "5",
+   "scoring": {
+    "type": "fixed",
+    "points": 5
+   }
+  },
+  "nincada": {
+   "name": "Nincada",
+   "kind": "pokemon",
+   "expansion": "hoenn",
+   "cost": 1,
+   "printed_count": 3,
+   "types": [
+    "inseto"
+   ],
+   "text": "1 x fogo",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:fogo"
+    ],
+    "points": 1
+   }
+  },
+  "oddish": {
+   "name": "Oddish",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 1,
+   "printed_count": 3,
+   "types": [
+    "planta"
+   ],
+   "text": "6 x água",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:agua"
+    ],
+    "points": 6
+   }
+  },
+  "onix": {
+   "name": "Onix",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 3,
+   "printed_count": 4,
+   "types": [
+    "terrestre"
+   ],
+   "text": "5 x normal",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:normal"
+    ],
+    "points": 5
+   }
+  },
+  "pewter": {
+   "name": "Ginásio de Pewter",
+   "kind": "gym",
+   "expansion": "kanto",
+   "cost": 2,
+   "printed_count": 7,
+   "gym": "pewter",
+   "text": "10 se ao menos 8 Ginásios diferentes no campo",
+   "scoring": {
+    "type": "distinct_at_least",
+    "of": [
+     "gyms"
+    ],
+    "n": 8,
+    "base": 0,
+    "points": 10
+   }
+  },
+  "phanpy": {
+   "name": "Phanpy",
+   "kind": "pokemon",
+   "expansion": "johto",
+   "cost": 1,
+   "printed_count": 4,
+   "types": [
+    "terrestre"
+   ],
+   "text": "3 por planta diferente",
+   "scoring": {
+    "type": "per_distinct",
+    "of": [
+     "type:planta"
+    ],
+    "points": 3
+   }
+  },
+  "pichu": {
+   "name": "Pichu",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 0,
+   "printed_count": 4,
+   "family_count": 7,
+   "types": [
+    "eletrico"
+   ],
+   "text": "1",
+   "scoring": {
+    "type": "fixed",
+    "points": 1
+   }
+  },
+  "pichu_hoenn": {
+   "name": "Pichu",
+   "kind": "pokemon",
+   "expansion": "hoenn",
+   "cost": 0,
+   "printed_count": 3,
+   "family_count": 7,
+   "types": [
+    "eletrico"
+   ],
+   "scoring": {
+    "type": "fixed",
+    "points": 1
+   }
+  },
+  "pichu_promo": {
+   "name": "Pichu",
+   "kind": "pokemon",
+   "expansion": "promo",
+   "cost": 0,
+   "printed_count": 1,
+   "types": [
+    "eletrico"
+   ],
+   "scoring": {
+    "type": "fixed",
+    "points": 1
+   }
+  },
+  "pidgey": {
+   "name": "Pidgey",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 1,
+   "printed_count": 4,
+   "types": [
+    "voador"
+   ],
+   "text": "2 x inseto",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:inseto"
+    ],
+    "points": 2
+   }
+  },
+  "pikachu": {
+   "name": "Pikachu",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 2,
+   "printed_count": 5,
+   "types": [
+    "eletrico"
+   ],
+   "text": "10 se ao menos 1 Pichu",
+   "scoring": {
+    "type": "count_at_least",
+    "of": [
+     "name:Pichu"
+    ],
+    "n": 1,
+    "points": 10
+   }
+  },
+  "pikipek": {
+   "name": "Pikipek",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 1,
+   "printed_count": 4,
+   "types": [
+    "voador"
+   ],
+   "text": "10 se nenhum outro campo tiver mais Ginásios",
+   "scoring": {
+    "type": "majority",
+    "of": [
+     "gyms"
+    ],
+    "base": 0,
+    "points": 10
+   }
+  },
+  "pinsir": {
+   "name": "Pinsir",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 2,
+   "printed_count": 2,
+   "types": [
+    "inseto"
+   ],
+   "text": "1 x terrestre",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:terrestre"
+    ],
+    "points": 1
+   }
+  },
+  "police_jenny": {
+   "name": "Estação Policial da Oficial Jenny",
+   "kind": "gym",
+   "expansion": "sinnoh",
+   "cost": 2,
+   "printed_count": 1,
+   "gym": "police_jenny",
+   "text": "2 por Pokémon atrelado a este Ginásio",
+   "scoring": {
+    "type": "per_card_on_host",
+    "points": 2
+   }
+  },
+  "ponyta": {
+   "name": "Ponyta",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 1,
+   "printed_count": 3,
+   "types": [
+    "fogo"
+   ],
+   "text": "5 se ao menos 3 fogo diferentes",
+   "scoring": {
+    "type": "distinct_at_least",
+    "of": [
+     "type:fogo"
+    ],
+    "n": 3,
+    "base": 0,
+    "points": 5
+   }
+  },
+  "psyduck": {
+   "name": "Psyduck",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 0,
+   "printed_count": 3,
+   "types": [
+    "agua"
+   ],
+   "text": "5 x Scyther",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "name:Scyther"
+    ],
+    "points": 5
+   }
+  },
+  "raichu": {
+   "name": "Raichu",
+   "kind": "pokemon",
+   "expansion": "hoenn",
+   "cost": 2,
+   "printed_count": 3,
+   "types": [
+    "eletrico"
+   ],
+   "text": "10 x Pichu",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "name:Pichu"
+    ],
+    "points": 10
+   }
+  },
+  "raikou": {
+   "name": "Raikou",
+   "kind": "pokemon",
+   "expansion": "johto",
+   "cost": 3,
+   "printed_count": 3,
+   "types": [
+    "eletrico"
+   ],
+   "text": "10",
+   "scoring": {
+    "type": "fixed",
+    "points": 10
+   }
+  },
+  "rattata": {
+   "name": "Rattata",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 1,
+   "printed_count": 4,
+   "types": [
+    "terrestre"
+   ],
+   "text": "15 se ao menos um fogo está neste Ginásio",
+   "scoring": {
+    "type": "host_has",
+    "of": [
+     "type:fogo"
+    ],
+    "points": 15
+   }
+  },
+  "rayquaza": {
+   "name": "Rayquaza",
+   "kind": "pokemon",
+   "expansion": "hoenn",
+   "cost": 2,
+   "printed_count": 2,
+   "types": [
+    "voador"
+   ],
+   "text": "3 x fogo",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:fogo"
+    ],
+    "points": 3
+   }
+  },
+  "rhyhorn": {
+   "name": "Rhyhorn",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 1,
+   "printed_count": 6,
+   "types": [
+    "terrestre"
+   ],
+   "text": "10 se ao menos 1 Voltorb",
+   "scoring": {
+    "type": "count_at_least",
+    "of": [
+     "name:Voltorb"
+    ],
+    "n": 1,
+    "points": 10
+   }
+  },
+  "roselia": {
+   "name": "Roselia",
+   "kind": "pokemon",
+   "expansion": "hoenn",
+   "cost": 0,
+   "printed_count": 3,
+   "types": [
+    "planta"
+   ],
+   "text": "Qualquer número de venenoso neste Ginásio/Arena; 2 x venenoso",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:venenoso"
+    ],
+    "points": 2
+   },
+   "allows_stack": "type:venenoso"
+  },
+  "saffron": {
+   "name": "Ginásio de Saffron",
+   "kind": "gym",
+   "expansion": "kanto",
+   "cost": 1,
+   "printed_count": 11,
+   "gym": "saffron",
+   "text": "tabela por nº de Saffron 1,4,9,16,25,36,49(7+)",
+   "scoring": {
+    "type": "set_table",
+    "of": [
+     "gym:saffron"
+    ],
+    "table": [
+     1,
+     4,
+     9,
+     16,
+     25,
+     36,
+     49
+    ]
+   }
+  },
+  "sandshrew": {
+   "name": "Sandshrew",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 1,
+   "printed_count": 4,
+   "types": [
+    "terrestre"
+   ],
+   "text": "2",
+   "scoring": {
+    "type": "fixed",
+    "points": 2
+   }
+  },
+  "sandshrew_alola": {
+   "name": "Sandshrew Alola",
+   "kind": "pokemon",
+   "expansion": "sinnoh",
+   "cost": 1,
+   "printed_count": 1,
+   "types": [
+    "terrestre"
+   ],
+   "text": "2",
+   "scoring": {
+    "type": "fixed",
+    "points": 2
+   }
+  },
+  "scizor": {
+   "name": "Scizor",
+   "kind": "pokemon",
+   "expansion": "sinnoh",
+   "cost": 0,
+   "printed_count": 1,
+   "types": [
+    "inseto"
+   ],
+   "text": "Conta como Scyther; 1 x fogo",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:fogo"
+    ],
+    "points": 1
+   },
+   "counts_as": "Scyther"
+  },
+  "scovillain": {
+   "name": "Scovillain",
+   "kind": "pokemon",
+   "expansion": "sinnoh",
+   "cost": 1,
+   "printed_count": 1,
+   "types": [
+    "planta",
+    "fantasma"
+   ],
+   "text": "Ginásios 0-5:15, 6-10:7, 11+:3",
+   "scoring": {
+    "type": "range_table",
+    "of": [
+     "gyms"
+    ],
+    "ranges": [
+     {
+      "min": 0,
+      "max": 5,
+      "points": 15
+     },
+     {
+      "min": 6,
+      "max": 10,
+      "points": 7
+     },
+     {
+      "min": 11,
+      "max": null,
+      "points": 3
+     }
+    ]
+   }
+  },
+  "scyther": {
+   "name": "Scyther",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 0,
+   "printed_count": 3,
+   "types": [
+    "inseto"
+   ],
+   "text": "1 x fogo",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:fogo"
+    ],
+    "points": 1
+   }
+  },
+  "scyther_promo": {
+   "name": "Scyther",
+   "kind": "pokemon",
+   "expansion": "promo",
+   "cost": 0,
+   "printed_count": 1,
+   "types": [
+    "inseto"
+   ],
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:fogo"
+    ],
+    "points": 1
+   }
+  },
+  "secret": {
+   "name": "Ginásio Secreto",
+   "kind": "gym",
+   "expansion": "promo",
+   "cost": 1,
+   "printed_count": 1,
+   "gym": "secret",
+   "text": "1 x sombrio",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:sombrio"
+    ],
+    "points": 1
+   }
+  },
+  "sewaddle": {
+   "name": "Sewaddle",
+   "kind": "pokemon",
+   "expansion": "promo",
+   "cost": 2,
+   "printed_count": 1,
+   "types": [
+    "inseto"
+   ],
+   "text": "10 se tiver uma planta neste Ginásio/Arena",
+   "scoring": {
+    "type": "host_has",
+    "of": [
+     "type:planta"
+    ],
+    "points": 10
+   }
+  },
+  "slowpoke": {
+   "name": "Slowpoke",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 2,
+   "printed_count": 2,
+   "types": [
+    "psiquico"
+   ],
+   "scoring": null
+  },
+  "smoochum": {
+   "name": "Smoochum",
+   "kind": "pokemon",
+   "expansion": "sinnoh",
+   "cost": 2,
+   "printed_count": 1,
+   "types": [
+    "psiquico"
+   ],
+   "scoring": null
+  },
+  "snorlax": {
+   "name": "Snorlax",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 3,
+   "printed_count": 3,
+   "types": [
+    "terrestre"
+   ],
+   "scoring": null
+  },
+  "spearow": {
+   "name": "Spearow",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 2,
+   "printed_count": 4,
+   "types": [
+    "voador"
+   ],
+   "text": "3 x voador",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:voador"
+    ],
+    "points": 3
+   }
+  },
+  "squirtle": {
+   "name": "Squirtle",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 2,
+   "printed_count": 2,
+   "types": [
+    "agua"
+   ],
+   "text": "5",
+   "scoring": {
+    "type": "fixed",
+    "points": 5
+   }
+  },
+  "starly": {
+   "name": "Starly",
+   "kind": "pokemon",
+   "expansion": "promo",
+   "cost": 2,
+   "printed_count": 1,
+   "types": [
+    "voador"
+   ],
+   "text": "7",
+   "scoring": {
+    "type": "fixed",
+    "points": 7
+   }
+  },
+  "staryu": {
+   "name": "Staryu",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 0,
+   "printed_count": 6,
+   "types": [
+    "agua"
+   ],
+   "text": "Até 2 Staryu no espaço; 5 se 2 Staryu ocuparem o espaço",
+   "scoring": {
+    "type": "pair_in_slot",
+    "points": 5
+   },
+   "stack": 2
+  },
+  "stufful": {
+   "name": "Stufful",
+   "kind": "pokemon",
+   "expansion": "sinnoh",
+   "cost": 1,
+   "printed_count": 1,
+   "types": [
+    "terrestre"
+   ],
+   "text": "2",
+   "scoring": {
+    "type": "fixed",
+    "points": 2
+   }
+  },
+  "sunflora": {
+   "name": "Sunflora",
+   "kind": "pokemon",
+   "expansion": "sinnoh",
+   "cost": 0,
+   "printed_count": 1,
+   "extra_prints": 1,
+   "types": [
+    "planta"
+   ],
+   "text": "3",
+   "scoring": {
+    "type": "fixed",
+    "points": 3
+   }
+  },
+  "surskit": {
+   "name": "Surskit",
+   "kind": "pokemon",
+   "expansion": "hoenn",
+   "cost": 1,
+   "printed_count": 3,
+   "types": [
+    "inseto"
+   ],
+   "text": "1 x inseto",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:inseto"
+    ],
+    "points": 1
+   }
+  },
+  "swablu": {
+   "name": "Swablu",
+   "kind": "pokemon",
+   "expansion": "hoenn",
+   "cost": 1,
+   "printed_count": 3,
+   "types": [
+    "voador"
+   ],
+   "text": "5 se estiver em uma Arena",
+   "scoring": {
+    "type": "on_host",
+    "of": [
+     "arena"
+    ],
+    "points": 5
+   }
+  },
+  "taillow": {
+   "name": "Taillow",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 1,
+   "printed_count": 4,
+   "types": [
+    "voador"
+   ],
+   "text": "5 se estiver no Ginásio de Fuchsia",
+   "scoring": {
+    "type": "on_host",
+    "of": [
+     "gym:fuchsia"
+    ],
+    "points": 5
+   }
+  },
+  "tangela": {
+   "name": "Tangela",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 0,
+   "printed_count": 3,
+   "types": [
+    "planta"
+   ],
+   "text": "10 se houver ao menos 10 Ginásios no campo",
+   "scoring": {
+    "type": "count_at_least",
+    "of": [
+     "gyms"
+    ],
+    "n": 10,
+    "points": 10
+   }
+  },
+  "thievul": {
+   "name": "Thievul",
+   "kind": "pokemon",
+   "expansion": "promo",
+   "cost": 2,
+   "printed_count": 1,
+   "types": [
+    "sombrio"
+   ],
+   "text": "7",
+   "scoring": {
+    "type": "fixed",
+    "points": 7
+   }
+  },
+  "togepi": {
+   "name": "Togepi",
+   "kind": "pokemon",
+   "expansion": "sinnoh",
+   "cost": 1,
+   "printed_count": 1,
+   "types": [
+    "voador"
+   ],
+   "text": "7 (colocado por cima de outro voador em Arena ou Ginásio)",
+   "scoring": {
+    "type": "fixed",
+    "points": 7
+   },
+   "stacks_on": "type:voador"
+  },
+  "torchic": {
+   "name": "Torchic",
+   "kind": "pokemon",
+   "expansion": "hoenn",
+   "cost": 1,
+   "printed_count": 3,
+   "types": [
+    "fogo"
+   ],
+   "scoring": {
+    "type": "distinct_at_least",
+    "of": [
+     "type:fogo"
+    ],
+    "n": 3,
+    "base": 0,
+    "points": 5
+   }
+  },
+  "totodile": {
+   "name": "Totodile",
+   "kind": "pokemon",
+   "expansion": "johto",
+   "cost": 1,
+   "printed_count": 3,
+   "types": [
+    "agua"
+   ],
+   "text": "2 x inseto",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:inseto"
+    ],
+    "points": 2
+   }
+  },
+  "treecko": {
+   "name": "Treecko",
+   "kind": "pokemon",
+   "expansion": "hoenn",
+   "cost": 0,
+   "printed_count": 4,
+   "types": [
+    "planta"
+   ],
+   "text": "planta diferentes 1,3,6,10,15(5+)",
+   "scoring": {
+    "type": "distinct_table",
+    "of": [
+     "type:planta"
+    ],
+    "table": [
+     1,
+     3,
+     6,
+     10,
+     15
+    ]
+   }
+  },
+  "unown": {
+   "name": "Unown",
+   "kind": "pokemon",
+   "expansion": "sinnoh",
+   "cost": 2,
+   "printed_count": 1,
+   "types": [
+    "terrestre"
+   ],
+   "scoring": null
+  },
+  "unown_hoenn": {
+   "name": "Unown",
+   "kind": "pokemon",
+   "expansion": "hoenn",
+   "cost": 2,
+   "printed_count": 2,
+   "types": [
+    "terrestre"
+   ],
+   "scoring": null
+  },
+  "venomoth": {
+   "name": "Venomoth",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 0,
+   "printed_count": 4,
+   "types": [
+    "venenoso",
+    "inseto"
+   ],
+   "scoring": {
+    "type": "distinct_set_table",
+    "of": [
+     "type:venenoso"
+    ],
+    "table": [
+     0,
+     3,
+     6,
+     12,
+     20,
+     35,
+     55
+    ]
+   }
+  },
+  "vermilion": {
+   "name": "Ginásio de Vermilion",
+   "kind": "gym",
+   "expansion": "kanto",
+   "cost": 1,
+   "printed_count": 9,
+   "gym": "vermilion",
+   "text": "1 ou 3 se nenhum outro Treinador tiver mais Vermilion",
+   "scoring": {
+    "type": "majority",
+    "of": [
+     "gym:vermilion"
+    ],
+    "base": 1,
+    "points": 3
+   }
+  },
+  "violet": {
+   "name": "Ginásio de Violet",
+   "kind": "gym",
+   "expansion": "sinnoh",
+   "cost": 1,
+   "printed_count": 1,
+   "gym": "violet",
+   "text": "1 x voador",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "type:voador"
+    ],
+    "points": 1
+   }
+  },
+  "viridian": {
+   "name": "Ginásio de Viridian",
+   "kind": "gym",
+   "expansion": "kanto",
+   "cost": 2,
+   "printed_count": 6,
+   "gym": "viridian",
+   "text": "2 por Pokémon neste Ginásio",
+   "scoring": {
+    "type": "per_card_on_host",
+    "points": 2
+   }
+  },
+  "volbeat": {
+   "name": "Volbeat",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 0,
+   "printed_count": 4,
+   "types": [
+    "inseto"
+   ],
+   "text": "Volbeat 1..4 → 0,10,15,20",
+   "scoring": {
+    "type": "set_table",
+    "of": [
+     "name:Volbeat"
+    ],
+    "table": [
+     0,
+     10,
+     15,
+     20
+    ]
+   }
+  },
+  "volcarona": {
+   "name": "Volcarona",
+   "kind": "pokemon",
+   "expansion": "sinnoh",
+   "cost": 0,
+   "printed_count": 1,
+   "types": [
+    "venenoso",
+    "inseto"
+   ],
+   "text": "venenoso diferentes 0,3,6,12,20,35,55,80",
+   "scoring": {
+    "type": "distinct_set_table",
+    "of": [
+     "type:venenoso"
+    ],
+    "table": [
+     0,
+     3,
+     6,
+     12,
+     20,
+     35,
+     55,
+     80
+    ]
+   }
+  },
+  "voltorb": {
+   "name": "Voltorb",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 2,
+   "printed_count": 5,
+   "types": [
+    "eletrico",
+    "normal"
+   ],
+   "text": "3 x cartas com a mesma Pokébola desta carta",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "ball:same_as_self"
+    ],
+    "points": 3
+   }
+  },
+  "vulpix": {
+   "name": "Vulpix",
+   "kind": "pokemon",
+   "expansion": "kanto",
+   "cost": 1,
+   "printed_count": 3,
+   "types": [
+    "fogo"
+   ],
+   "scoring": {
+    "type": "distinct_at_least",
+    "of": [
+     "type:fogo"
+    ],
+    "n": 3,
+    "base": 0,
+    "points": 5
+   }
+  },
+  "wingull": {
+   "name": "Wingull",
+   "kind": "pokemon",
+   "expansion": "hoenn",
+   "cost": 1,
+   "printed_count": 3,
+   "types": [
+    "voador"
+   ],
+   "text": "3",
+   "scoring": {
+    "type": "fixed",
+    "points": 3
+   }
+  },
+  "wobbuffet": {
+   "name": "Wobbuffet",
+   "kind": "pokemon",
+   "expansion": "johto",
+   "cost": 2,
+   "printed_count": 2,
+   "types": [
+    "psiquico"
+   ],
+   "scoring": null
+  },
+  "zapdos_galar": {
+   "name": "Zapdos Galar",
+   "kind": "pokemon",
+   "expansion": "sinnoh",
+   "cost": 1,
+   "printed_count": 1,
+   "types": [
+    "voador"
+   ],
+   "text": "5",
+   "scoring": {
+    "type": "fixed",
+    "points": 5
+   }
+  },
+  "zeraora": {
+   "name": "Zeraora",
+   "kind": "pokemon",
+   "expansion": "sinnoh",
+   "cost": 3,
+   "printed_count": 1,
+   "types": [
+    "eletrico",
+    "normal"
+   ],
+   "text": "2 x Pokédex, Dive Ball, Friend Ball",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "pokedex",
+     "ball:dive",
+     "ball:friend"
+    ],
+    "points": 2
+   }
+  },
+  "zigzagoon": {
+   "name": "Zigzagoon",
+   "kind": "pokemon",
+   "expansion": "hoenn",
+   "cost": 1,
+   "printed_count": 3,
+   "types": [
+    "terrestre"
+   ],
+   "text": "1 x H (cartas da Liga Hoenn)",
+   "scoring": {
+    "type": "per",
+    "of": [
+     "expansion:hoenn"
+    ],
+    "points": 1
+   }
+  },
+  "zigzagoon_galar": {
+   "name": "Zigzagoon Galar",
+   "kind": "pokemon",
+   "expansion": "promo",
+   "cost": 1,
+   "printed_count": 1,
+   "types": [
+    "terrestre"
+   ],
+   "scoring": {
+    "type": "per",
+    "of": [
+     "expansion:hoenn"
+    ],
+    "points": 1
+   }
+  },
+  "zubat": {
+   "name": "Zubat",
+   "kind": "pokemon",
+   "expansion": "promo",
+   "cost": 1,
+   "printed_count": 1,
+   "types": [
+    "voador"
+   ],
+   "text": "1 se seu campo tiver no máximo 6 Ginásios",
+   "scoring": {
+    "type": "count_at_most",
+    "of": [
+     "gyms"
+    ],
+    "n": 6,
+    "points": 1
+   }
+  }
+ },
+ "cards": [
+  {
+   "id": "b01",
+   "kind": "tree",
+   "expansion": "hoenn",
+   "image": "trees/expansion_two/pokemon_shuffle_card_b01.png",
+   "tree": {
+    "species": "arena_planta",
+    "ball": "level"
+   }
+  },
+  {
+   "id": "b02",
+   "kind": "tree",
+   "expansion": "hoenn",
+   "image": "trees/expansion_two/pokemon_shuffle_card_b02.png",
+   "tree": {
+    "species": "arena_planta",
+    "ball": "poke"
+   }
+  },
+  {
+   "id": "b03",
+   "kind": "tree",
+   "expansion": "hoenn",
+   "image": "trees/expansion_two/pokemon_shuffle_card_b03.png",
+   "tree": {
+    "species": "arena_planta",
+    "ball": "friend"
+   }
+  },
+  {
+   "id": "b04",
+   "kind": "tree",
+   "expansion": "hoenn",
+   "image": "trees/expansion_two/pokemon_shuffle_card_b04.png",
+   "tree": {
+    "species": "arena_planta",
+    "ball": "safari"
+   }
+  },
+  {
+   "id": "b05",
+   "kind": "tree",
+   "expansion": "hoenn",
+   "image": "trees/expansion_two/pokemon_shuffle_card_b05.png",
+   "tree": {
+    "species": "arena_fogo",
+    "ball": "sports"
+   }
+  },
+  {
+   "id": "b06",
+   "kind": "tree",
+   "expansion": "hoenn",
+   "image": "trees/expansion_two/pokemon_shuffle_card_b06.png",
+   "tree": {
+    "species": "arena_fogo",
+    "ball": "safari"
+   }
+  },
+  {
+   "id": "b07",
+   "kind": "tree",
+   "expansion": "hoenn",
+   "image": "trees/expansion_two/pokemon_shuffle_card_b07.png",
+   "tree": {
+    "species": "arena_fogo",
+    "ball": "park"
+   }
+  },
+  {
+   "id": "b08",
+   "kind": "tree",
+   "expansion": "hoenn",
+   "image": "trees/expansion_two/pokemon_shuffle_card_b08.png",
+   "tree": {
+    "species": "arena_fogo",
+    "ball": "friend"
+   }
+  },
+  {
+   "id": "b09",
+   "kind": "tree",
+   "expansion": "hoenn",
+   "image": "trees/expansion_two/pokemon_shuffle_card_b09.png",
+   "tree": {
+    "species": "arena_veneno",
+    "ball": "dive"
+   }
+  },
+  {
+   "id": "b10",
+   "kind": "tree",
+   "expansion": "hoenn",
+   "image": "trees/expansion_two/pokemon_shuffle_card_b10.png",
+   "tree": {
+    "species": "arena_veneno",
+    "ball": "friend"
+   }
+  },
+  {
+   "id": "b11",
+   "kind": "tree",
+   "expansion": "hoenn",
+   "image": "trees/expansion_two/pokemon_shuffle_card_b11.png",
+   "tree": {
+    "species": "arena_veneno",
+    "ball": "heavy"
+   }
+  },
+  {
+   "id": "b12",
+   "kind": "tree",
+   "expansion": "hoenn",
+   "image": "trees/expansion_two/pokemon_shuffle_card_b12.png",
+   "tree": {
+    "species": "arena_veneno",
+    "ball": "poke"
+   }
+  },
+  {
+   "id": "a01",
+   "kind": "tree",
+   "expansion": "johto",
+   "image": "trees/expansion_one/pokemon_shuffle_card_a01.png",
+   "tree": {
+    "species": "goldenrod",
+    "ball": "master"
+   }
+  },
+  {
+   "id": "a02",
+   "kind": "tree",
+   "expansion": "johto",
+   "image": "trees/expansion_one/pokemon_shuffle_card_a02.png",
+   "tree": {
+    "species": "goldenrod",
+    "ball": "master"
+   }
+  },
+  {
+   "id": "a03",
+   "kind": "tree",
+   "expansion": "johto",
+   "image": "trees/expansion_one/pokemon_shuffle_card_a03.png",
+   "tree": {
+    "species": "goldenrod",
+    "ball": "master"
+   }
+  },
+  {
+   "id": "a04",
+   "kind": "tree",
+   "expansion": "johto",
+   "image": "trees/expansion_one/pokemon_shuffle_card_a04.png",
+   "tree": {
+    "species": "goldenrod",
+    "ball": "master"
+   }
+  },
+  {
+   "id": "a05",
+   "kind": "tree",
+   "expansion": "johto",
+   "image": "trees/expansion_one/pokemon_shuffle_card_a05.png",
+   "tree": {
+    "species": "goldenrod",
+    "ball": "master"
+   }
+  },
+  {
+   "id": "a06",
+   "kind": "tree",
+   "expansion": "johto",
+   "image": "trees/expansion_one/pokemon_shuffle_card_a06.png",
+   "tree": {
+    "species": "goldenrod",
+    "ball": "master"
+   }
+  },
+  {
+   "id": "a07",
+   "kind": "tree",
+   "expansion": "johto",
+   "image": "trees/expansion_one/pokemon_shuffle_card_a07.png",
+   "tree": {
+    "species": "goldenrod",
+    "ball": "master"
+   }
+  },
+  {
+   "id": "a08",
+   "kind": "tree",
+   "expansion": "johto",
+   "image": "trees/expansion_one/pokemon_shuffle_card_a08.png",
+   "tree": {
+    "species": "azalea",
+    "ball": "love"
+   }
+  },
+  {
+   "id": "a09",
+   "kind": "tree",
+   "expansion": "johto",
+   "image": "trees/expansion_one/pokemon_shuffle_card_a09.png",
+   "tree": {
+    "species": "azalea",
+    "ball": "love"
+   }
+  },
+  {
+   "id": "a10",
+   "kind": "tree",
+   "expansion": "johto",
+   "image": "trees/expansion_one/pokemon_shuffle_card_a10.png",
+   "tree": {
+    "species": "azalea",
+    "ball": "love"
+   }
+  },
+  {
+   "id": "a11",
+   "kind": "tree",
+   "expansion": "johto",
+   "image": "trees/expansion_one/pokemon_shuffle_card_a11.png",
+   "tree": {
+    "species": "azalea",
+    "ball": "love"
+   }
+  },
+  {
+   "id": "a12",
+   "kind": "tree",
+   "expansion": "johto",
+   "image": "trees/expansion_one/pokemon_shuffle_card_a12.png",
+   "tree": {
+    "species": "azalea",
+    "ball": "love"
+   }
+  },
+  {
+   "id": "a13",
+   "kind": "tree",
+   "expansion": "johto",
+   "image": "trees/expansion_one/pokemon_shuffle_card_a13.png",
+   "tree": {
+    "species": "azalea",
+    "ball": "love"
+   }
+  },
+  {
+   "id": "a14",
+   "kind": "tree",
+   "expansion": "johto",
+   "image": "trees/expansion_one/pokemon_shuffle_card_a14.png",
+   "tree": {
+    "species": "azalea",
+    "ball": "love"
+   }
+  },
+  {
+   "id": "001",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_001.png",
+   "tree": {
+    "species": "vermilion",
+    "ball": "level"
+   }
+  },
+  {
+   "id": "002",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_002.png",
+   "tree": {
+    "species": "vermilion",
+    "ball": "level"
+   }
+  },
+  {
+   "id": "003",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_003.png",
+   "tree": {
+    "species": "vermilion",
+    "ball": "level"
+   }
+  },
+  {
+   "id": "004",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_004.png",
+   "tree": {
+    "species": "vermilion",
+    "ball": "level"
+   }
+  },
+  {
+   "id": "005",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_005.png",
+   "tree": {
+    "species": "vermilion",
+    "ball": "level"
+   }
+  },
+  {
+   "id": "006",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_006.png",
+   "tree": {
+    "species": "vermilion",
+    "ball": "level"
+   }
+  },
+  {
+   "id": "007",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_007.png",
+   "tree": {
+    "species": "vermilion",
+    "ball": "level"
+   }
+  },
+  {
+   "id": "008",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_008.png",
+   "tree": {
+    "species": "vermilion",
+    "ball": "level"
+   }
+  },
+  {
+   "id": "009",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_009.png",
+   "tree": {
+    "species": "vermilion",
+    "ball": "level"
+   }
+  },
+  {
+   "id": "010",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_010.png",
+   "tree": {
+    "species": "pewter",
+    "ball": "safari"
+   }
+  },
+  {
+   "id": "011",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_011.png",
+   "tree": {
+    "species": "pewter",
+    "ball": "safari"
+   }
+  },
+  {
+   "id": "012",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_012.png",
+   "tree": {
+    "species": "pewter",
+    "ball": "safari"
+   }
+  },
+  {
+   "id": "013",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_013.png",
+   "tree": {
+    "species": "pewter",
+    "ball": "safari"
+   }
+  },
+  {
+   "id": "014",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_014.png",
+   "tree": {
+    "species": "pewter",
+    "ball": "safari"
+   }
+  },
+  {
+   "id": "015",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_015.png",
+   "tree": {
+    "species": "pewter",
+    "ball": "safari"
+   }
+  },
+  {
+   "id": "016",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_016.png",
+   "tree": {
+    "species": "pewter",
+    "ball": "safari"
+   }
+  },
+  {
+   "id": "017",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_017.png",
+   "tree": {
+    "species": "viridian",
+    "ball": "heavy"
+   }
+  },
+  {
+   "id": "018",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_018.png",
+   "tree": {
+    "species": "viridian",
+    "ball": "heavy"
+   }
+  },
+  {
+   "id": "019",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_019.png",
+   "tree": {
+    "species": "viridian",
+    "ball": "heavy"
+   }
+  },
+  {
+   "id": "020",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_020.png",
+   "tree": {
+    "species": "viridian",
+    "ball": "heavy"
+   }
+  },
+  {
+   "id": "021",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_021.png",
+   "tree": {
+    "species": "viridian",
+    "ball": "heavy"
+   }
+  },
+  {
+   "id": "022",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_022.png",
+   "tree": {
+    "species": "viridian",
+    "ball": "heavy"
+   }
+  },
+  {
+   "id": "023",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_023.png",
+   "tree": {
+    "species": "cinnabar",
+    "ball": "friend"
+   }
+  },
+  {
+   "id": "024",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_024.png",
+   "tree": {
+    "species": "cinnabar",
+    "ball": "friend"
+   }
+  },
+  {
+   "id": "025",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_025.png",
+   "tree": {
+    "species": "cinnabar",
+    "ball": "friend"
+   }
+  },
+  {
+   "id": "026",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_026.png",
+   "tree": {
+    "species": "cinnabar",
+    "ball": "friend"
+   }
+  },
+  {
+   "id": "027",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_027.png",
+   "tree": {
+    "species": "cinnabar",
+    "ball": "friend"
+   }
+  },
+  {
+   "id": "028",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_028.png",
+   "tree": {
+    "species": "cinnabar",
+    "ball": "friend"
+   }
+  },
+  {
+   "id": "029",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_029.png",
+   "tree": {
+    "species": "cinnabar",
+    "ball": "friend"
+   }
+  },
+  {
+   "id": "030",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_030.png",
+   "tree": {
+    "species": "cinnabar",
+    "ball": "friend"
+   }
+  },
+  {
+   "id": "031",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_031.png",
+   "tree": {
+    "species": "cinnabar",
+    "ball": "friend"
+   }
+  },
+  {
+   "id": "032",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_032.png",
+   "tree": {
+    "species": "cinnabar",
+    "ball": "friend"
+   }
+  },
+  {
+   "id": "033",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_033.png",
+   "tree": {
+    "species": "fuchsia",
+    "ball": "park"
+   }
+  },
+  {
+   "id": "034",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_034.png",
+   "tree": {
+    "species": "fuchsia",
+    "ball": "park"
+   }
+  },
+  {
+   "id": "035",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_035.png",
+   "tree": {
+    "species": "fuchsia",
+    "ball": "park"
+   }
+  },
+  {
+   "id": "036",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_036.png",
+   "tree": {
+    "species": "fuchsia",
+    "ball": "park"
+   }
+  },
+  {
+   "id": "037",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_037.png",
+   "tree": {
+    "species": "fuchsia",
+    "ball": "park"
+   }
+  },
+  {
+   "id": "038",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_038.png",
+   "tree": {
+    "species": "fuchsia",
+    "ball": "park"
+   }
+  },
+  {
+   "id": "039",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_039.png",
+   "tree": {
+    "species": "fuchsia",
+    "ball": "park"
+   }
+  },
+  {
+   "id": "040",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_040.png",
+   "tree": {
+    "species": "fuchsia",
+    "ball": "park"
+   }
+  },
+  {
+   "id": "041",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_041.png",
+   "tree": {
+    "species": "fuchsia",
+    "ball": "park"
+   }
+  },
+  {
+   "id": "042",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_042.png",
+   "tree": {
+    "species": "fuchsia",
+    "ball": "park"
+   }
+  },
+  {
+   "id": "043",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_043.png",
+   "tree": {
+    "species": "celadon",
+    "ball": "poke"
+   }
+  },
+  {
+   "id": "044",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_044.png",
+   "tree": {
+    "species": "celadon",
+    "ball": "poke"
+   }
+  },
+  {
+   "id": "045",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_045.png",
+   "tree": {
+    "species": "celadon",
+    "ball": "poke"
+   }
+  },
+  {
+   "id": "046",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_046.png",
+   "tree": {
+    "species": "celadon",
+    "ball": "poke"
+   }
+  },
+  {
+   "id": "047",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_047.png",
+   "tree": {
+    "species": "celadon",
+    "ball": "poke"
+   }
+  },
+  {
+   "id": "048",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_048.png",
+   "tree": {
+    "species": "celadon",
+    "ball": "poke"
+   }
+  },
+  {
+   "id": "049",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_049.png",
+   "tree": {
+    "species": "cerulean",
+    "ball": "dive"
+   }
+  },
+  {
+   "id": "050",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_050.png",
+   "tree": {
+    "species": "cerulean",
+    "ball": "dive"
+   }
+  },
+  {
+   "id": "051",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_051.png",
+   "tree": {
+    "species": "cerulean",
+    "ball": "dive"
+   }
+  },
+  {
+   "id": "052",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_052.png",
+   "tree": {
+    "species": "cerulean",
+    "ball": "dive"
+   }
+  },
+  {
+   "id": "053",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_053.png",
+   "tree": {
+    "species": "cerulean",
+    "ball": "dive"
+   }
+  },
+  {
+   "id": "054",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_054.png",
+   "tree": {
+    "species": "cerulean",
+    "ball": "dive"
+   }
+  },
+  {
+   "id": "055",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_055.png",
+   "tree": {
+    "species": "cerulean",
+    "ball": "dive"
+   }
+  },
+  {
+   "id": "056",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_056.png",
+   "tree": {
+    "species": "saffron",
+    "ball": "sports"
+   }
+  },
+  {
+   "id": "057",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_057.png",
+   "tree": {
+    "species": "saffron",
+    "ball": "sports"
+   }
+  },
+  {
+   "id": "058",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_058.png",
+   "tree": {
+    "species": "saffron",
+    "ball": "sports"
+   }
+  },
+  {
+   "id": "059",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_059.png",
+   "tree": {
+    "species": "saffron",
+    "ball": "sports"
+   }
+  },
+  {
+   "id": "060",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_060.png",
+   "tree": {
+    "species": "saffron",
+    "ball": "sports"
+   }
+  },
+  {
+   "id": "061",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_061.png",
+   "tree": {
+    "species": "saffron",
+    "ball": "sports"
+   }
+  },
+  {
+   "id": "062",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_062.png",
+   "tree": {
+    "species": "saffron",
+    "ball": "sports"
+   }
+  },
+  {
+   "id": "063",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_063.png",
+   "tree": {
+    "species": "saffron",
+    "ball": "sports"
+   }
+  },
+  {
+   "id": "064",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_064.png",
+   "tree": {
+    "species": "saffron",
+    "ball": "sports"
+   }
+  },
+  {
+   "id": "065",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_065.png",
+   "tree": {
+    "species": "saffron",
+    "ball": "sports"
+   }
+  },
+  {
+   "id": "066",
+   "kind": "tree",
+   "expansion": "kanto",
+   "image": "trees/base/pokemon_shuffle_card_066.png",
+   "tree": {
+    "species": "saffron",
+    "ball": "sports"
+   }
+  },
+  {
+   "id": "p025",
+   "kind": "tree",
+   "expansion": "promo",
+   "image": "trees/promotional_cards/pokemon_shuffle_card_p025.png",
+   "tree": {
+    "species": "eterna",
+    "ball": "poke"
+   }
+  },
+  {
+   "id": "p030",
+   "kind": "tree",
+   "expansion": "promo",
+   "image": "trees/promotional_cards/pokemon_shuffle_card_p030.png",
+   "tree": {
+    "species": "secret",
+    "ball": null
+   }
+  },
+  {
+   "id": "p001",
+   "kind": "tree",
+   "expansion": "sinnoh",
+   "image": "trees/expansion_three/pokemon_shuffle_card_p001.png",
+   "tree": {
+    "species": "lavaridge",
+    "ball": "friend"
+   }
+  },
+  {
+   "id": "p004",
+   "kind": "tree",
+   "expansion": "sinnoh",
+   "image": "trees/expansion_three/pokemon_shuffle_card_p004.png",
+   "tree": {
+    "species": "violet",
+    "ball": "gold"
+   }
+  },
+  {
+   "id": "p014",
+   "kind": "tree",
+   "expansion": "sinnoh",
+   "image": "trees/expansion_three/pokemon_shuffle_card_p014.png",
+   "tree": {
+    "species": "mauville",
+    "ball": "safari"
+   }
+  },
+  {
+   "id": "p015",
+   "kind": "tree",
+   "expansion": "sinnoh",
+   "image": "trees/expansion_three/pokemon_shuffle_card_p015.png",
+   "tree": {
+    "species": "police_jenny",
+    "ball": "heavy"
+   }
+  },
+  {
+   "id": "b13",
+   "kind": "vertical",
+   "expansion": "hoenn",
+   "image": "vertical/expansion_two/pokemon_shuffle_card_b13.png",
+   "halves": {
+    "top": {
+     "species": "masquerain",
+     "ball": "level"
+    },
+    "bottom": {
+     "species": "treecko",
+     "ball": "dive"
+    }
+   }
+  },
+  {
+   "id": "b14",
+   "kind": "vertical",
+   "expansion": "hoenn",
+   "image": "vertical/expansion_two/pokemon_shuffle_card_b14.png",
+   "halves": {
+    "top": {
+     "species": "masquerain",
+     "ball": "poke"
+    },
+    "bottom": {
+     "species": "roselia",
+     "ball": "friend"
+    }
+   }
+  },
+  {
+   "id": "b15",
+   "kind": "vertical",
+   "expansion": "hoenn",
+   "image": "vertical/expansion_two/pokemon_shuffle_card_b15.png",
+   "halves": {
+    "top": {
+     "species": "masquerain",
+     "ball": "safari"
+    },
+    "bottom": {
+     "species": "surskit",
+     "ball": "heavy"
+    }
+   }
+  },
+  {
+   "id": "b16",
+   "kind": "vertical",
+   "expansion": "hoenn",
+   "image": "vertical/expansion_two/pokemon_shuffle_card_b16.png",
+   "halves": {
+    "top": {
+     "species": "masquerain",
+     "ball": "heavy"
+    },
+    "bottom": {
+     "species": "unown_hoenn",
+     "ball": "poke"
+    }
+   }
+  },
+  {
+   "id": "b17",
+   "kind": "vertical",
+   "expansion": "hoenn",
+   "image": "vertical/expansion_two/pokemon_shuffle_card_b17.png",
+   "halves": {
+    "bottom": {
+     "species": "treecko",
+     "ball": "friend"
+    },
+    "top": {
+     "species": "wingull",
+     "ball": "park"
+    }
+   }
+  },
+  {
+   "id": "b18",
+   "kind": "vertical",
+   "expansion": "hoenn",
+   "image": "vertical/expansion_two/pokemon_shuffle_card_b18.png",
+   "halves": {
+    "bottom": {
+     "species": "roselia",
+     "ball": "sports"
+    },
+    "top": {
+     "species": "wingull",
+     "ball": "heavy"
+    }
+   }
+  },
+  {
+   "id": "b19",
+   "kind": "vertical",
+   "expansion": "hoenn",
+   "image": "vertical/expansion_two/pokemon_shuffle_card_b19.png",
+   "halves": {
+    "bottom": {
+     "species": "surskit",
+     "ball": "park"
+    },
+    "top": {
+     "species": "wingull",
+     "ball": "friend"
+    }
+   }
+  },
+  {
+   "id": "b20",
+   "kind": "vertical",
+   "expansion": "hoenn",
+   "image": "vertical/expansion_two/pokemon_shuffle_card_b20.png",
+   "halves": {
+    "bottom": {
+     "species": "treecko",
+     "ball": "poke"
+    },
+    "top": {
+     "species": "swablu",
+     "ball": "park"
+    }
+   }
+  },
+  {
+   "id": "b21",
+   "kind": "vertical",
+   "expansion": "hoenn",
+   "image": "vertical/expansion_two/pokemon_shuffle_card_b21.png",
+   "halves": {
+    "bottom": {
+     "species": "roselia",
+     "ball": "poke"
+    },
+    "top": {
+     "species": "swablu",
+     "ball": "safari"
+    }
+   }
+  },
+  {
+   "id": "b22",
+   "kind": "vertical",
+   "expansion": "hoenn",
+   "image": "vertical/expansion_two/pokemon_shuffle_card_b22.png",
+   "halves": {
+    "bottom": {
+     "species": "unown_hoenn",
+     "ball": "park"
+    },
+    "top": {
+     "species": "swablu",
+     "ball": "sports"
+    }
+   }
+  },
+  {
+   "id": "b23",
+   "kind": "vertical",
+   "expansion": "hoenn",
+   "image": "vertical/expansion_two/pokemon_shuffle_card_b23.png",
+   "halves": {
+    "bottom": {
+     "species": "treecko",
+     "ball": "safari"
+    },
+    "top": {
+     "species": "rayquaza",
+     "ball": "friend"
+    }
+   }
+  },
+  {
+   "id": "b24",
+   "kind": "vertical",
+   "expansion": "hoenn",
+   "image": "vertical/expansion_two/pokemon_shuffle_card_b24.png",
+   "halves": {
+    "bottom": {
+     "species": "surskit",
+     "ball": "safari"
+    },
+    "top": {
+     "species": "rayquaza",
+     "ball": "poke"
+    }
+   }
+  },
+  {
+   "id": "a24",
+   "kind": "vertical",
+   "expansion": "johto",
+   "image": "vertical/expansion_one/pokemon_shuffle_card_a24.png",
+   "halves": {
+    "top": {
+     "species": "ledyba",
+     "ball": "love"
+    },
+    "bottom": {
+     "species": "wobbuffet",
+     "ball": "master"
+    }
+   }
+  },
+  {
+   "id": "a25",
+   "kind": "vertical",
+   "expansion": "johto",
+   "image": "vertical/expansion_one/pokemon_shuffle_card_a25.png",
+   "halves": {
+    "top": {
+     "species": "ledyba",
+     "ball": "dive"
+    },
+    "bottom": {
+     "species": "chikorita",
+     "ball": "love"
+    }
+   }
+  },
+  {
+   "id": "a26",
+   "kind": "vertical",
+   "expansion": "johto",
+   "image": "vertical/expansion_one/pokemon_shuffle_card_a26.png",
+   "halves": {
+    "top": {
+     "species": "ledyba",
+     "ball": "master"
+    },
+    "bottom": {
+     "species": "jumpluff",
+     "ball": "friend"
+    }
+   }
+  },
+  {
+   "id": "a27",
+   "kind": "vertical",
+   "expansion": "johto",
+   "image": "vertical/expansion_one/pokemon_shuffle_card_a27.png",
+   "halves": {
+    "top": {
+     "species": "ledyba",
+     "ball": "heavy"
+    },
+    "bottom": {
+     "species": "totodile",
+     "ball": "love"
+    }
+   }
+  },
+  {
+   "id": "a28",
+   "kind": "vertical",
+   "expansion": "johto",
+   "image": "vertical/expansion_one/pokemon_shuffle_card_a28.png",
+   "halves": {
+    "bottom": {
+     "species": "wobbuffet",
+     "ball": "love"
+    },
+    "top": {
+     "species": "ho_oh",
+     "ball": "park"
+    }
+   }
+  },
+  {
+   "id": "a29",
+   "kind": "vertical",
+   "expansion": "johto",
+   "image": "vertical/expansion_one/pokemon_shuffle_card_a29.png",
+   "halves": {
+    "top": {
+     "species": "murkrow",
+     "ball": "heavy"
+    },
+    "bottom": {
+     "species": "bellossom",
+     "ball": "master"
+    }
+   }
+  },
+  {
+   "id": "a30",
+   "kind": "vertical",
+   "expansion": "johto",
+   "image": "vertical/expansion_one/pokemon_shuffle_card_a30.png",
+   "halves": {
+    "bottom": {
+     "species": "totodile",
+     "ball": "dive"
+    },
+    "top": {
+     "species": "ho_oh",
+     "ball": "master"
+    }
+   }
+  },
+  {
+   "id": "a31",
+   "kind": "vertical",
+   "expansion": "johto",
+   "image": "vertical/expansion_one/pokemon_shuffle_card_a31.png",
+   "halves": {
+    "bottom": {
+     "species": "bellossom",
+     "ball": "park"
+    },
+    "top": {
+     "species": "natu",
+     "ball": "master"
+    }
+   }
+  },
+  {
+   "id": "a32",
+   "kind": "vertical",
+   "expansion": "johto",
+   "image": "vertical/expansion_one/pokemon_shuffle_card_a32.png",
+   "halves": {
+    "bottom": {
+     "species": "jumpluff",
+     "ball": "love"
+    },
+    "top": {
+     "species": "natu",
+     "ball": "dive"
+    }
+   }
+  },
+  {
+   "id": "a33",
+   "kind": "vertical",
+   "expansion": "johto",
+   "image": "vertical/expansion_one/pokemon_shuffle_card_a33.png",
+   "halves": {
+    "bottom": {
+     "species": "totodile",
+     "ball": "heavy"
+    },
+    "top": {
+     "species": "murkrow",
+     "ball": "master"
+    }
+   }
+  },
+  {
+   "id": "a34",
+   "kind": "vertical",
+   "expansion": "johto",
+   "image": "vertical/expansion_one/pokemon_shuffle_card_a34.png",
+   "halves": {
+    "bottom": {
+     "species": "chikorita",
+     "ball": "master"
+    },
+    "top": {
+     "species": "murkrow",
+     "ball": "love"
+    }
+   }
+  },
+  {
+   "id": "a35",
+   "kind": "vertical",
+   "expansion": "johto",
+   "image": "vertical/expansion_one/pokemon_shuffle_card_a35.png",
+   "halves": {
+    "top": {
+     "species": "ho_oh",
+     "ball": "heavy"
+    },
+    "bottom": {
+     "species": "bellossom",
+     "ball": "love"
+    }
+   }
+  },
+  {
+   "id": "114",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_114.png",
+   "halves": {
+    "top": {
+     "species": "spearow",
+     "ball": "dive"
+    },
+    "bottom": {
+     "species": "tangela",
+     "ball": "level"
+    }
+   }
+  },
+  {
+   "id": "115",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_115.png",
+   "halves": {
+    "top": {
+     "species": "pikipek",
+     "ball": "level"
+    },
+    "bottom": {
+     "species": "durant",
+     "ball": "friend"
+    }
+   }
+  },
+  {
+   "id": "116",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_116.png",
+   "halves": {
+    "bottom": {
+     "species": "durant",
+     "ball": "park"
+    },
+    "top": {
+     "species": "taillow",
+     "ball": "friend"
+    }
+   }
+  },
+  {
+   "id": "117",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_117.png",
+   "halves": {
+    "top": {
+     "species": "hoothoot",
+     "ball": "park"
+    },
+    "bottom": {
+     "species": "pinsir",
+     "ball": "poke"
+    }
+   }
+  },
+  {
+   "id": "118",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_118.png",
+   "halves": {
+    "top": {
+     "species": "butterfree",
+     "ball": "safari"
+    },
+    "bottom": {
+     "species": "lapras",
+     "ball": "sports"
+    }
+   }
+  },
+  {
+   "id": "119",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_119.png",
+   "halves": {
+    "top": {
+     "species": "dustox",
+     "ball": "sports"
+    },
+    "bottom": {
+     "species": "squirtle",
+     "ball": "poke"
+    }
+   }
+  },
+  {
+   "id": "120",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_120.png",
+   "halves": {
+    "bottom": {
+     "species": "squirtle",
+     "ball": "friend"
+    },
+    "top": {
+     "species": "beautifly",
+     "ball": "poke"
+    }
+   }
+  },
+  {
+   "id": "121",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_121.png",
+   "halves": {
+    "bottom": {
+     "species": "lapras",
+     "ball": "dive"
+    },
+    "top": {
+     "species": "venomoth",
+     "ball": "heavy"
+    }
+   }
+  },
+  {
+   "id": "122",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_122.png",
+   "halves": {
+    "top": {
+     "species": "pidgey",
+     "ball": "dive"
+    },
+    "bottom": {
+     "species": "psyduck",
+     "ball": "level"
+    }
+   }
+  },
+  {
+   "id": "123",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_123.png",
+   "halves": {
+    "top": {
+     "species": "taillow",
+     "ball": "poke"
+    },
+    "bottom": {
+     "species": "pinsir",
+     "ball": "friend"
+    }
+   }
+  },
+  {
+   "id": "124",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_124.png",
+   "halves": {
+    "top": {
+     "species": "spearow",
+     "ball": "heavy"
+    },
+    "bottom": {
+     "species": "durant",
+     "ball": "park"
+    }
+   }
+  },
+  {
+   "id": "125",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_125.png",
+   "halves": {
+    "top": {
+     "species": "pikipek",
+     "ball": "level"
+    },
+    "bottom": {
+     "species": "staryu",
+     "ball": "safari"
+    }
+   }
+  },
+  {
+   "id": "126",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_126.png",
+   "halves": {
+    "top": {
+     "species": "farfetch_d",
+     "ball": "friend"
+    },
+    "bottom": {
+     "species": "oddish",
+     "ball": "sports"
+    }
+   }
+  },
+  {
+   "id": "127",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_127.png",
+   "halves": {
+    "top": {
+     "species": "hoothoot",
+     "ball": "park"
+    },
+    "bottom": {
+     "species": "bellsprout",
+     "ball": "poke"
+    }
+   }
+  },
+  {
+   "id": "128",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_128.png",
+   "halves": {
+    "top": {
+     "species": "butterfree",
+     "ball": "safari"
+    },
+    "bottom": {
+     "species": "bulbasaur",
+     "ball": "heavy"
+    }
+   }
+  },
+  {
+   "id": "129",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_129.png",
+   "halves": {
+    "bottom": {
+     "species": "tangela",
+     "ball": "dive"
+    },
+    "top": {
+     "species": "dustox",
+     "ball": "sports"
+    }
+   }
+  },
+  {
+   "id": "130",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_130.png",
+   "halves": {
+    "top": {
+     "species": "beautifly",
+     "ball": "poke"
+    },
+    "bottom": {
+     "species": "volbeat",
+     "ball": "level"
+    }
+   }
+  },
+  {
+   "id": "131",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_131.png",
+   "halves": {
+    "top": {
+     "species": "venomoth",
+     "ball": "heavy"
+    },
+    "bottom": {
+     "species": "bulbasaur",
+     "ball": "friend"
+    }
+   }
+  },
+  {
+   "id": "132",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_132.png",
+   "halves": {
+    "top": {
+     "species": "pidgey",
+     "ball": "dive"
+    },
+    "bottom": {
+     "species": "clefairy",
+     "ball": "park"
+    }
+   }
+  },
+  {
+   "id": "133",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_133.png",
+   "halves": {
+    "bottom": {
+     "species": "clefairy",
+     "ball": "safari"
+    },
+    "top": {
+     "species": "mothim",
+     "ball": "heavy"
+    }
+   }
+  },
+  {
+   "id": "134",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_134.png",
+   "halves": {
+    "bottom": {
+     "species": "staryu",
+     "ball": "sports"
+    },
+    "top": {
+     "species": "geodude",
+     "ball": "dive"
+    }
+   }
+  },
+  {
+   "id": "135",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_135.png",
+   "halves": {
+    "bottom": {
+     "species": "volbeat",
+     "ball": "poke"
+    },
+    "top": {
+     "species": "geodude",
+     "ball": "sports"
+    }
+   }
+  },
+  {
+   "id": "136",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_136.png",
+   "halves": {
+    "top": {
+     "species": "taillow",
+     "ball": "park"
+    },
+    "bottom": {
+     "species": "staryu",
+     "ball": "heavy"
+    }
+   }
+  },
+  {
+   "id": "137",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_137.png",
+   "halves": {
+    "top": {
+     "species": "farfetch_d",
+     "ball": "friend"
+    },
+    "bottom": {
+     "species": "volbeat",
+     "ball": "dive"
+    }
+   }
+  },
+  {
+   "id": "138",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_138.png",
+   "halves": {
+    "bottom": {
+     "species": "tangela",
+     "ball": "level"
+    },
+    "top": {
+     "species": "butterfree",
+     "ball": "park"
+    }
+   }
+  },
+  {
+   "id": "139",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_139.png",
+   "halves": {
+    "top": {
+     "species": "mothim",
+     "ball": "safari"
+    },
+    "bottom": {
+     "species": "jynx",
+     "ball": "heavy"
+    }
+   }
+  },
+  {
+   "id": "140",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_140.png",
+   "halves": {
+    "bottom": {
+     "species": "volbeat",
+     "ball": "park"
+    },
+    "top": {
+     "species": "mothim",
+     "ball": "sports"
+    }
+   }
+  },
+  {
+   "id": "141",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_141.png",
+   "halves": {
+    "top": {
+     "species": "venomoth",
+     "ball": "poke"
+    },
+    "bottom": {
+     "species": "mr_mime",
+     "ball": "safari"
+    }
+   }
+  },
+  {
+   "id": "142",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_142.png",
+   "halves": {
+    "top": {
+     "species": "spearow",
+     "ball": "heavy"
+    },
+    "bottom": {
+     "species": "clefairy",
+     "ball": "sports"
+    }
+   }
+  },
+  {
+   "id": "143",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_143.png",
+   "halves": {
+    "top": {
+     "species": "pikipek",
+     "ball": "dive"
+    },
+    "bottom": {
+     "species": "bellsprout",
+     "ball": "poke"
+    }
+   }
+  },
+  {
+   "id": "144",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_144.png",
+   "halves": {
+    "top": {
+     "species": "farfetch_d",
+     "ball": "poke"
+    },
+    "bottom": {
+     "species": "slowpoke",
+     "ball": "heavy"
+    }
+   }
+  },
+  {
+   "id": "145",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_145.png",
+   "halves": {
+    "top": {
+     "species": "hoothoot",
+     "ball": "friend"
+    },
+    "bottom": {
+     "species": "abra",
+     "ball": "dive"
+    }
+   }
+  },
+  {
+   "id": "146",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_146.png",
+   "halves": {
+    "bottom": {
+     "species": "lapras",
+     "ball": "level"
+    },
+    "top": {
+     "species": "geodude",
+     "ball": "park"
+    }
+   }
+  },
+  {
+   "id": "147",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_147.png",
+   "halves": {
+    "top": {
+     "species": "dustox",
+     "ball": "friend"
+    },
+    "bottom": {
+     "species": "psyduck",
+     "ball": "safari"
+    }
+   }
+  },
+  {
+   "id": "148",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_148.png",
+   "halves": {
+    "bottom": {
+     "species": "staryu",
+     "ball": "park"
+    },
+    "top": {
+     "species": "mothim",
+     "ball": "level"
+    }
+   }
+  },
+  {
+   "id": "149",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_149.png",
+   "halves": {
+    "top": {
+     "species": "beautifly",
+     "ball": "friend"
+    },
+    "bottom": {
+     "species": "psyduck",
+     "ball": "safari"
+    }
+   }
+  },
+  {
+   "id": "150",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_150.png",
+   "halves": {
+    "top": {
+     "species": "pidgey",
+     "ball": "dive"
+    },
+    "bottom": {
+     "species": "exeggcute",
+     "ball": "sports"
+    }
+   }
+  },
+  {
+   "id": "151",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_151.png",
+   "halves": {
+    "top": {
+     "species": "spearow",
+     "ball": "safari"
+    },
+    "bottom": {
+     "species": "staryu",
+     "ball": "poke"
+    }
+   }
+  },
+  {
+   "id": "152",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_152.png",
+   "halves": {
+    "top": {
+     "species": "farfetch_d",
+     "ball": "sports"
+    },
+    "bottom": {
+     "species": "oddish",
+     "ball": "heavy"
+    }
+   }
+  },
+  {
+   "id": "153",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_153.png",
+   "halves": {
+    "top": {
+     "species": "hoothoot",
+     "ball": "poke"
+    },
+    "bottom": {
+     "species": "staryu",
+     "ball": "dive"
+    }
+   }
+  },
+  {
+   "id": "154",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_154.png",
+   "halves": {
+    "top": {
+     "species": "pidgey",
+     "ball": "heavy"
+    },
+    "bottom": {
+     "species": "oddish",
+     "ball": "level"
+    }
+   }
+  },
+  {
+   "id": "155",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_155.png",
+   "halves": {
+    "bottom": {
+     "species": "bellsprout",
+     "ball": "friend"
+    },
+    "top": {
+     "species": "geodude",
+     "ball": "safari"
+    }
+   }
+  },
+  {
+   "id": "156",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_156.png",
+   "halves": {
+    "top": {
+     "species": "butterfree",
+     "ball": "safari"
+    },
+    "bottom": {
+     "species": "bulbasaur",
+     "ball": "park"
+    }
+   }
+  },
+  {
+   "id": "157",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_157.png",
+   "halves": {
+    "top": {
+     "species": "dustox",
+     "ball": "level"
+    },
+    "bottom": {
+     "species": "slowpoke",
+     "ball": "safari"
+    }
+   }
+  },
+  {
+   "id": "158",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_158.png",
+   "halves": {
+    "top": {
+     "species": "beautifly",
+     "ball": "sports"
+    },
+    "bottom": {
+     "species": "jynx",
+     "ball": "friend"
+    }
+   }
+  },
+  {
+   "id": "159",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_159.png",
+   "halves": {
+    "top": {
+     "species": "venomoth",
+     "ball": "park"
+    },
+    "bottom": {
+     "species": "mr_mime",
+     "ball": "poke"
+    }
+   }
+  },
+  {
+   "id": "160",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_160.png",
+   "halves": {
+    "top": {
+     "species": "taillow",
+     "ball": "poke"
+    },
+    "bottom": {
+     "species": "exeggcute",
+     "ball": "heavy"
+    }
+   }
+  },
+  {
+   "id": "161",
+   "kind": "vertical",
+   "expansion": "kanto",
+   "image": "vertical/base/pokemon_shuffle_card_161.png",
+   "halves": {
+    "top": {
+     "species": "pikipek",
+     "ball": "level"
+    },
+    "bottom": {
+     "species": "abra",
+     "ball": "dive"
+    }
+   }
+  },
+  {
+   "id": "p012_v1",
+   "kind": "vertical",
+   "expansion": "promo",
+   "image": "vertical/promotional_cards/pokemon_shuffle_card_p012_v1.png",
+   "halves": {
+    "bottom": {
+     "species": "sunflora",
+     "ball": "sports"
+    },
+    "top": {
+     "species": "celebi_promo",
+     "ball": "level"
+    }
+   }
+  },
+  {
+   "id": "p017",
+   "kind": "vertical",
+   "expansion": "promo",
+   "image": "vertical/promotional_cards/pokemon_shuffle_card_p017.png",
+   "halves": {
+    "top": {
+     "species": "zubat",
+     "ball": "heavy"
+    },
+    "bottom": {
+     "species": "kangaskhan",
+     "ball": "level"
+    }
+   }
+  },
+  {
+   "id": "p020",
+   "kind": "vertical",
+   "expansion": "promo",
+   "image": "vertical/promotional_cards/pokemon_shuffle_card_p020.png",
+   "halves": {
+    "top": {
+     "species": "starly",
+     "ball": "poke"
+    },
+    "bottom": {
+     "species": "bulbassauro_apaixonado",
+     "ball": "level"
+    }
+   }
+  },
+  {
+   "id": "p024",
+   "kind": "vertical",
+   "expansion": "promo",
+   "image": "vertical/promotional_cards/pokemon_shuffle_card_p024.png",
+   "halves": {
+    "top": {
+     "species": "sewaddle",
+     "ball": "heavy"
+    },
+    "bottom": {
+     "species": "dewpider",
+     "ball": "poke"
+    }
+   }
+  },
+  {
+   "id": "p026",
+   "kind": "vertical",
+   "expansion": "promo",
+   "image": "vertical/promotional_cards/pokemon_shuffle_card_p026.png",
+   "halves": {
+    "top": {
+     "species": "mankey",
+     "ball": "heavy"
+    },
+    "bottom": {
+     "species": "gyarados",
+     "ball": "park"
+    }
+   }
+  },
+  {
+   "id": "p027",
+   "kind": "vertical",
+   "expansion": "promo",
+   "image": "vertical/promotional_cards/pokemon_shuffle_card_p027.png",
+   "halves": {
+    "top": {
+     "species": "gengar",
+     "ball": "poke"
+    },
+    "bottom": {
+     "species": "corsola_galar",
+     "ball": "safari"
+    }
+   }
+  },
+  {
+   "id": "p029",
+   "kind": "vertical",
+   "expansion": "promo",
+   "image": "vertical/promotional_cards/pokemon_shuffle_card_p029.png",
+   "halves": {
+    "top": {
+     "species": "aerodactyl",
+     "ball": "safari"
+    },
+    "bottom": {
+     "species": "machamp",
+     "ball": "dive"
+    }
+   }
+  },
+  {
+   "id": "p002",
+   "kind": "vertical",
+   "expansion": "sinnoh",
+   "image": "vertical/expansion_three/pokemon_shuffle_card_p002.png",
+   "halves": {
+    "top": {
+     "species": "mega_pidgeot",
+     "ball": "sports"
+    },
+    "bottom": {
+     "species": "gigantamax_lapras",
+     "ball": "park"
+    }
+   }
+  },
+  {
+   "id": "p006",
+   "kind": "vertical",
+   "expansion": "sinnoh",
+   "image": "vertical/expansion_three/pokemon_shuffle_card_p006.png",
+   "halves": {
+    "top": {
+     "species": "lugia",
+     "ball": "friend"
+    },
+    "bottom": {
+     "species": "unown",
+     "ball": "level"
+    }
+   }
+  },
+  {
+   "id": "p008",
+   "kind": "vertical",
+   "expansion": "sinnoh",
+   "image": "vertical/expansion_three/pokemon_shuffle_card_p008.png",
+   "halves": {
+    "top": {
+     "species": "zapdos_galar",
+     "ball": "poke"
+    },
+    "bottom": {
+     "species": "illumise",
+     "ball": "level"
+    }
+   }
+  },
+  {
+   "id": "p010",
+   "kind": "vertical",
+   "expansion": "sinnoh",
+   "image": "vertical/expansion_three/pokemon_shuffle_card_p010.png",
+   "halves": {
+    "top": {
+     "species": "togepi",
+     "ball": "friend"
+    },
+    "bottom": {
+     "species": "smoochum",
+     "ball": "dive"
+    }
+   }
+  },
+  {
+   "id": "p012",
+   "kind": "vertical",
+   "expansion": "sinnoh",
+   "image": "vertical/expansion_three/pokemon_shuffle_card_p012.png",
+   "halves": {
+    "top": {
+     "species": "celebi",
+     "ball": "level"
+    },
+    "bottom": {
+     "species": "sunflora",
+     "ball": "sports"
+    }
+   }
+  },
+  {
+   "id": "p028",
+   "kind": "vertical",
+   "expansion": "sinnoh",
+   "image": "vertical/expansion_three/pokemon_shuffle_card_p028.png",
+   "halves": {
+    "top": {
+     "species": "volcarona",
+     "ball": "dive"
+    },
+    "bottom": {
+     "species": "scovillain",
+     "ball": "moon"
+    }
+   }
+  },
+  {
+   "id": "b25",
+   "kind": "horizontal",
+   "expansion": "hoenn",
+   "image": "horizontal/expansion_two/pokemon_shuffle_card_b25.png",
+   "halves": {
+    "left": {
+     "species": "raichu",
+     "ball": "friend"
+    },
+    "right": {
+     "species": "heracross",
+     "ball": "poke"
+    }
+   }
+  },
+  {
+   "id": "b26",
+   "kind": "horizontal",
+   "expansion": "hoenn",
+   "image": "horizontal/expansion_two/pokemon_shuffle_card_b26.png",
+   "halves": {
+    "left": {
+     "species": "electrike",
+     "ball": "safari"
+    },
+    "right": {
+     "species": "raichu",
+     "ball": "poke"
+    }
+   }
+  },
+  {
+   "id": "b27",
+   "kind": "horizontal",
+   "expansion": "hoenn",
+   "image": "horizontal/expansion_two/pokemon_shuffle_card_b27.png",
+   "halves": {
+    "left": {
+     "species": "raichu",
+     "ball": "heavy"
+    },
+    "right": {
+     "species": "zigzagoon",
+     "ball": "sports"
+    }
+   }
+  },
+  {
+   "id": "b28",
+   "kind": "horizontal",
+   "expansion": "hoenn",
+   "image": "horizontal/expansion_two/pokemon_shuffle_card_b28.png",
+   "halves": {
+    "left": {
+     "species": "torchic",
+     "ball": "level"
+    },
+    "right": {
+     "species": "pichu_hoenn",
+     "ball": "heavy"
+    }
+   }
+  },
+  {
+   "id": "b29",
+   "kind": "horizontal",
+   "expansion": "hoenn",
+   "image": "horizontal/expansion_two/pokemon_shuffle_card_b29.png",
+   "halves": {
+    "left": {
+     "species": "pichu_hoenn",
+     "ball": "sports"
+    },
+    "right": {
+     "species": "nincada",
+     "ball": "park"
+    }
+   }
+  },
+  {
+   "id": "b30",
+   "kind": "horizontal",
+   "expansion": "hoenn",
+   "image": "horizontal/expansion_two/pokemon_shuffle_card_b30.png",
+   "halves": {
+    "right": {
+     "species": "pichu_hoenn",
+     "ball": "dive"
+    },
+    "left": {
+     "species": "mudkip",
+     "ball": "heavy"
+    }
+   }
+  },
+  {
+   "id": "b31",
+   "kind": "horizontal",
+   "expansion": "hoenn",
+   "image": "horizontal/expansion_two/pokemon_shuffle_card_b31.png",
+   "halves": {
+    "left": {
+     "species": "heracross",
+     "ball": "park"
+    },
+    "right": {
+     "species": "torchic",
+     "ball": "poke"
+    }
+   }
+  },
+  {
+   "id": "b32",
+   "kind": "horizontal",
+   "expansion": "hoenn",
+   "image": "horizontal/expansion_two/pokemon_shuffle_card_b32.png",
+   "halves": {
+    "right": {
+     "species": "heracross",
+     "ball": "friend"
+    },
+    "left": {
+     "species": "zigzagoon",
+     "ball": "safari"
+    }
+   }
+  },
+  {
+   "id": "b33",
+   "kind": "horizontal",
+   "expansion": "hoenn",
+   "image": "horizontal/expansion_two/pokemon_shuffle_card_b33.png",
+   "halves": {
+    "left": {
+     "species": "torchic",
+     "ball": "friend"
+    },
+    "right": {
+     "species": "electrike",
+     "ball": "park"
+    }
+   }
+  },
+  {
+   "id": "b34",
+   "kind": "horizontal",
+   "expansion": "hoenn",
+   "image": "horizontal/expansion_two/pokemon_shuffle_card_b34.png",
+   "halves": {
+    "left": {
+     "species": "electrike",
+     "ball": "park"
+    },
+    "right": {
+     "species": "mudkip",
+     "ball": "poke"
+    }
+   }
+  },
+  {
+   "id": "b35",
+   "kind": "horizontal",
+   "expansion": "hoenn",
+   "image": "horizontal/expansion_two/pokemon_shuffle_card_b35.png",
+   "halves": {
+    "right": {
+     "species": "mudkip",
+     "ball": "safari"
+    },
+    "left": {
+     "species": "nincada",
+     "ball": "friend"
+    }
+   }
+  },
+  {
+   "id": "b36",
+   "kind": "horizontal",
+   "expansion": "hoenn",
+   "image": "horizontal/expansion_two/pokemon_shuffle_card_b36.png",
+   "halves": {
+    "right": {
+     "species": "nincada",
+     "ball": "safari"
+    },
+    "left": {
+     "species": "zigzagoon",
+     "ball": "poke"
+    }
+   }
+  },
+  {
+   "id": "a15",
+   "kind": "horizontal",
+   "expansion": "johto",
+   "image": "horizontal/expansion_one/pokemon_shuffle_card_a15.png",
+   "halves": {
+    "left": {
+     "species": "phanpy",
+     "ball": "park"
+    },
+    "right": {
+     "species": "mareep",
+     "ball": "love"
+    }
+   }
+  },
+  {
+   "id": "a16",
+   "kind": "horizontal",
+   "expansion": "johto",
+   "image": "horizontal/expansion_one/pokemon_shuffle_card_a16.png",
+   "halves": {
+    "left": {
+     "species": "phanpy",
+     "ball": "master"
+    },
+    "right": {
+     "species": "hoppip",
+     "ball": "dive"
+    }
+   }
+  },
+  {
+   "id": "a17",
+   "kind": "horizontal",
+   "expansion": "johto",
+   "image": "horizontal/expansion_one/pokemon_shuffle_card_a17.png",
+   "halves": {
+    "left": {
+     "species": "diglett_alola",
+     "ball": "heavy"
+    },
+    "right": {
+     "species": "phanpy",
+     "ball": "love"
+    }
+   }
+  },
+  {
+   "id": "a18",
+   "kind": "horizontal",
+   "expansion": "johto",
+   "image": "horizontal/expansion_one/pokemon_shuffle_card_a18.png",
+   "halves": {
+    "right": {
+     "species": "phanpy",
+     "ball": "friend"
+    },
+    "left": {
+     "species": "raikou",
+     "ball": "master"
+    }
+   }
+  },
+  {
+   "id": "a19",
+   "kind": "horizontal",
+   "expansion": "johto",
+   "image": "horizontal/expansion_one/pokemon_shuffle_card_a19.png",
+   "halves": {
+    "right": {
+     "species": "hoppip",
+     "ball": "park"
+    },
+    "left": {
+     "species": "mareep",
+     "ball": "master"
+    }
+   }
+  },
+  {
+   "id": "a20",
+   "kind": "horizontal",
+   "expansion": "johto",
+   "image": "horizontal/expansion_one/pokemon_shuffle_card_a20.png",
+   "halves": {
+    "right": {
+     "species": "mareep",
+     "ball": "dive"
+    },
+    "left": {
+     "species": "diglett_alola",
+     "ball": "master"
+    }
+   }
+  },
+  {
+   "id": "a21",
+   "kind": "horizontal",
+   "expansion": "johto",
+   "image": "horizontal/expansion_one/pokemon_shuffle_card_a21.png",
+   "halves": {
+    "left": {
+     "species": "cyndaquil",
+     "ball": "heavy"
+    },
+    "right": {
+     "species": "raikou",
+     "ball": "love"
+    }
+   }
+  },
+  {
+   "id": "a22",
+   "kind": "horizontal",
+   "expansion": "johto",
+   "image": "horizontal/expansion_one/pokemon_shuffle_card_a22.png",
+   "halves": {
+    "left": {
+     "species": "hoppip",
+     "ball": "master"
+    },
+    "right": {
+     "species": "cyndaquil",
+     "ball": "love"
+    }
+   }
+  },
+  {
+   "id": "a23",
+   "kind": "horizontal",
+   "expansion": "johto",
+   "image": "horizontal/expansion_one/pokemon_shuffle_card_a23.png",
+   "halves": {
+    "right": {
+     "species": "raikou",
+     "ball": "dive"
+    },
+    "left": {
+     "species": "hoppip",
+     "ball": "love"
+    }
+   }
+  },
+  {
+   "id": "a36",
+   "kind": "horizontal",
+   "expansion": "johto",
+   "image": "horizontal/expansion_one/pokemon_shuffle_card_a36.png",
+   "halves": {
+    "left": {
+     "species": "cyndaquil",
+     "ball": "master"
+    },
+    "right": {
+     "species": "diglett_alola",
+     "ball": "love"
+    }
+   }
+  },
+  {
+   "id": "070",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_070.png",
+   "halves": {
+    "left": {
+     "species": "diglett",
+     "ball": "level"
+    },
+    "right": {
+     "species": "sandshrew",
+     "ball": "dive"
+    }
+   }
+  },
+  {
+   "id": "071",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_071.png",
+   "halves": {
+    "left": {
+     "species": "diglett",
+     "ball": "safari"
+    },
+    "right": {
+     "species": "ponyta",
+     "ball": "level"
+    }
+   }
+  },
+  {
+   "id": "072",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_072.png",
+   "halves": {
+    "left": {
+     "species": "diglett",
+     "ball": "heavy"
+    },
+    "right": {
+     "species": "eevee",
+     "ball": "safari"
+    }
+   }
+  },
+  {
+   "id": "073",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_073.png",
+   "halves": {
+    "right": {
+     "species": "diglett",
+     "ball": "poke"
+    },
+    "left": {
+     "species": "ditto",
+     "ball": "dive"
+    }
+   }
+  },
+  {
+   "id": "074",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_074.png",
+   "halves": {
+    "right": {
+     "species": "diglett",
+     "ball": "heavy"
+    },
+    "left": {
+     "species": "pikachu",
+     "ball": "poke"
+    }
+   }
+  },
+  {
+   "id": "075",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_075.png",
+   "halves": {
+    "right": {
+     "species": "diglett",
+     "ball": "level"
+    },
+    "left": {
+     "species": "charmander",
+     "ball": "poke"
+    }
+   }
+  },
+  {
+   "id": "076",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_076.png",
+   "halves": {
+    "left": {
+     "species": "ditto",
+     "ball": "heavy"
+    },
+    "right": {
+     "species": "voltorb",
+     "ball": "park"
+    }
+   }
+  },
+  {
+   "id": "077",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_077.png",
+   "halves": {
+    "right": {
+     "species": "sandshrew",
+     "ball": "dive"
+    },
+    "left": {
+     "species": "charmander",
+     "ball": "poke"
+    }
+   }
+  },
+  {
+   "id": "078",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_078.png",
+   "halves": {
+    "left": {
+     "species": "vulpix",
+     "ball": "sports"
+    },
+    "right": {
+     "species": "pikachu",
+     "ball": "safari"
+    }
+   }
+  },
+  {
+   "id": "079",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_079.png",
+   "halves": {
+    "left": {
+     "species": "snorlax",
+     "ball": "level"
+    },
+    "right": {
+     "species": "ditto",
+     "ball": "heavy"
+    }
+   }
+  },
+  {
+   "id": "080",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_080.png",
+   "halves": {
+    "left": {
+     "species": "cubone",
+     "ball": "poke"
+    },
+    "right": {
+     "species": "snorlax",
+     "ball": "sports"
+    }
+   }
+  },
+  {
+   "id": "081",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_081.png",
+   "halves": {
+    "right": {
+     "species": "snorlax",
+     "ball": "park"
+    },
+    "left": {
+     "species": "electabuzz",
+     "ball": "level"
+    }
+   }
+  },
+  {
+   "id": "082",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_082.png",
+   "halves": {
+    "left": {
+     "species": "vulpix",
+     "ball": "heavy"
+    },
+    "right": {
+     "species": "cubone",
+     "ball": "sports"
+    }
+   }
+  },
+  {
+   "id": "083",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_083.png",
+   "halves": {
+    "right": {
+     "species": "diglett",
+     "ball": "friend"
+    },
+    "left": {
+     "species": "rhyhorn",
+     "ball": "dive"
+    }
+   }
+  },
+  {
+   "id": "084",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_084.png",
+   "halves": {
+    "left": {
+     "species": "pikachu",
+     "ball": "friend"
+    },
+    "right": {
+     "species": "cubone",
+     "ball": "safari"
+    }
+   }
+  },
+  {
+   "id": "085",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_085.png",
+   "halves": {
+    "left": {
+     "species": "sandshrew",
+     "ball": "sports"
+    },
+    "right": {
+     "species": "scyther",
+     "ball": "safari"
+    }
+   }
+  },
+  {
+   "id": "086",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_086.png",
+   "halves": {
+    "left": {
+     "species": "eevee",
+     "ball": "level"
+    },
+    "right": {
+     "species": "caterpie",
+     "ball": "dive"
+    }
+   }
+  },
+  {
+   "id": "087",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_087.png",
+   "halves": {
+    "left": {
+     "species": "pikachu",
+     "ball": "poke"
+    },
+    "right": {
+     "species": "voltorb",
+     "ball": "sports"
+    }
+   }
+  },
+  {
+   "id": "088",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_088.png",
+   "halves": {
+    "right": {
+     "species": "pikachu",
+     "ball": "dive"
+    },
+    "left": {
+     "species": "magnemite",
+     "ball": "level"
+    }
+   }
+  },
+  {
+   "id": "089",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_089.png",
+   "halves": {
+    "right": {
+     "species": "voltorb",
+     "ball": "friend"
+    },
+    "left": {
+     "species": "magnemite",
+     "ball": "level"
+    }
+   }
+  },
+  {
+   "id": "090",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_090.png",
+   "halves": {
+    "left": {
+     "species": "electabuzz",
+     "ball": "heavy"
+    },
+    "right": {
+     "species": "magnemite",
+     "ball": "poke"
+    }
+   }
+  },
+  {
+   "id": "091",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_091.png",
+   "halves": {
+    "left": {
+     "species": "caterpie",
+     "ball": "dive"
+    },
+    "right": {
+     "species": "rhyhorn",
+     "ball": "park"
+    }
+   }
+  },
+  {
+   "id": "092",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_092.png",
+   "halves": {
+    "left": {
+     "species": "rattata",
+     "ball": "park"
+    },
+    "right": {
+     "species": "vulpix",
+     "ball": "safari"
+    }
+   }
+  },
+  {
+   "id": "093",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_093.png",
+   "halves": {
+    "left": {
+     "species": "ponyta",
+     "ball": "park"
+    },
+    "right": {
+     "species": "rattata",
+     "ball": "dive"
+    }
+   }
+  },
+  {
+   "id": "094",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_094.png",
+   "halves": {
+    "left": {
+     "species": "eevee",
+     "ball": "level"
+    },
+    "right": {
+     "species": "onix",
+     "ball": "heavy"
+    }
+   }
+  },
+  {
+   "id": "095",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_095.png",
+   "halves": {
+    "left": {
+     "species": "rattata",
+     "ball": "heavy"
+    },
+    "right": {
+     "species": "charmander",
+     "ball": "park"
+    }
+   }
+  },
+  {
+   "id": "096",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_096.png",
+   "halves": {
+    "right": {
+     "species": "rattata",
+     "ball": "safari"
+    },
+    "left": {
+     "species": "growlithe",
+     "ball": "park"
+    }
+   }
+  },
+  {
+   "id": "097",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_097.png",
+   "halves": {
+    "right": {
+     "species": "caterpie",
+     "ball": "dive"
+    },
+    "left": {
+     "species": "scyther",
+     "ball": "friend"
+    }
+   }
+  },
+  {
+   "id": "098",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_098.png",
+   "halves": {
+    "right": {
+     "species": "scyther",
+     "ball": "sports"
+    },
+    "left": {
+     "species": "onix",
+     "ball": "dive"
+    }
+   }
+  },
+  {
+   "id": "099",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_099.png",
+   "halves": {
+    "left": {
+     "species": "voltorb",
+     "ball": "level"
+    },
+    "right": {
+     "species": "pichu",
+     "ball": "poke"
+    }
+   }
+  },
+  {
+   "id": "100",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_100.png",
+   "halves": {
+    "right": {
+     "species": "onix",
+     "ball": "heavy"
+    },
+    "left": {
+     "species": "growlithe",
+     "ball": "safari"
+    }
+   }
+  },
+  {
+   "id": "101",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_101.png",
+   "halves": {
+    "right": {
+     "species": "rhyhorn",
+     "ball": "level"
+    },
+    "left": {
+     "species": "voltorb",
+     "ball": "heavy"
+    }
+   }
+  },
+  {
+   "id": "102",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_102.png",
+   "halves": {
+    "left": {
+     "species": "cubone",
+     "ball": "park"
+    },
+    "right": {
+     "species": "growlithe",
+     "ball": "friend"
+    }
+   }
+  },
+  {
+   "id": "103",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_103.png",
+   "halves": {
+    "left": {
+     "species": "diglett",
+     "ball": "park"
+    },
+    "right": {
+     "species": "electabuzz",
+     "ball": "sports"
+    }
+   }
+  },
+  {
+   "id": "104",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_104.png",
+   "halves": {
+    "right": {
+     "species": "ponyta",
+     "ball": "level"
+    },
+    "left": {
+     "species": "onix",
+     "ball": "poke"
+    }
+   }
+  },
+  {
+   "id": "105",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_105.png",
+   "halves": {
+    "right": {
+     "species": "electabuzz",
+     "ball": "safari"
+    },
+    "left": {
+     "species": "pichu",
+     "ball": "sports"
+    }
+   }
+  },
+  {
+   "id": "106",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_106.png",
+   "halves": {
+    "left": {
+     "species": "eevee",
+     "ball": "park"
+    },
+    "right": {
+     "species": "pichu",
+     "ball": "safari"
+    }
+   }
+  },
+  {
+   "id": "107",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_107.png",
+   "halves": {
+    "right": {
+     "species": "ditto",
+     "ball": "friend"
+    },
+    "left": {
+     "species": "rhyhorn",
+     "ball": "dive"
+    }
+   }
+  },
+  {
+   "id": "108",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_108.png",
+   "halves": {
+    "right": {
+     "species": "rhyhorn",
+     "ball": "heavy"
+    },
+    "left": {
+     "species": "pichu",
+     "ball": "safari"
+    }
+   }
+  },
+  {
+   "id": "109",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_109.png",
+   "halves": {
+    "left": {
+     "species": "diglett",
+     "ball": "friend"
+    },
+    "right": {
+     "species": "cubone",
+     "ball": "sports"
+    }
+   }
+  },
+  {
+   "id": "110",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_110.png",
+   "halves": {
+    "right": {
+     "species": "eevee",
+     "ball": "dive"
+    },
+    "left": {
+     "species": "rhyhorn",
+     "ball": "sports"
+    }
+   }
+  },
+  {
+   "id": "111",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_111.png",
+   "halves": {
+    "left": {
+     "species": "diglett",
+     "ball": "friend"
+    },
+    "right": {
+     "species": "electabuzz",
+     "ball": "sports"
+    }
+   }
+  },
+  {
+   "id": "112",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_112.png",
+   "halves": {
+    "right": {
+     "species": "diglett",
+     "ball": "poke"
+    },
+    "left": {
+     "species": "caterpie",
+     "ball": "heavy"
+    }
+   }
+  },
+  {
+   "id": "113",
+   "kind": "horizontal",
+   "expansion": "kanto",
+   "image": "horizontal/base/pokemon_shuffle_card_113.png",
+   "halves": {
+    "left": {
+     "species": "sandshrew",
+     "ball": "sports"
+    },
+    "right": {
+     "species": "magnemite",
+     "ball": "friend"
+    }
+   }
+  },
+  {
+   "id": "es01",
+   "kind": "horizontal",
+   "expansion": "promo",
+   "image": "horizontal/promotional_cards/pokemon_shuffle_card_es01.png",
+   "halves": {
+    "left": {
+     "species": "mew",
+     "ball": null
+    },
+    "right": {
+     "species": "mewtwo",
+     "ball": null
+    }
+   }
+  },
+  {
+   "id": "es02",
+   "kind": "horizontal",
+   "expansion": "promo",
+   "image": "horizontal/promotional_cards/pokemon_shuffle_card_es02.png",
+   "halves": {
+    "left": {
+     "species": "scyther_promo",
+     "ball": "friend"
+    },
+    "right": {
+     "species": "electabuzz_promo",
+     "ball": "level"
+    }
+   }
+  },
+  {
+   "id": "p003",
+   "kind": "horizontal",
+   "expansion": "promo",
+   "image": "horizontal/promotional_cards/pokemon_shuffle_card_p003.png",
+   "halves": {
+    "left": {
+     "species": "moltres_galar",
+     "ball": "sports"
+    },
+    "right": {
+     "species": "dugtrio_alola",
+     "ball": "dive"
+    }
+   }
+  },
+  {
+   "id": "p009_v1",
+   "kind": "horizontal",
+   "expansion": "promo",
+   "image": "horizontal/promotional_cards/pokemon_shuffle_card_p009_v1.png",
+   "halves": {
+    "left": {
+     "species": "mega_ampharos",
+     "ball": "friend"
+    },
+    "right": {
+     "species": "thievul",
+     "ball": "safari"
+    }
+   }
+  },
+  {
+   "id": "p013",
+   "kind": "horizontal",
+   "expansion": "promo",
+   "image": "horizontal/promotional_cards/pokemon_shuffle_card_p013.png",
+   "halves": {
+    "left": {
+     "species": "zigzagoon_galar",
+     "ball": "sports"
+    },
+    "right": {
+     "species": "pichu_promo",
+     "ball": "dive"
+    }
+   }
+  },
+  {
+   "id": "p021",
+   "kind": "horizontal",
+   "expansion": "promo",
+   "image": "horizontal/promotional_cards/pokemon_shuffle_card_p021.png",
+   "halves": {
+    "left": {
+     "species": "charizard",
+     "ball": "park"
+    },
+    "right": {
+     "species": "charmander_promo",
+     "ball": "safari"
+    }
+   }
+  },
+  {
+   "id": "p005",
+   "kind": "horizontal",
+   "expansion": "sinnoh",
+   "image": "horizontal/expansion_three/pokemon_shuffle_card_p005.png",
+   "halves": {
+    "left": {
+     "species": "scizor",
+     "ball": "safari"
+    },
+    "right": {
+     "species": "stufful",
+     "ball": "hisuian"
+    }
+   }
+  },
+  {
+   "id": "p007",
+   "kind": "horizontal",
+   "expansion": "sinnoh",
+   "image": "horizontal/expansion_three/pokemon_shuffle_card_p007.png",
+   "halves": {
+    "left": {
+     "species": "mega_manectric",
+     "ball": "park"
+    },
+    "right": {
+     "species": "articuno_galar",
+     "ball": "safari"
+    }
+   }
+  },
+  {
+   "id": "p009",
+   "kind": "horizontal",
+   "expansion": "sinnoh",
+   "image": "horizontal/expansion_three/pokemon_shuffle_card_p009.png",
+   "halves": {
+    "left": {
+     "species": "marowak_alola",
+     "ball": "safari"
+    },
+    "right": {
+     "species": "sandshrew_alola",
+     "ball": "park"
+    }
+   }
+  },
+  {
+   "id": "p011",
+   "kind": "horizontal",
+   "expansion": "sinnoh",
+   "image": "horizontal/expansion_three/pokemon_shuffle_card_p011.png",
+   "halves": {
+    "left": {
+     "species": "zeraora",
+     "ball": "friend"
+    },
+    "right": {
+     "species": "jigglypuff",
+     "ball": "dive"
+    }
+   }
+  },
+  {
+   "id": "p016",
+   "kind": "horizontal",
+   "expansion": "sinnoh",
+   "image": "horizontal/expansion_three/pokemon_shuffle_card_p016.png",
+   "halves": {
+    "left": {
+     "species": "gigantamax_eevee",
+     "ball": "safari"
+    },
+    "right": {
+     "species": "lickitung",
+     "ball": "heavy"
+    }
+   }
+  }
+ ],
+ "other_cards": [
+  {
+   "id": "067",
+   "kind": "rocket",
+   "expansion": "kanto",
+   "image": "other/base/pokemon_shuffle_card_067.png"
+  },
+  {
+   "id": "068",
+   "kind": "rocket",
+   "expansion": "kanto",
+   "image": "other/base/pokemon_shuffle_card_068.png"
+  },
+  {
+   "id": "069",
+   "kind": "rocket",
+   "expansion": "kanto",
+   "image": "other/base/pokemon_shuffle_card_069.png"
+  },
+  {
+   "id": "pc01",
+   "kind": "pokecentro",
+   "expansion": "kanto",
+   "name": "Pokécentro",
+   "scoring": {
+    "per_card": 1
+   },
+   "image": "other/base/pokemon_shuffle_card_pc01.png"
+  },
+  {
+   "id": "pc02",
+   "kind": "pokecentro",
+   "expansion": "kanto",
+   "name": "Pokécentro",
+   "scoring": {
+    "per_card": 1
+   },
+   "image": "other/base/pokemon_shuffle_card_pc02.png"
+  },
+  {
+   "id": "pc03",
+   "kind": "pokecentro",
+   "expansion": "kanto",
+   "name": "Pokécentro",
+   "scoring": {
+    "per_card": 1
+   },
+   "image": "other/base/pokemon_shuffle_card_pc03.png"
+  },
+  {
+   "id": "pc04",
+   "kind": "pokecentro",
+   "expansion": "kanto",
+   "name": "Pokécentro",
+   "scoring": {
+    "per_card": 1
+   },
+   "image": "other/base/pokemon_shuffle_card_pc04.png"
+  },
+  {
+   "id": "pc05",
+   "kind": "pokecentro",
+   "expansion": "kanto",
+   "name": "Pokécentro",
+   "scoring": {
+    "per_card": 1
+   },
+   "image": "other/base/pokemon_shuffle_card_pc05.png"
+  },
+  {
+   "id": "pc06",
+   "kind": "pokecentro",
+   "expansion": "sinnoh",
+   "name": "Pokécentro da Cidade de Oreburgh",
+   "scoring": {
+    "per_card": 2
+   },
+   "image": "other/expansion_three/pokemon_shuffle_card_pc06.png"
+  },
+  {
+   "id": "pc07",
+   "kind": "pokecentro",
+   "expansion": "sinnoh",
+   "name": "Pokécentro da Cidade de Veilstone",
+   "scoring": {
+    "per_card": 1,
+    "plus": {
+     "type": "per",
+     "of": [
+      "type:fogo"
+     ],
+     "points": 3
+    }
+   },
+   "image": "other/expansion_three/pokemon_shuffle_card_pc07.png"
+  },
+  {
+   "id": "pc08",
+   "kind": "pokecentro",
+   "expansion": "sinnoh",
+   "name": "Pokécentro da Cidade de Snowpoint",
+   "scoring": {
+    "per_card": 1,
+    "if_empty": 5
+   },
+   "image": "other/expansion_three/pokemon_shuffle_card_pc08.png"
+  },
+  {
+   "id": "pc09",
+   "kind": "pokecentro",
+   "expansion": "sinnoh",
+   "name": "Pokécentro da Cidade de Sunyshore",
+   "scoring": {
+    "per_card": 1
+   },
+   "image": "other/expansion_three/pokemon_shuffle_card_pc09.png"
+  },
+  {
+   "id": "pc10",
+   "kind": "pokecentro",
+   "expansion": "sinnoh",
+   "name": "Pokécentro da Cidade de Canalave",
+   "scoring": {
+    "per_card": 1
+   },
+   "image": "other/expansion_three/pokemon_shuffle_card_pc10.png"
+  }
+ ]
+}
