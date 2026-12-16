@@ -1,8 +1,9 @@
 name: Release build
 
-# Builds only when a version tag is pushed, on a GitHub-hosted runner (Gradle, no EAS):
+# Builds only when a version tag is pushed, on a GitHub-hosted runner (Gradle, no EAS).
+# The app is not published to any store: both tags produce an APK for manual installation.
 #   vX.Y.Z-dev  → test APK ("preview" variant), must point to a commit on dev
-#   vX.Y.Z-prod → signed Google Play app bundle ("production" variant), must point to a commit on master
+#   vX.Y.Z-prod → production APK ("production" variant, signed with the release key), must point to a commit on master
 on:
   push:
     tags: ['v*-dev', 'v*-prod']
@@ -33,31 +34,25 @@ jobs:
           if [ "$channel" = prod ]; then
             node scripts/changelog.mjs check "$version" || { echo "::error::Add the $version section to CHANGELOG.md (npm run changelog -- prepare $version) before releasing to production"; exit 1; }
             echo "variant=production" >> "$GITHUB_OUTPUT"
-            echo "task=bundleRelease" >> "$GITHUB_OUTPUT"
-            echo "artifact=app/build/outputs/bundle/release/app-release.aab" >> "$GITHUB_OUTPUT"
-            echo "ext=aab" >> "$GITHUB_OUTPUT"
             echo "prerelease=false" >> "$GITHUB_OUTPUT"
           else
             echo "variant=preview" >> "$GITHUB_OUTPUT"
-            echo "task=assembleRelease" >> "$GITHUB_OUTPUT"
-            echo "artifact=app/build/outputs/apk/release/app-release.apk" >> "$GITHUB_OUTPUT"
-            echo "ext=apk" >> "$GITHUB_OUTPUT"
             echo "prerelease=true" >> "$GITHUB_OUTPUT"
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
-      - name: Prepare the upload keystore
+      - name: Prepare the release keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           VARIANT: ${{ steps.tag.outputs.variant }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ]; then
             [ "$VARIANT" = production ] && { echo "::error::ANDROID_KEYSTORE_BASE64 secret is required for production builds (see README)"; exit 1; }
-            echo "::warning::No upload keystore configured: the test APK is signed with the debug key."
+            echo "::warning::No release keystore configured: the test APK is signed with the debug key."
             exit 0
           fi
-          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.keystore"
-          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/upload.keystore" >> "$GITHUB_ENV"
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
 
       - name: Build
         uses: ./.github/actions/android-build
@@ -67,18 +62,17 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         with:
           variant: ${{ steps.tag.outputs.variant }}
-          task: ${{ steps.tag.outputs.task }}
+          task: assembleRelease
           version-code: ${{ github.run_number }}
 
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
-          ARTIFACT: frontend/android/${{ steps.tag.outputs.artifact }}
-          EXT: ${{ steps.tag.outputs.ext }}
+          ARTIFACT: frontend/android/app/build/outputs/apk/release/app-release.apk
           PRERELEASE: ${{ steps.tag.outputs.prerelease }}
         run: |
-          file="poke-shuffle-score-$TAG.$EXT"
+          file="poke-shuffle-score-$TAG.apk"
           cp "$ARTIFACT" "$file"
           flags=(--generate-notes --title "$TAG")
           [ "$PRERELEASE" = true ] && flags+=(--prerelease)

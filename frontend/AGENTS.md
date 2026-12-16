@@ -31,7 +31,7 @@ Run lint and typecheck before declaring any task done.
 
 ## Building
 
-This project does not use EAS. Release builds run on GitHub-hosted runners: `expo prebuild` + Gradle, signed by the `plugins/with-release-signing.ts` config plugin with the upload keystore from repository secrets (see the root README). Locally, use `npx expo run:android`.
+This project does not use EAS. Release builds run on GitHub-hosted runners: `expo prebuild` + Gradle, signed by the `plugins/with-release-signing.ts` config plugin with the release keystore from repository secrets (see the root README). Locally, use `npx expo run:android`.
 
 ## Rules
 

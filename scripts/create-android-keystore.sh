@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
-# Creates the Android upload keystore and stores it as GitHub Actions secrets of anatrone/poke-shuffle-score.
+# Creates the Android release keystore and stores it as GitHub Actions secrets of anatrone/poke-shuffle-score.
 # Run it once, on your own machine. Keep the keystore and its password in a safe place (password manager + backup):
-# if they are lost, Google Play updates need an upload key reset through Play Console support.
+# Android only installs an update over the installed app when both are signed with the same key. If the key is lost,
+# every phone has to uninstall the app (losing its data) before installing a build signed with a new key.
 #
 # Usage: scripts/create-android-keystore.sh [output-dir]   (default: ~/.poke-shuffle-score)
 set -euo pipefail
 
 REPO="anatrone/poke-shuffle-score"
-ALIAS="upload"
+ALIAS="release"
 OUT_DIR="${1:-$HOME/.poke-shuffle-score}"
-KEYSTORE="$OUT_DIR/upload.keystore"
+KEYSTORE="$OUT_DIR/release.keystore"
 
 [ -e "$KEYSTORE" ] && { echo "✖ $KEYSTORE already exists; refusing to overwrite it." >&2; exit 1; }
 command -v gh >/dev/null || { echo "✖ GitHub CLI (gh) is required" >&2; exit 1; }
@@ -23,7 +24,7 @@ if command -v keytool >/dev/null && keytool -help >/dev/null 2>&1; then
     -validity 10000 -storepass "$PASSWORD" -keypass "$PASSWORD" -dname "$DNAME"
 elif command -v docker >/dev/null; then
   docker run --rm -v "$OUT_DIR:/out" eclipse-temurin:17-jdk keytool -genkeypair -v -storetype PKCS12 \
-    -keystore /out/upload.keystore -alias "$ALIAS" -keyalg RSA -keysize 4096 -validity 10000 \
+    -keystore /out/release.keystore -alias "$ALIAS" -keyalg RSA -keysize 4096 -validity 10000 \
     -storepass "$PASSWORD" -keypass "$PASSWORD" -dname "$DNAME"
 else
   echo "✖ Needs either a JDK (keytool) or Docker" >&2; exit 1

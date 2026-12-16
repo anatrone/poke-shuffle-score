@@ -5,7 +5,7 @@ inputs:
     description: APP_VARIANT (development, preview, production)
     required: true
   task:
-    description: Gradle task (assembleRelease → APK, bundleRelease → AAB)
+    description: Gradle task (e.g. assembleRelease → APK)
     required: true
   version-code:
     description: Android versionCode
