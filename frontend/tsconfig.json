@@ -13,7 +13,9 @@
     "types": [
       "jest",
       "node"
-    ]
+    ],
+    "allowJs": false,
+    "checkJs": false
   },
   "include": [
     "**/*.ts",
