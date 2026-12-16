@@ -1,6 +1,6 @@
 import { type ConfigPlugin, withAppBuildGradle } from 'expo/config-plugins';
 
-// Signs release builds with the upload keystore when CI provides it through environment variables;
+// Signs release builds with the release keystore when CI provides it through environment variables;
 // without them (local builds) the release build falls back to the debug key.
 export const KEYSTORE_ENV = {
   path: 'ANDROID_KEYSTORE_PATH',

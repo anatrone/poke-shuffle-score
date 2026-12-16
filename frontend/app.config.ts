@@ -6,7 +6,7 @@ import { version } from './package.json';
 import { withReleaseSigning } from './plugins/with-release-signing';
 
 // APP_VARIANT is set by the release workflow:
-//   development → local builds, preview → test APK (v*-dev tags), production → Google Play (v*-prod tags)
+//   development → local builds, preview → test APK (v*-dev tags), production → production APK (v*-prod tags)
 const VARIANTS = {
   development: { name: 'Poke Shuffle (Local)', packageSuffix: '.local' },
   preview: { name: 'Poke Shuffle (Dev)', packageSuffix: '.dev' },
