@@ -71,6 +71,10 @@ Validation:
 - **PR checks** (`.github/workflows/pr-checks.yml`): checks the branch flow (only `dev` may target `master`), the branch name, the PR title and every commit.
 - **Tests** (`.github/workflows/tests.yml`): on every PR and every push to `dev`/`master`, runs the frontend typecheck and Jest suite, and the backend pytest suite (both with coverage).
 
+## Code conventions
+
+- **The React Native app is TypeScript-only** (`.ts`/`.tsx`, `strict` mode, `allowJs: false`). JavaScript is allowed only for root-level tool config files that a tool cannot load as TypeScript (e.g. `eslint.config.js`). The test `frontend/__tests__/typescript-only.test.ts` fails the test suite if a `.js`/`.jsx`/`.mjs`/`.cjs` file appears anywhere else in `frontend/`.
+
 ## Tests
 
 Every feature or fix must come with tests. A PR to `dev` that changes app or pipeline code (`frontend/src/`, `frontend/app.config.ts`, `backend/pipeline/`) without adding or changing a test fails the **Require tests** check. For the rare change that genuinely needs no test, the reviewer can add the `no-tests-needed` label.
