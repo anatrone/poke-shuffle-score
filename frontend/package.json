@@ -33,6 +33,7 @@
     "@types/react": "~19.3.0",
     "jest": "~30.5.2",
     "jest-expo": "~58.0.16",
+    "tsx": "^4.23.16",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -53,6 +54,9 @@
       "app.config.ts",
       "!src/app/**",
       "!**/*.d.ts"
-    ]
+    ],
+    "moduleNameMapper": {
+      "^tsx/cjs$": "<rootDir>/test-utils/empty-module.ts"
+    }
   }
 }

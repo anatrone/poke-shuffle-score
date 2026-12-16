@@ -46,7 +46,7 @@ npx expo start              # starts the dev server
 
 - **Your own phone:** install **Expo Go** from the Play Store and scan the QR code shown by `npx expo start` (phone and computer on the same Wi-Fi). This works until the camera scanner lands. From then on the app uses native modules, so you need a development build (below).
 - **Android emulator:** install Android Studio, create a virtual device (Device Manager), start it, then press `a` in the `npx expo start` terminal.
-- **Development build** (required once native modules are added): either `npx expo run:android` (needs JDK 17 and the Android SDK) or `npx eas-cli build --profile development --platform android` and install the APK on the phone.
+- **Development build** (required once native modules are added): `npx expo run:android`, with JDK 17 and the Android SDK (Android Studio) installed. It builds the app and installs it on the connected phone or emulator.
 
 Backend pipeline:
 
@@ -86,14 +86,16 @@ cd backend && uv run pytest      # pytest; tests live in backend/tests/
 
 ## Releases
 
-Builds are created **only when a version tag is pushed** (`.github/workflows/release.yml`). They run on [EAS Build](https://docs.expo.dev/build/introduction/) and the artifact is attached to a GitHub Release.
+Builds are created **only when a version tag is pushed** (`.github/workflows/release.yml`). They run on a GitHub-hosted runner: `expo prebuild` generates the native project, Gradle builds and signs it, and the artifact is attached to a GitHub Release. No Expo/EAS account is involved.
 
-| Tag | Must point to | EAS profile | Output |
+| Tag | Must point to | App variant | Output |
 |---|---|---|---|
 | `vX.Y.Z-dev` | a commit on `dev` | `preview` | Test APK, app "Poke Shuffle (Dev)", installable next to the prod app |
 | `vX.Y.Z-prod` | a commit on `master` | `production` | Signed app bundle (`.aab`) for Google Play |
 
-The version in the tag must match `frontend/package.json`. The Android `versionCode` is incremented automatically.
+The version in the tag must match `frontend/package.json`. The Android `versionCode` is the workflow run number, so it always increases.
+
+PRs that can affect the native build (dependencies, `app.json`/`app.config.ts`, config plugins, build workflows) also run the **Android build check**, which builds the test APK so a release tag doesn't fail late.
 
 Release checklist:
 
@@ -107,4 +109,12 @@ git switch dev && git pull
 git tag v0.0.1-dev && git push origin v0.0.1-dev
 ```
 
-One-time setup: create an Expo account, run `cd frontend && npx eas-cli login && npx eas-cli init` (links the project), then create an access token at expo.dev and save it as the `EXPO_TOKEN` repository secret (`gh secret set EXPO_TOKEN`).
+### Signing (one-time setup)
+
+Release builds are signed with an **upload keystore** kept in the repository secrets (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`). Create it once with:
+
+```bash
+scripts/create-android-keystore.sh     # needs gh (logged in) and either a JDK or Docker
+```
+
+The script writes the keystore to `~/.poke-shuffle-score/upload.keystore`, sets the four secrets and prints the password. **Store the keystore file and the password in a password manager with a backup.** Google Play only accepts updates signed with this key (losing it means requesting an upload key reset in Play Console). Production tags fail without the secrets. Test APKs fall back to the debug key, but then they can't be installed over an APK signed with the upload key.

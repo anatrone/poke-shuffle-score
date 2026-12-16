@@ -1,0 +1,56 @@
+name: Android build
+description: Generates the native project with expo prebuild and builds it with Gradle.
+inputs:
+  variant:
+    description: APP_VARIANT (development, preview, production)
+    required: true
+  task:
+    description: Gradle task (assembleRelease → APK, bundleRelease → AAB)
+    required: true
+  version-code:
+    description: Android versionCode
+    required: true
+  architectures:
+    description: Native ABIs to compile (fewer ABIs = much faster builds)
+    required: false
+    default: armeabi-v7a,arm64-v8a,x86_64
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v5
+      with:
+        distribution: temurin
+        java-version: 17
+
+    - uses: actions/setup-node@v5
+      with:
+        node-version: 22
+        cache: npm
+        cache-dependency-path: frontend/package-lock.json
+
+    - uses: gradle/actions/setup-gradle@v5
+
+    - name: Install dependencies
+      shell: bash
+      working-directory: frontend
+      run: npm ci
+
+    # Signing variables (ANDROID_KEYSTORE_PATH, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS,
+    # ANDROID_KEY_PASSWORD) come from the caller's environment; without them the debug key is used.
+    - name: Generate the native Android project
+      shell: bash
+      working-directory: frontend
+      env:
+        APP_VARIANT: ${{ inputs.variant }}
+        ANDROID_VERSION_CODE: ${{ inputs.version-code }}
+      run: npx expo prebuild --platform android --clean --no-install
+
+    - name: Build with Gradle
+      shell: bash
+      working-directory: frontend/android
+      env:
+        APP_VARIANT: ${{ inputs.variant }}
+        ANDROID_VERSION_CODE: ${{ inputs.version-code }}
+        TASK: ${{ inputs.task }}
+        ARCHITECTURES: ${{ inputs.architectures }}
+      run: ./gradlew "$TASK" --no-daemon -PreactNativeArchitectures="$ARCHITECTURES"

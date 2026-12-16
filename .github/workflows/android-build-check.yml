@@ -1,0 +1,38 @@
+name: Android build check
+
+# Builds the test APK on PRs that can affect the native build, so release tags don't fail late.
+on:
+  pull_request:
+    branches: [dev, master]
+    paths:
+      - frontend/package.json
+      - frontend/package-lock.json
+      - frontend/app.json
+      - frontend/app.config.ts
+      - frontend/plugins/**
+      - .github/actions/android-build/**
+      - .github/workflows/android-build-check.yml
+      - .github/workflows/release.yml
+
+concurrency:
+  group: android-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Android build (preview APK)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            frontend
+            .github
+      - uses: ./.github/actions/android-build
+        with:
+          variant: preview
+          task: assembleRelease
+          version-code: 1
+          architectures: arm64-v8a   # enough to validate the build; releases compile every ABI
+      - name: Check the APK was produced
+        run: ls -lh frontend/android/app/build/outputs/apk/release/app-release.apk

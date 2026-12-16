@@ -1,8 +1,8 @@
 name: Release build
 
-# Builds only when a version tag is pushed:
-#   vX.Y.Z-dev  → test APK (EAS "preview" profile), must point to a commit on dev
-#   vX.Y.Z-prod → Google Play app bundle (EAS "production" profile), must point to a commit on master
+# Builds only when a version tag is pushed, on a GitHub-hosted runner (Gradle, no EAS):
+#   vX.Y.Z-dev  → test APK ("preview" variant), must point to a commit on dev
+#   vX.Y.Z-prod → signed Google Play app bundle ("production" variant), must point to a commit on master
 on:
   push:
     tags: ['v*-dev', 'v*-prod']
@@ -30,50 +30,56 @@ jobs:
           git merge-base --is-ancestor "$GITHUB_SHA" "origin/$branch" || { echo "::error::$TAG must point to a commit on $branch"; exit 1; }
           app_version=$(node -p "require('./frontend/package.json').version")
           [ "$app_version" = "$version" ] || { echo "::error::Tag version $version != frontend/package.json version $app_version"; exit 1; }
-          profile=$([ "$channel" = prod ] && echo production || echo preview)
-          ext=$([ "$channel" = prod ] && echo aab || echo apk)
-          echo "profile=$profile" >> "$GITHUB_OUTPUT"
-          echo "ext=$ext" >> "$GITHUB_OUTPUT"
-          echo "prerelease=$([ "$channel" = dev ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
-          echo "version=$version" >> "$GITHUB_OUTPUT"
           if [ "$channel" = prod ]; then
             node scripts/changelog.mjs check "$version" || { echo "::error::Add the $version section to CHANGELOG.md (npm run changelog -- prepare $version) before releasing to production"; exit 1; }
+            echo "variant=production" >> "$GITHUB_OUTPUT"
+            echo "task=bundleRelease" >> "$GITHUB_OUTPUT"
+            echo "artifact=app/build/outputs/bundle/release/app-release.aab" >> "$GITHUB_OUTPUT"
+            echo "ext=aab" >> "$GITHUB_OUTPUT"
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "variant=preview" >> "$GITHUB_OUTPUT"
+            echo "task=assembleRelease" >> "$GITHUB_OUTPUT"
+            echo "artifact=app/build/outputs/apk/release/app-release.apk" >> "$GITHUB_OUTPUT"
+            echo "ext=apk" >> "$GITHUB_OUTPUT"
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
           fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-
-      - uses: expo/expo-github-action@v8
-        with:
-          eas-version: latest
-          token: ${{ secrets.EXPO_TOKEN }}
-
-      - name: Install dependencies
-        working-directory: frontend
-        run: npm ci
-
-      - name: Build on EAS
-        id: build
-        working-directory: frontend
+      - name: Prepare the upload keystore
         env:
-          PROFILE: ${{ steps.tag.outputs.profile }}
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          VARIANT: ${{ steps.tag.outputs.variant }}
         run: |
-          eas build --platform android --profile "$PROFILE" --non-interactive --wait --json > build.json
-          echo "url=$(node -p "require('./build.json')[0].artifacts.buildUrl")" >> "$GITHUB_OUTPUT"
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            [ "$VARIANT" = production ] && { echo "::error::ANDROID_KEYSTORE_BASE64 secret is required for production builds (see README)"; exit 1; }
+            echo "::warning::No upload keystore configured: the test APK is signed with the debug key."
+            exit 0
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.keystore"
+          echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/upload.keystore" >> "$GITHUB_ENV"
+
+      - name: Build
+        uses: ./.github/actions/android-build
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        with:
+          variant: ${{ steps.tag.outputs.variant }}
+          task: ${{ steps.tag.outputs.task }}
+          version-code: ${{ github.run_number }}
 
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
-          URL: ${{ steps.build.outputs.url }}
+          ARTIFACT: frontend/android/${{ steps.tag.outputs.artifact }}
           EXT: ${{ steps.tag.outputs.ext }}
           PRERELEASE: ${{ steps.tag.outputs.prerelease }}
         run: |
           file="poke-shuffle-score-$TAG.$EXT"
-          curl -fsSL "$URL" -o "$file"
+          cp "$ARTIFACT" "$file"
           flags=(--generate-notes --title "$TAG")
           [ "$PRERELEASE" = true ] && flags+=(--prerelease)
           gh release create "$TAG" "$file" "${flags[@]}"
@@ -86,6 +92,7 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           branch="docs/changelog-v${VERSION//./-}"
+          git checkout -q -- .   # drop the package.json edits made by expo prebuild
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch" origin/dev

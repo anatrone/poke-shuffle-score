@@ -1,6 +1,6 @@
 import type { ConfigContext } from 'expo/config';
 
-import appConfig from '../app.config';
+import appConfig, { androidVersionCode } from '../app.config';
 import { version } from '../package.json';
 
 const base = { name: 'base', slug: 'poke-shuffle-score', android: {} } as ConfigContext['config'];
@@ -32,5 +32,20 @@ describe('app.config variants', () => {
   it('falls back to the local variant when APP_VARIANT is missing or unknown', () => {
     expect(configFor(undefined).android?.package).toBe('com.anatrone.pokeshufflescore.local');
     expect(configFor('staging').android?.package).toBe('com.anatrone.pokeshufflescore.local');
+  });
+});
+
+describe('androidVersionCode', () => {
+  it('defaults to 1 for local builds', () => {
+    expect(androidVersionCode(undefined)).toBe(1);
+    expect(androidVersionCode('')).toBe(1);
+  });
+
+  it('uses the CI build number', () => {
+    expect(androidVersionCode('42')).toBe(42);
+  });
+
+  it.each(['0', '-3', '1.5', 'abc'])('rejects %p', (value) => {
+    expect(() => androidVersionCode(value)).toThrow(/positive integer/);
   });
 });
