@@ -55,6 +55,9 @@
       "app.config.ts",
       "!src/app/**",
       "!**/*.d.ts"
-    ]
+    ],
+    "moduleNameMapper": {
+      "^tsx/cjs$": "<rootDir>/test-utils/empty-module.ts"
+    }
   }
 }
