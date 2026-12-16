@@ -5,6 +5,9 @@ How Poke Shuffle Score counts points. The source is the game manual
 Every card is transcribed in [`backend/catalog/cards.yaml`](../backend/catalog/cards.yaml), and
 `uv run python -m pipeline.validate_catalog` (in `backend/`) checks it against the card images and the
 vocabulary below.
+`uv run python -m pipeline.export_catalog` copies it to the app (`frontend/src/catalog/catalog.json`),
+where the scoring engine (`frontend/src/scoring/`) implements these rules. A test fails when the JSON is
+out of date.
 
 Card terms stay in Portuguese, as printed on the cards.
 
@@ -104,15 +107,15 @@ each copy scores independently.
 | `per_card_on_host` | `points ×` Pokémon on this card's own host (gyms: on itself) | Viridian: 2 per Pokémon on this gym |
 | `count_at_least` | `points` if `N ≥ n`, else 0 | Rhyhorn: 10 if ≥1 Voltorb |
 | `count_at_most` | `points` if `N ≤ n`, else 0 | Zubat: 1 if ≤6 gyms |
-| `distinct_at_least` | `base`, + `points` if the number of distinct matches is `≥ n` | Pewter: 10 if ≥8 different gyms; Growlithe: 5 if ≥3 different fogo |
-| `majority` | `base`, + `points` if **no other trainer** has a higher `N` (ties keep the bonus) | Vermilion: 1, or 3 |
+| `distinct_at_least` | `points` if the number of distinct matches is `≥ n`, otherwise `base` | Pewter: 10 if ≥8 different gyms; Mankey: 5, or 15 if ≥3 different planta |
+| `majority` | `points` if **no other trainer** has a higher `N` (ties count as majority), otherwise `base` | Vermilion: 1, or 3 |
 | `on_host` | `points` if this Pokémon's host matches | Geodude: 5 on Pewter; Swablu: 5 on an Arena |
 | `host_has` | `points` if another Pokémon on the same host matches | Rattata: 15 if a fogo is on this gym |
 | `host_lacks` | `points` if no Pokémon on the same host matches | Charizard: 7 if no fogo/eletrico here |
 | `alone_on_host` | `points` if it is the only Pokémon on its host | Mudkip: 10 |
 | `pair_in_slot` | `points` per slot holding two of them (scored once per pair) | Staryu: 5 |
 | `set_table` | **Scored once per player** for the whole set: `table[N-1]`, last value when `N` exceeds the table | Saffron: 1, 4, 9 … 49; Lapras: 5/15/25 |
-| `distinct_set_table` | **Scored once per player** for all cards sharing this rule: `table[D-1]`, where `D` = distinct species matching `of` | Butterfree & co: 0, 3, 6, 12, 20, 35, 55 |
+| `distinct_set_table` | **Scored once per player** for all cards sharing this rule type and `of`: `table[D-1]`, where `D` = distinct species matching `of`. The longest table among them is used. | Butterfree & co: 0, 3, 6, 12, 20, 35, 55; Volcarona extends it to 80 |
 | `count_table` | `table[N-1]` (per card, capped at the last value) | Charmander promo: Diglett 1..5 → 0, 3, 6, 12, 20 |
 | `distinct_table` | `table[D-1]` (per card, capped) | Treecko: different planta 1, 3, 6, 10, 15 |
 | `range_table` | Points of the range `{min, max}` that contains `N` | Scovillain: 0–5 gyms → 15, 6–10 → 7, 11+ → 3 |
@@ -125,7 +128,7 @@ each copy scores independently.
 | Flag | Meaning | Cards |
 |---|---|---|
 | `counts_as: <Name>` | Also matches `name:<Name>` and joins that name's sets | Diglett/Dugtrio Alola → Diglett, Gigantamax Lapras → Lapras, Illumise → Volbeat, Scizor → Scyther |
-| `allows_stack: <selector>` | Any number of matching cards may share this slot | Diglett (Diglett), Dugtrio Alola (Diglett), Roselia (venenoso) |
+| `allows_stack: <selector>` | On the host holding this card, any number of matching cards may share a slot | Diglett (Diglett), Dugtrio Alola (Diglett), Roselia (venenoso) |
 | `stack: 2` | Up to 2 of this species may share a slot | Staryu |
 | `stacks_on: <selector>` | Placed on top of a matching Pokémon on a gym/arena. Both cards stay visible. | Togepi (voador) |
 | `host_gym_counts_double` | Scores nothing, but its gym counts as one more gym of that type | Caterpie |
