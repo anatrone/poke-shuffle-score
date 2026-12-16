@@ -1,0 +1,6 @@
+branch=$(git rev-parse --abbrev-ref HEAD)
+if [ "$branch" = "dev" ] || [ "$branch" = "master" ]; then
+  echo "✖ Direct commits to '$branch' are not allowed. Create a <type>/<description> branch and open a PR."
+  exit 1
+fi
+node scripts/validate-branch-name.mjs "$branch"

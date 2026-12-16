@@ -1,0 +1,15 @@
+{
+  "name": "poke-shuffle-score-repo",
+  "private": true,
+  "description": "Repository tooling: conventional commit and branch name validation",
+  "scripts": {
+    "prepare": "husky",
+    "lint:commit": "commitlint --edit",
+    "lint:branch": "node scripts/validate-branch-name.mjs"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "husky": "^9.1.7"
+  }
+}
