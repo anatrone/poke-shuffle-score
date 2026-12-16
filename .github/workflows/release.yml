@@ -1,0 +1,74 @@
+name: Release build
+
+# Builds only when a version tag is pushed:
+#   vX.Y.Z-dev  → test APK (EAS "preview" profile), must point to a commit on dev
+#   vX.Y.Z-prod → Google Play app bundle (EAS "production" profile), must point to a commit on master
+on:
+  push:
+    tags: ['v*-dev', 'v*-prod']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate tag
+        id: tag
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          [[ "$TAG" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)-(dev|prod)$ ]] || { echo "::error::Tag must look like v1.2.3-dev or v1.2.3-prod"; exit 1; }
+          version="${BASH_REMATCH[1]}"; channel="${BASH_REMATCH[2]}"
+          branch=$([ "$channel" = prod ] && echo master || echo dev)
+          git merge-base --is-ancestor "$GITHUB_SHA" "origin/$branch" || { echo "::error::$TAG must point to a commit on $branch"; exit 1; }
+          app_version=$(node -p "require('./frontend/package.json').version")
+          [ "$app_version" = "$version" ] || { echo "::error::Tag version $version != frontend/package.json version $app_version"; exit 1; }
+          profile=$([ "$channel" = prod ] && echo production || echo preview)
+          ext=$([ "$channel" = prod ] && echo aab || echo apk)
+          echo "profile=$profile" >> "$GITHUB_OUTPUT"
+          echo "ext=$ext" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$([ "$channel" = dev ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build on EAS
+        id: build
+        working-directory: frontend
+        env:
+          PROFILE: ${{ steps.tag.outputs.profile }}
+        run: |
+          eas build --platform android --profile "$PROFILE" --non-interactive --wait --json > build.json
+          echo "url=$(node -p "require('./build.json')[0].artifacts.buildUrl")" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          URL: ${{ steps.build.outputs.url }}
+          EXT: ${{ steps.tag.outputs.ext }}
+          PRERELEASE: ${{ steps.tag.outputs.prerelease }}
+        run: |
+          file="poke-shuffle-score-$TAG.$EXT"
+          curl -fsSL "$URL" -o "$file"
+          flags=(--generate-notes --title "$TAG")
+          [ "$PRERELEASE" = true ] && flags+=(--prerelease)
+          gh release create "$TAG" "$file" "${flags[@]}"
