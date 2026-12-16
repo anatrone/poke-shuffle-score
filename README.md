@@ -89,7 +89,14 @@ Builds are created **only when a version tag is pushed** (`.github/workflows/rel
 | `vX.Y.Z-dev` | a commit on `dev` | `preview` | Test APK, app "Poke Shuffle (Dev)", installable next to the prod app |
 | `vX.Y.Z-prod` | a commit on `master` | `production` | Signed app bundle (`.aab`) for Google Play |
 
-The version in the tag must match `frontend/package.json` (bump it with a `chore(release): X.Y.Z` PR first). The Android `versionCode` is incremented automatically by EAS.
+The version in the tag must match `frontend/package.json`. The Android `versionCode` is incremented automatically.
+
+Release checklist:
+
+1. On a `chore/release-X-Y-Z` branch from `dev`: bump `version` in `frontend/package.json` and run `npm run changelog -- prepare X.Y.Z`. This adds the version to [CHANGELOG.md](CHANGELOG.md) with every commit since the last production release, marked *not yet released to production*. Open the PR `chore(release): X.Y.Z` to `dev`. Running `prepare` again regenerates a version that is still pending.
+2. After the merge, tag `vX.Y.Z-dev` on `dev` to get a test APK.
+3. When it is approved, open the PR `dev` → `master`, merge it and tag `vX.Y.Z-prod` on `master`. The production build fails if the CHANGELOG has no section for the version.
+4. When the production build succeeds, CI opens a `docs(changelog)` PR to `dev` that marks the version as *released to production on YYYY-MM-DD*.
 
 ```bash
 git switch dev && git pull
