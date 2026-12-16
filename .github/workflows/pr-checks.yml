@@ -27,6 +27,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts
+      - name: Test repository tooling scripts
+        run: npm test
 
       - name: Check branch flow (type/* → dev → master)
         env:
