@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   build:
@@ -34,6 +35,10 @@ jobs:
           echo "profile=$profile" >> "$GITHUB_OUTPUT"
           echo "ext=$ext" >> "$GITHUB_OUTPUT"
           echo "prerelease=$([ "$channel" = dev ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "$channel" = prod ]; then
+            node scripts/changelog.mjs check "$version" || { echo "::error::Add the $version section to CHANGELOG.md (npm run changelog -- prepare $version) before releasing to production"; exit 1; }
+          fi
 
       - uses: actions/setup-node@v5
         with:
@@ -72,3 +77,21 @@ jobs:
           flags=(--generate-notes --title "$TAG")
           [ "$PRERELEASE" = true ] && flags+=(--prerelease)
           gh release create "$TAG" "$file" "${flags[@]}"
+
+      - name: Mark the version as released to production in CHANGELOG.md
+        if: steps.tag.outputs.prerelease == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.tag.outputs.version }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          branch="docs/changelog-v${VERSION//./-}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch" origin/dev
+          node scripts/changelog.mjs released "$VERSION" "$(date -u +%F)"
+          git commit -am "docs(changelog): mark $VERSION as released to production"
+          git push origin "$branch"
+          gh pr create --base dev --head "$branch" \
+            --title "docs(changelog): mark $VERSION as released to production" \
+            --body "Automatic PR after the successful \`$TAG\` production build. Stamps the release date on \`$VERSION\` in CHANGELOG.md."
