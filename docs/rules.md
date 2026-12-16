@@ -85,7 +85,7 @@ When `of` lists several selectors, the counts are **added together**.
 For example, Electabuzz "1 x Ginásio, planta" scores `#gyms + #planta`.
 
 Types: `terrestre, agua, venenoso, normal, fogo, planta, voador, inseto, eletrico, psiquico, sombrio,
-fantasma, metal, fada`, plus `dragao` (Mew/Mewtwo, see open questions).
+fantasma, metal, fada`, plus `dragao` (Mew/Mewtwo, section 8).
 
 Pokéballs: `poke, level, dive, heavy, sports, safari, friend, park, love, master`. The promo balls
 `gold` (Violet), `moon` (Scovillain) and `hisuian` (Stufful) only match themselves. Two cards print no
@@ -157,14 +157,13 @@ The validator checks that:
 - every rule has exactly its fields;
 - each species appears on as many halves as its printed count (+ `extra_prints`).
 
-## 8. Open questions
+## 8. Confirmed decisions
 
-These are best guesses in the catalog, pending confirmation:
+Points the cards leave open, confirmed by the project owner:
 
-1. **Lavaridge (p001)**: is it a separate gym type when counting different gyms (Pewter, Bellsprout)?
-   Currently yes (`gym: lavaridge`). The same question applies to Violet, Mauville, Polícia Jenny,
-   Eterna and Ginásio Secreto.
-2. **Zubat (p017)**: the points value is partly hidden by the trophy. It reads as 1.
-3. **Mew / Mewtwo (es01)**: the type icon is a blue dragon-like symbol that is not on the support card.
-   Recorded as `dragao`.
-4. **Mewtwo**: "choose a card of another trainer and score it based on your field" is scored manually.
+1. **Single gyms are separate gym types.** Lavaridge, Violet, Mauville, Polícia Jenny, Eterna and Ginásio
+   Secreto each count as their own type when counting different gyms (Pewter, Bellsprout, `gyms` distinct).
+2. **Zubat (p017)** scores 1 if the field has at most 6 gyms. The trophy partly hides the number.
+3. **Mew / Mewtwo (es01)** are `dragao` type. That type is not on the support card.
+4. **Mewtwo** ("choose a card of another trainer and score it based on your field") is scored manually in
+   the app (`manual` rule).
