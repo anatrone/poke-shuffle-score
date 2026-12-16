@@ -10,6 +10,10 @@ inputs:
   version-code:
     description: Android versionCode
     required: true
+  architectures:
+    description: Native ABIs to compile (fewer ABIs = much faster builds)
+    required: false
+    default: armeabi-v7a,arm64-v8a,x86_64
 runs:
   using: composite
   steps:
@@ -48,4 +52,5 @@ runs:
         APP_VARIANT: ${{ inputs.variant }}
         ANDROID_VERSION_CODE: ${{ inputs.version-code }}
         TASK: ${{ inputs.task }}
-      run: ./gradlew "$TASK" --no-daemon
+        ARCHITECTURES: ${{ inputs.architectures }}
+      run: ./gradlew "$TASK" --no-daemon -PreactNativeArchitectures="$ARCHITECTURES"
