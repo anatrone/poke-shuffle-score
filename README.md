@@ -33,3 +33,57 @@ Files are named after the code printed on the card: `pokemon_shuffle_card_<code>
 ## Disclaimer
 
 Pokémon Shuffle is a non-commercial fan project created by Daniel Sas (@sas_) for personal, recreational use. All Pokémon characters, names and elements belong to The Pokémon Company, Nintendo, Game Freak and Creatures Inc. *Forest Shuffle* is a game by Lookout Games. This project is not affiliated with, endorsed by or licensed by any of these companies. See `docs/manual/disclaimer.png` for the original statement.
+
+## Running locally (Android)
+
+Requirements: Node 22+, and for the Python pipeline [uv](https://docs.astral.sh/uv/).
+
+```bash
+npm install                 # repo root: installs the commit/branch validators (git hooks)
+cd frontend && npm install
+npx expo start              # starts the dev server
+```
+
+- **Your own phone:** install **Expo Go** from the Play Store and scan the QR code shown by `npx expo start` (phone and computer on the same Wi-Fi). This works until the camera scanner lands. From then on the app uses native modules, so you need a development build (below).
+- **Android emulator:** install Android Studio, create a virtual device (Device Manager), start it, then press `a` in the `npx expo start` terminal.
+- **Development build** (required once native modules are added): either `npx expo run:android` (needs JDK 17 and the Android SDK) or `npx eas-cli build --profile development --platform android` and install the APK on the phone.
+
+Backend pipeline:
+
+```bash
+cd backend && uv sync && uv run pytest
+```
+
+## Git workflow
+
+```
+<type>/<description>  ──PR──▶  dev  ──PR──▶  master
+```
+
+- `master` is production (Google Play). `dev` is the integration branch for test builds. Both are protected: never commit or push to them directly. `dev` is the repository's default branch and is never deleted; work branches are deleted automatically after merge.
+- Every change gets its own branch, **always created from an up-to-date `dev`** (`git switch dev && git pull && git switch -c feat/my-change`), named after a [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) type: `<type>/<kebab-case-description>`, e.g. `feat/live-scanner`, `fix/cave-score`, `docs/rules`. Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
+- Commit messages and PR titles follow Conventional Commits, e.g. `feat(scanner): add live overlay`.
+- Every merge goes through a reviewed PR: `type/*` → `dev` is **squash-merged** (the PR title becomes the commit), and `dev` → `master` uses a **merge commit** so both branches keep the same history.
+
+Validation:
+
+- **Local git hooks** (installed by `npm install` at the root): `commit-msg` runs commitlint; `pre-commit` rejects commits on `dev`/`master` and invalid branch names; `pre-push` rejects pushes to `dev`/`master`.
+- **CI** (`.github/workflows/pr-checks.yml`): checks the branch flow (only `dev` may target `master`), the branch name, the PR title and every commit, then runs the frontend typecheck/tests and the backend tests.
+
+## Releases
+
+Builds are created **only when a version tag is pushed** (`.github/workflows/release.yml`). They run on [EAS Build](https://docs.expo.dev/build/introduction/) and the artifact is attached to a GitHub Release.
+
+| Tag | Must point to | EAS profile | Output |
+|---|---|---|---|
+| `vX.Y.Z-dev` | a commit on `dev` | `preview` | Test APK, app "Poke Shuffle (Dev)", installable next to the prod app |
+| `vX.Y.Z-prod` | a commit on `master` | `production` | Signed app bundle (`.aab`) for Google Play |
+
+The version in the tag must match `frontend/package.json` (bump it with a `chore(release): X.Y.Z` PR first). The Android `versionCode` is incremented automatically by EAS.
+
+```bash
+git switch dev && git pull
+git tag v0.0.1-dev && git push origin v0.0.1-dev
+```
+
+One-time setup: create an Expo account, run `cd frontend && npx eas-cli login && npx eas-cli init` (links the project), then create an access token at expo.dev and save it as the `EXPO_TOKEN` repository secret (`gh secret set EXPO_TOKEN`).

@@ -1,6 +1,6 @@
 {
   "name": "poke-shuffle-score",
-  "version": "1.0.0",
+  "version": "0.0.1",
   "main": "expo-router/entry",
   "dependencies": {
     "@expo/ui": "~58.1.2",
@@ -37,7 +37,8 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "typecheck": "tsc --noEmit"
   },
   "private": true
 }

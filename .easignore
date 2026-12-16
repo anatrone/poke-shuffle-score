@@ -1,0 +1,13 @@
+# EAS uploads the whole repository for builds; .easignore replaces .gitignore for that upload.
+.DS_Store
+node_modules/
+.expo/
+dist/
+web-build/
+*.jks
+*.p8
+*.p12
+*.key
+# Not needed by the app build (pipeline sources and card scans)
+backend/
+docs/

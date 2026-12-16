@@ -1,0 +1,10 @@
+# Block pushes to the protected branches; tags and work branches are allowed.
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/dev|refs/heads/master)
+      echo "✖ Pushing directly to '${remote_ref#refs/heads/}' is not allowed. Open a PR instead."
+      exit 1 ;;
+    refs/heads/*)
+      node scripts/validate-branch-name.mjs "${remote_ref#refs/heads/}" || exit 1 ;;
+  esac
+done
