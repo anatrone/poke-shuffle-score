@@ -60,8 +60,8 @@ cd backend && uv sync && uv run pytest
 <type>/<description>  ──PR──▶  dev  ──PR──▶  master
 ```
 
-- `master` is production (Google Play). `dev` is the integration branch for test builds. Both are protected: never commit or push to them directly.
-- Every change gets its own branch named after a [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) type: `<type>/<kebab-case-description>`, e.g. `feat/live-scanner`, `fix/cave-score`, `docs/rules`. Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
+- `master` is production (Google Play). `dev` is the integration branch for test builds. Both are protected: never commit or push to them directly. `dev` is the repository's default branch and is never deleted; work branches are deleted automatically after merge.
+- Every change gets its own branch, **always created from an up-to-date `dev`** (`git switch dev && git pull && git switch -c feat/my-change`), named after a [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) type: `<type>/<kebab-case-description>`, e.g. `feat/live-scanner`, `fix/cave-score`, `docs/rules`. Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
 - Commit messages and PR titles follow Conventional Commits, e.g. `feat(scanner): add live overlay`.
 - Every merge goes through a reviewed PR: `type/*` → `dev` is **squash-merged** (the PR title becomes the commit), and `dev` → `master` uses a **merge commit** so both branches keep the same history.
 
