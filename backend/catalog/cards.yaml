@@ -1,0 +1,11 @@
+# Catálogo de cartas: preenchido após a leitura do manual (docs/manual) e das imagens (assets/cards).
+# Formato previsto, uma entrada por carta diferente:
+#
+# - id: pikachu_charmander
+#   kind: vertical            # tree | vertical | horizontal
+#   image: vertical/pikachu_charmander.png
+#   copies: 2
+#   halves:
+#     top:    { species: pikachu,    symbols: [electric], scoring: { rule: fixed, points: 1 } }
+#     bottom: { species: charmander, symbols: [fire],     scoring: { rule: perSymbol, symbol: fire, points: 1 } }
+cards: []
