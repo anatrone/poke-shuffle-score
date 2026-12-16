@@ -68,7 +68,17 @@ cd backend && uv sync && uv run pytest
 Validation:
 
 - **Local git hooks** (installed by `npm install` at the root): `commit-msg` runs commitlint; `pre-commit` rejects commits on `dev`/`master` and invalid branch names; `pre-push` rejects pushes to `dev`/`master`.
-- **CI** (`.github/workflows/pr-checks.yml`): checks the branch flow (only `dev` may target `master`), the branch name, the PR title and every commit, then runs the frontend typecheck/tests and the backend tests.
+- **PR checks** (`.github/workflows/pr-checks.yml`): checks the branch flow (only `dev` may target `master`), the branch name, the PR title and every commit.
+- **Tests** (`.github/workflows/tests.yml`): on every PR and every push to `dev`/`master`, runs the frontend typecheck and Jest suite, and the backend pytest suite (both with coverage).
+
+## Tests
+
+Every feature or fix must come with tests. A PR to `dev` that changes app or pipeline code (`frontend/src/`, `frontend/app.config.ts`, `backend/pipeline/`) without adding or changing a test fails the **Require tests** check. For the rare change that genuinely needs no test, the reviewer can add the `no-tests-needed` label.
+
+```bash
+cd frontend && npm test          # Jest (jest-expo); tests live next to the code as *.test.ts(x) or in __tests__/
+cd backend && uv run pytest      # pytest; tests live in backend/tests/
+```
 
 ## Releases
 
