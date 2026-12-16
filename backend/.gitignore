@@ -6,3 +6,4 @@ build/
 assets/halves/
 assets/synth/
 models/
+.coverage
