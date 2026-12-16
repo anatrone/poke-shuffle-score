@@ -5,7 +5,9 @@
   "scripts": {
     "prepare": "husky",
     "lint:commit": "commitlint --edit",
-    "lint:branch": "node scripts/validate-branch-name.mjs"
+    "lint:branch": "node scripts/validate-branch-name.mjs",
+    "test": "node --test 'scripts/*.test.mjs'",
+    "changelog": "node scripts/changelog.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
