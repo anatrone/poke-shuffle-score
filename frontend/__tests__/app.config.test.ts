@@ -1,0 +1,36 @@
+import type { ConfigContext } from 'expo/config';
+
+import appConfig from '../app.config';
+import { version } from '../package.json';
+
+const base = { name: 'base', slug: 'poke-shuffle-score', android: {} } as ConfigContext['config'];
+
+function configFor(variant?: string) {
+  const previous = process.env.APP_VARIANT;
+  if (variant === undefined) delete process.env.APP_VARIANT;
+  else process.env.APP_VARIANT = variant;
+  const result = appConfig({ config: base } as ConfigContext);
+  process.env.APP_VARIANT = previous;
+  return result;
+}
+
+describe('app.config variants', () => {
+  it('uses the package.json version', () => {
+    expect(configFor('production').version).toBe(version);
+  });
+
+  it.each([
+    ['production', 'Poke Shuffle Score', 'com.anatrone.pokeshufflescore'],
+    ['preview', 'Poke Shuffle (Dev)', 'com.anatrone.pokeshufflescore.dev'],
+    ['development', 'Poke Shuffle (Local)', 'com.anatrone.pokeshufflescore.local'],
+  ])('%s → %s (%s)', (variant, name, pkg) => {
+    const config = configFor(variant);
+    expect(config.name).toBe(name);
+    expect(config.android?.package).toBe(pkg);
+  });
+
+  it('falls back to the local variant when APP_VARIANT is missing or unknown', () => {
+    expect(configFor(undefined).android?.package).toBe('com.anatrone.pokeshufflescore.local');
+    expect(configFor('staging').android?.package).toBe('com.anatrone.pokeshufflescore.local');
+  });
+});
