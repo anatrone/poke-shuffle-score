@@ -15,6 +15,7 @@ const isSource = (f) =>
   !isTest(f) &&
   (/^frontend\/src\/.*\.(ts|tsx)$/.test(f) ||
     f === 'frontend/app.config.ts' ||
+    /^frontend\/plugins\/.*\.ts$/.test(f) ||
     /^backend\/pipeline\/.*\.py$/.test(f));
 
 // Added, copied, modified or renamed files; pure deletions need no new tests.
