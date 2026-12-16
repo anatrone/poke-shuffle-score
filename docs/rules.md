@@ -96,7 +96,7 @@ Pokéball (`ball: null`): Ginásio Secreto and Mew/Mewtwo.
 
 ## 5. Rule types
 
-`N` is the count produced by the `of` selectors. Unless stated otherwise, a rule scores **per card**:
+`N` is the count produced by the `of` selectors, including the scoring card itself when it matches. Unless stated otherwise, a rule scores **per card**:
 each copy scores independently.
 
 | `type` | Score | Example |
@@ -170,3 +170,5 @@ Points the cards leave open, confirmed by the project owner:
 3. **Mew / Mewtwo (es01)** are `dragao` type. That type is not on the support card.
 4. **Mewtwo** ("choose a card of another trainer and score it based on your field") is scored manually in
    the app (`manual` rule).
+5. **A card counts itself** in its own `per` count when it matches. Spearow (3 x voador) scores 3 on its
+   own, and Mareep/Voltorb (3 x cards with the same Pokéball) count their own Pokéball.
