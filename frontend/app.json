@@ -2,7 +2,6 @@
   "expo": {
     "name": "Poke Shuffle Score",
     "slug": "poke-shuffle-score",
-    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "pokeshufflescore",
@@ -17,8 +16,7 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false,
-      "package": "com.anatrone.pokeshufflescore"
+      "predictiveBackGestureEnabled": false
     },
     "web": {
       "output": "server",
