@@ -60,7 +60,7 @@ cd backend && uv sync && uv run pytest
 <type>/<description>  ──PR──▶  dev  ──PR──▶  master
 ```
 
-- `master` is production (Google Play). `dev` is the integration branch for test builds. Both are protected: never commit or push to them directly. `dev` is the repository's default branch and is never deleted; work branches are deleted automatically after merge.
+- `master` is production (the APK people install). `dev` is the integration branch for test builds. Both are protected: never commit or push to them directly. `dev` is the repository's default branch and is never deleted; work branches are deleted automatically after merge.
 - Every change gets its own branch, **always created from an up-to-date `dev`** (`git switch dev && git pull && git switch -c feat/my-change`), named after a [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) type: `<type>/<kebab-case-description>`, e.g. `feat/live-scanner`, `fix/cave-score`, `docs/rules`. Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
 - Commit messages and PR titles follow Conventional Commits, e.g. `feat(scanner): add live overlay`.
 - Every merge goes through a reviewed PR: `type/*` → `dev` is **squash-merged** (the PR title becomes the commit), and `dev` → `master` uses a **merge commit** so both branches keep the same history.
@@ -91,7 +91,7 @@ Builds are created **only when a version tag is pushed** (`.github/workflows/rel
 | Tag | Must point to | App variant | Output |
 |---|---|---|---|
 | `vX.Y.Z-dev` | a commit on `dev` | `preview` | Test APK, app "Poke Shuffle (Dev)", installable next to the prod app |
-| `vX.Y.Z-prod` | a commit on `master` | `production` | Signed app bundle (`.aab`) for Google Play |
+| `vX.Y.Z-prod` | a commit on `master` | `production` | Production APK "Poke Shuffle Score", signed with the release key |
 
 The version in the tag must match `frontend/package.json`. The Android `versionCode` is the workflow run number, so it always increases.
 
@@ -111,10 +111,12 @@ git tag v0.0.1-dev && git push origin v0.0.1-dev
 
 ### Signing (one-time setup)
 
-Release builds are signed with an **upload keystore** kept in the repository secrets (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`). Create it once with:
+The app is **not published to any store** (Google Play or App Store). Releases are APKs downloaded from GitHub Releases and installed manually (allow "install unknown apps" for the browser or file manager on the phone).
+
+Release builds are signed with a **release keystore** kept in the repository secrets (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`). Create it once with:
 
 ```bash
 scripts/create-android-keystore.sh     # needs gh (logged in) and either a JDK or Docker
 ```
 
-The script writes the keystore to `~/.poke-shuffle-score/upload.keystore`, sets the four secrets and prints the password. **Store the keystore file and the password in a password manager with a backup.** Google Play only accepts updates signed with this key (losing it means requesting an upload key reset in Play Console). Production tags fail without the secrets. Test APKs fall back to the debug key, but then they can't be installed over an APK signed with the upload key.
+The script writes the keystore to `~/.poke-shuffle-score/release.keystore`, sets the four secrets and prints the password. **Store the keystore file and the password in a password manager with a backup.** Android only installs an update over the installed app when both APKs are signed with the same key. If the key is lost, every phone has to uninstall the app, losing its saved games, before installing a new build. Production tags fail without the secrets. Test APKs fall back to the debug key, but then they can't be installed over an APK signed with the release key.
