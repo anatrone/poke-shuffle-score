@@ -1,0 +1,279 @@
+import { act, fireEvent, screen, within } from '@testing-library/react-native';
+import { renderRouter } from 'expo-router/testing-library';
+import { Alert, type AlertButton } from 'react-native';
+
+import { catalog } from '@/catalog';
+import { addHost, addToSlot, createGame, useGameStore, type SavedGame } from '@/store';
+
+const initial = useGameStore.getState();
+
+/** Makes Alert.alert press the button with this text. */
+function answerAlert(text: string) {
+  return jest.spyOn(Alert, 'alert').mockImplementationOnce((_title, _message, buttons?: AlertButton[]) => {
+    buttons?.find((b) => b.text === text)?.onPress?.();
+  });
+}
+
+function seed(game: SavedGame) {
+  useGameStore.setState({ games: { [game.id]: game } });
+  return game;
+}
+
+/** A game with Ana (Pewter + Geodude on top) and Bia (no cards). */
+function sampleGame() {
+  let game = createGame(['Ana', 'Bia']);
+  const ana = game.players[0].id;
+  let hostId: string;
+  [game, hostId] = addHost(game, ana, '010'); // Pewter
+  game = addToSlot(game, ana, hostId, 'top', geodudeCard());
+  return { game: seed(game), ana, hostId };
+}
+
+function geodudeCard(): string {
+  return catalog.cards.find((c) => c.kind !== 'tree' && c.halves.top?.species === 'geodude')!.id;
+}
+
+beforeEach(() => {
+  useGameStore.setState({ ...initial, games: {}, disclaimerAccepted: true, hydrated: true }, true);
+
+});
+
+describe('first launch', () => {
+  it('shows the disclaimer once, until accepted', async () => {
+    useGameStore.setState({ disclaimerAccepted: false });
+    await renderRouter('./src/app', { initialUrl: '/' });
+    expect(screen.getByText('Aviso')).toBeTruthy();
+    await fireEvent.press(screen.getByLabelText('Entendi'));
+    expect(useGameStore.getState().disclaimerAccepted).toBe(true);
+    expect(screen.queryByText('Aviso')).toBeNull();
+  });
+
+  it('waits for saved data before deciding', async () => {
+    useGameStore.setState({ disclaimerAccepted: false, hydrated: false });
+    await renderRouter('./src/app', { initialUrl: '/' });
+    expect(screen.queryByText('Aviso')).toBeNull();
+  });
+});
+
+describe('new game', () => {
+  it('adds players, removes one and starts', async () => {
+    await renderRouter('./src/app', { initialUrl: '/new' });
+    const start = screen.getByLabelText('Começar');
+    expect(start.props.accessibilityState.disabled).toBe(true);
+    await fireEvent.changeText(screen.getByLabelText('Nome do jogador'), '  Ana ');
+    await fireEvent.press(screen.getByLabelText('Adicionar jogador'));
+    await fireEvent.press(screen.getByLabelText('Adicionar jogador')); // empty name gets a default
+    await fireEvent.changeText(screen.getByLabelText('Nome do jogador'), 'Caio');
+    await fireEvent(screen.getByLabelText('Nome do jogador'), 'submitEditing');
+    await fireEvent.press(screen.getByLabelText('Remover Jogador 2'));
+    await fireEvent.press(screen.getByLabelText('Começar'));
+    const games = Object.values(useGameStore.getState().games);
+    expect(games).toHaveLength(1);
+    expect(games[0].players.map((p) => p.name)).toEqual(['Ana', 'Caio']);
+    expect(await screen.findByLabelText('Ana, 0 pontos')).toBeTruthy();
+    expect(screen).toHavePathname(`/game/${games[0].id}`);
+  });
+
+  it('accepts at most five players', async () => {
+    await renderRouter('./src/app', { initialUrl: '/new' });
+    for (let i = 0; i < 7; i++) await fireEvent.press(screen.getByLabelText('Adicionar jogador'));
+    expect(screen.getByText('5/5 jogadores')).toBeTruthy();
+  });
+});
+
+describe('field and gym editor', () => {
+  it('adds a gym from the picker, then a Pokémon in a slot', async () => {
+    const game = seed(createGame(['Ana']));
+    await renderRouter('./src/app', { initialUrl: `/game/${game.id}` });
+    await fireEvent.press(screen.getByLabelText('Adicionar Ginásio'));
+    await fireEvent.changeText(await screen.findByLabelText('Buscar carta'), 'cerulean');
+    await fireEvent.press(screen.getAllByLabelText(/^Ginásio de Cerulean/)[0]);
+    expect(await screen.findByLabelText('Trocar Ginásio')).toBeTruthy();
+    const host = useGameStore.getState().games[game.id].players[0].hosts[0];
+    expect(screen).toHavePathname(`/game/${game.id}/host/${host.id}`);
+    expect(screen.getByText('Ginásio de Cerulean')).toBeTruthy();
+
+    await fireEvent.press(screen.getByLabelText('Adicionar carta em Cima'));
+    await fireEvent.changeText(await screen.findByLabelText('Buscar carta'), 'hoothoot');
+    await fireEvent.press(screen.getAllByLabelText(/^Hoothoot/)[0]);
+    expect(await screen.findByLabelText('Cima: Hoothoot')).toBeTruthy();
+    expect(useGameStore.getState().games[game.id].players[0].hosts[0].slots.top).toHaveLength(1);
+    expect(screen.getByText('Hoothoot')).toBeTruthy();
+  });
+
+  it('adds a Pokédex', async () => {
+    const game = seed(createGame(['Ana']));
+    await renderRouter('./src/app', { initialUrl: `/game/${game.id}` });
+    await fireEvent.press(screen.getByLabelText('Adicionar Ginásio'));
+    await fireEvent.press(await screen.findByLabelText('Pokédex (carta virada para baixo)'));
+    expect(await screen.findByText('Uma Pokédex não pontua sozinha.')).toBeTruthy();
+    expect(screen.getByTestId('card-back')).toBeTruthy();
+    expect(useGameStore.getState().games[game.id].players[0].hosts[0].cardId).toBeNull();
+  });
+
+  it('shows points per gym and lets the player change the Pokécentro', async () => {
+    const { game } = sampleGame();
+    await renderRouter('./src/app', { initialUrl: `/game/${game.id}` });
+    expect(screen.getByLabelText('Ginásio de Pewter, 5 pontos')).toBeTruthy();
+    await fireEvent.press(screen.getByLabelText('Aumentar no Pokécentro'));
+    await fireEvent.press(screen.getByLabelText('Aumentar no Pokécentro'));
+    await fireEvent.press(screen.getByLabelText('Diminuir no Pokécentro'));
+    expect(screen.getByLabelText('no Pokécentro: 1')).toBeTruthy();
+    await fireEvent.press(screen.getByLabelText('Pokécentro: Pokécentro (base)'));
+    await fireEvent.press(screen.getByLabelText('Oreburgh'));
+    expect(useGameStore.getState().games[game.id].players[0].pokecentro).toEqual({ cardId: 'pc06', cards: 1 });
+    expect(screen.getByLabelText('Ana, 7 pontos')).toBeTruthy();
+    await fireEvent.press(screen.getByLabelText('Bia, 0 pontos'));
+    expect(screen.getByText('Bia')).toBeTruthy();
+  });
+
+  it('adds, renames and removes players', async () => {
+    const { game } = sampleGame();
+    await renderRouter('./src/app', { initialUrl: `/game/${game.id}` });
+    await fireEvent.press(screen.getByLabelText('Adicionar jogador'));
+    await fireEvent.changeText(screen.getByLabelText('Nome do jogador'), 'Caio');
+    await fireEvent.press(screen.getByLabelText('Salvar'));
+    expect(screen.getByLabelText('Caio, 0 pontos')).toBeTruthy();
+
+    answerAlert('Renomear');
+    await fireEvent.press(screen.getByLabelText('Opções de Ana'));
+    await fireEvent.changeText(screen.getByLabelText('Renomear jogador'), 'Aninha');
+    await fireEvent.press(screen.getByLabelText('Salvar'));
+    expect(screen.getByLabelText('Aninha, 5 pontos')).toBeTruthy();
+
+    answerAlert('Remover');
+    await fireEvent.press(screen.getByLabelText('Opções de Aninha'));
+    expect(useGameStore.getState().games[game.id].players.map((p) => p.name)).toEqual(['Bia', 'Caio']);
+  });
+
+  it('replaces, stacks and removes cards from the slot menu', async () => {
+    const { game, ana, hostId } = sampleGame();
+    await renderRouter('./src/app', { initialUrl: `/game/${game.id}/host/${hostId}?player=${ana}` });
+    expect(screen.getByText('5')).toBeTruthy();
+
+    answerAlert('Trocar');
+    await fireEvent.press(screen.getByLabelText('Cima: Geodude'));
+    await fireEvent.changeText(await screen.findByLabelText('Buscar carta'), 'natu');
+    await fireEvent.press(screen.getAllByLabelText(/^Natu/)[0]);
+    expect(await screen.findByLabelText('Cima: Natu')).toBeTruthy();
+
+    answerAlert('Empilhar outra');
+    await fireEvent.press(screen.getByLabelText('Cima: Natu'));
+    await fireEvent.changeText(await screen.findByLabelText('Buscar carta'), 'togepi');
+    await fireEvent.press(screen.getAllByLabelText(/^Togepi/)[0]);
+    expect(await screen.findByLabelText('Cima: Natu, Togepi')).toBeTruthy();
+    expect(screen.getByText('×2')).toBeTruthy();
+
+    answerAlert('Remover');
+    await fireEvent.press(screen.getByLabelText('Cima: Natu, Togepi'));
+    expect(screen.getByLabelText('Cima: Natu')).toBeTruthy();
+  });
+
+  it('warns about invalid stacks', async () => {
+    let { game, ana, hostId } = sampleGame();
+    game = seed(addToSlot(game, ana, hostId, 'top', geodudeCard()));
+    await renderRouter('./src/app', { initialUrl: `/game/${game.id}/host/${hostId}?player=${ana}` });
+    expect(screen.getByText(/Geodude não pode ser empilhado aqui/)).toBeTruthy();
+  });
+
+  it('changes the gym card and removes the gym', async () => {
+    const { game, ana, hostId } = sampleGame();
+    await renderRouter('./src/app', { initialUrl: `/game/${game.id}/host/${hostId}?player=${ana}` });
+    await fireEvent.press(screen.getByLabelText('Trocar Ginásio'));
+    await fireEvent.changeText(await screen.findByLabelText('Buscar carta'), 'cinnabar');
+    await fireEvent.press(screen.getAllByLabelText(/^Ginásio de Cinnabar/)[0]);
+    expect(await screen.findByText('Ginásio de Cinnabar')).toBeTruthy();
+
+    answerAlert('Remover');
+    await fireEvent.press(screen.getByLabelText('Remover Ginásio'));
+    expect(useGameStore.getState().games[game.id].players[0].hosts).toEqual([]);
+  });
+
+  it('takes typed points for Mewtwo', async () => {
+    let game = createGame(['Ana']);
+    const ana = game.players[0].id;
+    let hostId: string;
+    [game, hostId] = addHost(game, ana, '043');
+    game = seed(addToSlot(game, ana, hostId, 'right', 'es01'));
+    await renderRouter('./src/app', { initialUrl: `/game/${game.id}/host/${hostId}?player=${ana}` });
+    await fireEvent.changeText(screen.getByLabelText('Pontos de Mewtwo'), '12');
+    expect(useGameStore.getState().games[game.id].manualPoints).toEqual({ [`${hostId}:right:0`]: 12 });
+    await fireEvent.changeText(screen.getByLabelText('Pontos de Mewtwo'), '');
+    expect(useGameStore.getState().games[game.id].manualPoints).toEqual({});
+  });
+
+  it('lists each card once in the picker and hides cards already placed', async () => {
+    let game = createGame(['Ana']);
+    const ana = game.players[0].id;
+    let hostId: string;
+    [game, hostId] = addHost(game, ana, '001');
+    game = seed(addToSlot(game, ana, hostId, 'top', 'p012_v1')); // the only copy of this Celebi
+    await renderRouter('./src/app', { initialUrl: `/game/${game.id}/pick?player=${ana}&host=${hostId}&slot=top` });
+    await fireEvent.changeText(screen.getByLabelText('Buscar carta'), 'celebi');
+    expect(screen.getAllByLabelText(/^Celebi, /)).toHaveLength(1); // only the p012 one is left
+    expect(screen.getByLabelText('Celebi, 1 disponível')).toBeTruthy();
+    await fireEvent.changeText(screen.getByLabelText('Buscar carta'), 'zzzz');
+    expect(screen.getByText('Nenhuma carta encontrada.')).toBeTruthy();
+  });
+
+  it('frees the replaced card in the picker', async () => {
+    let game = createGame(['Ana']);
+    const ana = game.players[0].id;
+    let hostId: string;
+    [game, hostId] = addHost(game, ana, '001');
+    game = seed(addToSlot(game, ana, hostId, 'top', 'p012_v1'));
+    await renderRouter('./src/app', { initialUrl: `/game/${game.id}/pick?player=${ana}&host=${hostId}&slot=top&index=0` });
+    await fireEvent.changeText(screen.getByLabelText('Buscar carta'), 'celebi');
+    expect(screen.getAllByLabelText(/^Celebi, /)).toHaveLength(2);
+  });
+
+  it('shows a message for unknown games', async () => {
+    await renderRouter('./src/app', { initialUrl: '/game/nope' });
+    expect(screen.getByText('Contagem não encontrada.')).toBeTruthy();
+  });
+});
+
+describe('results and history', () => {
+  it('ranks players and expands the breakdown', async () => {
+    const { game } = sampleGame();
+    await renderRouter('./src/app', { initialUrl: `/game/${game.id}/results` });
+    const first = screen.getByLabelText('1º lugar, Ana, 5 pontos');
+    expect(screen.getByLabelText('2º lugar, Bia, 0 pontos')).toBeTruthy();
+    await fireEvent.press(first);
+    expect(screen.getByText('Geodude')).toBeTruthy();
+    expect(screen.getByText('Pokécentro (0 cartas)')).toBeTruthy();
+  });
+
+  it('lists saved games, opens and deletes them', async () => {
+    const { game } = sampleGame();
+    await renderRouter('./src/app', { initialUrl: '/' });
+    const row = screen.getByLabelText(/^Abrir contagem de/);
+    expect(within(row).getByText('1º Ana (5)  ·  2º Bia (0)')).toBeTruthy();
+    answerAlert('Apagar');
+    await fireEvent.press(screen.getByLabelText('Apagar contagem'));
+    expect(useGameStore.getState().games).toEqual({});
+    expect(screen.getByText('Nenhuma contagem salva ainda.')).toBeTruthy();
+    await act(async () => {
+      seed(game);
+    });
+    await fireEvent.press(screen.getByLabelText(/^Abrir contagem de/));
+    expect(await screen.findByLabelText('Ana, 5 pontos')).toBeTruthy();
+  });
+});
+
+describe('about, disclaimer and support', () => {
+  it('opens the disclaimer and the support card from About', async () => {
+    await renderRouter('./src/app', { initialUrl: '/' });
+    await fireEvent.press(screen.getByLabelText('Sobre'));
+    expect(await screen.findByText(/Daniel Sas/)).toBeTruthy();
+    expect(screen.queryByLabelText('Aviso legal do Pokémon Shuffle')).toBeNull();
+    await fireEvent.press(screen.getByLabelText('Ver aviso legal'));
+    expect(await screen.findByLabelText('Aviso legal do Pokémon Shuffle')).toBeTruthy();
+  });
+
+  it('shows the support card', async () => {
+    await renderRouter('./src/app', { initialUrl: '/about' });
+    await fireEvent.press(screen.getByLabelText('Ver carta de suporte'));
+    expect(await screen.findByLabelText('Carta de suporte do Pokémon Shuffle')).toBeTruthy();
+  });
+});
