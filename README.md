@@ -97,6 +97,22 @@ The version in the tag must match `frontend/package.json`. The Android `versionC
 
 PRs that can affect the native build (dependencies, `app.json`/`app.config.ts`, config plugins, build workflows) also run the **Android build check**, which builds the test APK so a release tag doesn't fail late.
 
+Release APKs are kept small (about 27 MB):
+
+- They contain only `arm64-v8a` native code, which every recent phone runs. Old 32-bit phones and x86_64 emulators can't install them. Local builds (`npx expo run:android`) still target the emulator's ABI.
+- `expo-build-properties` in `app.json` turns on R8, removes unused resources and compresses the native libraries.
+
+R8 and resource shrinking only break things at runtime: a crash on launch, or images that don't show. The build check can't catch that. **After adding a native library (camera, TFLite…) or a bundled asset such as the model, run a release build on the emulator** and use the screens it touches:
+
+```bash
+cd frontend
+APP_VARIANT=preview npx expo prebuild --platform android --clean --no-install
+cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a   # Apple Silicon emulators are arm64
+adb install -r app/build/outputs/apk/release/app-release.apk
+```
+
+If a class gets stripped, keep it with `extraProguardRules` in the same plugin's `android` options.
+
 Release checklist:
 
 1. On a `chore/release-X-Y-Z` branch from `dev`: bump `version` in `frontend/package.json` and run `npm run changelog -- prepare X.Y.Z`. This adds the version to [CHANGELOG.md](CHANGELOG.md) with every commit since the last production release, marked *not yet released to production*. Open the PR `chore(release): X.Y.Z` to `dev`. Running `prepare` again regenerates a version that is still pending.

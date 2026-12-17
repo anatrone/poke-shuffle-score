@@ -55,4 +55,12 @@ describe('app.json', () => {
     const { expo } = require('../app.json') as { expo: { web?: { output?: string } } };
     expect(expo.web?.output).not.toBe('server');
   });
+
+  it('shrinks release APKs: R8, unused resources removed, compressed native libraries', () => {
+    const { expo } = require('../app.json') as { expo: { plugins: (string | [string, unknown])[] } };
+    const plugin = expo.plugins.find((p) => Array.isArray(p) && p[0] === 'expo-build-properties');
+    expect(plugin?.[1]).toMatchObject({
+      android: { enableMinifyInReleaseBuilds: true, enableShrinkResourcesInReleaseBuilds: true, useLegacyPackaging: true },
+    });
+  });
 });
