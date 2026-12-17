@@ -144,9 +144,16 @@ def render(image: np.ndarray) -> dict[str, np.ndarray]:
     }
 
 
+# OpenCV rounds a few pixels differently across CPUs (the CI runner is x86_64 Linux, a Mac is
+# arm64): measured at most 1 level out of 255. Anything above this is a real change.
+TOLERANCE = 2
+
+
 def is_current(path: Path, expected: np.ndarray) -> bool:
     current = cv2.imread(str(path), cv2.IMREAD_UNCHANGED)
-    return current is not None and current.shape == expected.shape and np.array_equal(current, expected)
+    if current is None or current.shape != expected.shape:
+        return False
+    return int(np.abs(current.astype(int) - expected.astype(int)).max()) <= TOLERANCE
 
 
 def main(argv: list[str] | None = None, source: Path = SOURCE, out: Path = OUT) -> int:

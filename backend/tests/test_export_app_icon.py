@@ -79,6 +79,16 @@ def test_check_reports_missing_and_stale_files(tmp_path, capsys):
     assert "favicon.png" in capsys.readouterr().out
 
 
+def test_check_tolerates_rounding_across_cpus(tmp_path):
+    assert eai.main([], out=tmp_path) == 0
+    path = tmp_path / "favicon.png"
+    image = cv2.imread(str(path), cv2.IMREAD_UNCHANGED).astype(int)
+    cv2.imwrite(str(path), np.clip(image + 1, 0, 255).astype(np.uint8))
+    assert eai.main(["--check"], out=tmp_path) == 0
+    cv2.imwrite(str(path), np.clip(image + 5, 0, 255).astype(np.uint8))
+    assert eai.main(["--check"], out=tmp_path) == 1
+
+
 def test_missing_source(tmp_path):
     with pytest.raises(FileNotFoundError):
         eai.load(tmp_path / "nope.png")
