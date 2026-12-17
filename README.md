@@ -54,6 +54,14 @@ Backend pipeline:
 cd backend && uv sync && uv run pytest
 ```
 
+The pipeline also generates the assets the app bundles. Run the matching script after changing its source, and commit the output (tests fail when it is stale):
+
+| Script (`uv run python -m …`) | Source | Output |
+| --- | --- | --- |
+| `pipeline.export_catalog` | `backend/catalog/cards.yaml` | `frontend/src/catalog/catalog.json` |
+| `pipeline.export_card_images` | card scans, `docs/manual/*.png` | `frontend/assets/cards/`, `frontend/assets/manual/`, `frontend/src/catalog/images.ts` |
+| `pipeline.export_app_icon` | `docs/manual/app-icon-source.png` (the Pokémon Shuffle cover) | app icon, adaptive icon layers, splash image and favicon in `frontend/assets/images/` |
+
 ## Git workflow
 
 ```
