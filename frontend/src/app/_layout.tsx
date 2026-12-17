@@ -11,6 +11,13 @@ import { colors } from '@/ui/theme';
 
 SplashScreen.preventAutoHideAsync();
 
+/**
+ * Keeps Home at the bottom of the stack even when the app opens straight on another
+ * screen (a deep link, or Android restoring the last route), so every screen has a
+ * way back to it.
+ */
+export const unstable_settings = { anchor: 'index' };
+
 const theme = {
   ...DarkTheme,
   colors: { ...DarkTheme.colors, background: colors.background, card: colors.surface, primary: colors.primary, text: colors.text, border: colors.border },
