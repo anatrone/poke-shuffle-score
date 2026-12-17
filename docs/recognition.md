@@ -46,7 +46,18 @@ Without the camera and the noise (`render(..., realistic=False)`), each region i
 
 ## Models
 
-Both models fine-tune MobileNetV3-Small with ImageNet weights: first the new classifier alone, then the whole network. They use the **minimalistic** variant, which has no squeeze-and-excite blocks and no hard-swish. Quantized to int8, the full variant fails on XNNPACK, TFLite's default CPU accelerator, and it is twice the size. The minimalistic variant takes about 700 KB per model. Each model is exported with uint8 input and output, and its accuracy is measured on the exported TFLite model, not only on the Keras one.
+Both models fine-tune MobileNetV3-Small with ImageNet weights: first the new classifier alone, then the whole network. They use the **minimalistic** variant, which has no squeeze-and-excite blocks and no hard-swish. Once quantized, the full variant fails on XNNPACK, TFLite's default CPU accelerator.
+
+They are exported to TFLite with **float16 weights**, float32 maths and a **uint8 RGB input** that the model casts itself, so the app passes camera pixels as they are. Full int8 quantization was tried first and cost 2 to 5 points of accuracy. Float16 costs none, at about 1 MB per model.
+
+First run, on 12,000 synthetic scenes (54k species and 48k Pokéball images; validation is 10% of the scenes):
+
+| Model | Input | Validation accuracy (TFLite) | Size |
+| --- | --- | --- | --- |
+| Species | 224 x 224 | 99.97% | 1.1 MB |
+| Pokéball | 112 x 112 | 99.5% | 0.9 MB |
+
+These are synthetic images. Real photos (`pipeline.evaluate`) will tell how well they transfer.
 
 ## Pipeline
 
@@ -54,8 +65,8 @@ Both models fine-tune MobileNetV3-Small with ImageNet weights: first the new cla
 | --- | --- | --- |
 | Reference crops | `pipeline.crop_halves` | `backend/assets/halves/`: the regions of every card (`species/`), their ball corners (`balls/`) and `labels.json`. Regenerated, not committed. |
 | Synthetic training images | `pipeline.synth_dataset` | `backend/assets/synth/`: inputs of both models (224 px regions, 112 px ball patches) in class folders, and `manifest.json`. Regenerated, not committed (`--scenes`, `--seed`; `--preview FILE` for a contact sheet). |
-| Training | `pipeline.train` (needs `uv sync --extra train`) | `backend/models/`: both models as Keras and int8 TFLite (uint8 RGB input), with a report of their classes and validation accuracy. Not committed. |
+| Training | `pipeline.train` (needs `uv sync --extra train`) | `backend/models/`: both models as Keras and TFLite (float16 weights, uint8 RGB input), with a report of their classes and validation accuracy. Not committed. |
 | Evaluation | `pipeline.evaluate` *(next)* | accuracy on held-out synthetic images and on real photos of assembled Gyms (`backend/assets/photos_test/`) |
-| Export | `pipeline.export` *(next)* | int8 TFLite models and `labels.json` bundled in the app |
+| Export | `pipeline.export` *(next)* | the TFLite models and `labels.json` bundled in the app |
 
 `labels.json` lists both models' classes in output order. Under `cards` it maps every `<position>:<species>@<ball>` to the card ids printed with it.

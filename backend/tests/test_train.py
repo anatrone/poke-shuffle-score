@@ -42,15 +42,19 @@ def tiny_synth(tmp_path_factory):
     return out
 
 
-def test_tflite_model_runs_on_xnnpack_with_uint8_io(tiny_synth):
-    """The app runs the model on TFLite's default CPU delegate (XNNPACK)."""
+def test_tflite_model_takes_camera_pixels_and_matches_keras():
+    """uint8 RGB in, scores out, on TFLite's default CPU delegate (XNNPACK), as in the app."""
     model, _ = train.build(5, 64, weights=None)
-    ds = train.dataset(*train.split_files(tiny_synth, "balls", "train"), 64, shuffle=False)
-    interpreter = tf.lite.Interpreter(model_content=train.to_tflite(model, ds))
+    interpreter = tf.lite.Interpreter(model_content=train.to_tflite(model))
     interpreter.allocate_tensors()  # raises if XNNPACK can't take the graph
     detail = interpreter.get_input_details()[0]
     assert detail["dtype"] == np.uint8 and list(detail["shape"]) == [1, 64, 64, 3]
-    assert interpreter.get_output_details()[0]["dtype"] == np.uint8
+    pixels = np.random.default_rng(0).integers(0, 256, (1, 64, 64, 3), dtype=np.uint8)
+    interpreter.set_tensor(detail["index"], pixels)
+    interpreter.invoke()
+    scores = interpreter.get_tensor(interpreter.get_output_details()[0]["index"])[0]
+    expected = model(pixels.astype(np.float32), training=False).numpy()[0]
+    assert np.abs(scores - expected).max() < 0.02  # float16 weights
 
 
 def test_train_writes_models_and_report(tiny_synth, tmp_path):

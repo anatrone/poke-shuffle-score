@@ -2,14 +2,15 @@
 
 Both models fine-tune MobileNetV3-Small, minimalistic variant (ImageNet weights): first the new
 classifier alone, then the whole network at a lower learning rate. The minimalistic variant has no
-squeeze-and-excite blocks nor hard-swish: the full one, quantized to int8, fails on XNNPACK (the
-default CPU accelerator of TFLite) and is twice the size. Each is exported as an int8 TFLite model with uint8
-input, the format the app runs, and the exported model is measured on the validation images.
+squeeze-and-excite blocks nor hard-swish: the full one fails on XNNPACK (the default CPU
+accelerator of TFLite) once quantized, and is twice the size. Each is exported as a TFLite model with float16
+weights and uint8 input, the format the app runs, and the exported model is measured on the
+validation images.
 
 Reads backend/assets/synth/ (pipeline.synth_dataset). Writes, under backend/models/ (not
 committed; the export step copies the models into the app):
   <model>.keras       the trained Keras model
-  <model>.tflite      int8, uint8 input of SIZE x SIZE x 3 RGB, uint8 scores
+  <model>.tflite      float16 weights, uint8 input of SIZE x SIZE x 3 RGB, float32 scores
   <model>.json        classes, input size, and accuracy of the Keras and TFLite models
 
 Usage: uv run --extra train python -m pipeline.train [--model species|balls] [--epochs H F]
@@ -92,21 +93,18 @@ def fit(model, backbone, train_ds, val_ds, epochs: tuple[int, int]) -> None:
         model.fit(train_ds, validation_data=val_ds, epochs=fine, verbose=2, callbacks=[stop])
 
 
-def to_tflite(model, sample_ds) -> bytes:
-    """Full int8 quantization, calibrated on training images, with uint8 input and output."""
+def to_tflite(model) -> bytes:
+    """float16 weights, float32 maths, and a uint8 RGB input cast inside the model, so the app
+    passes camera pixels as they are. Measured on the validation images, full int8 quantization
+    lost 2 to 5 points of accuracy; float16 weights lose none, at about 1 MB per model."""
     import tensorflow as tf
 
-    def representative():
-        for images, _ in sample_ds.take(20):
-            for image in images:
-                yield [image[None]]
-
-    converter = tf.lite.TFLiteConverter.from_keras_model(model)
+    size = model.input_shape[1]
+    pixels = tf.keras.Input((size, size, 3), dtype="uint8")
+    wrapped = tf.keras.Model(pixels, model(tf.keras.layers.Lambda(lambda x: tf.cast(x, tf.float32))(pixels)))
+    converter = tf.lite.TFLiteConverter.from_keras_model(wrapped)
     converter.optimizations = [tf.lite.Optimize.DEFAULT]
-    converter.representative_dataset = representative
-    converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS_INT8]
-    converter.inference_input_type = tf.uint8
-    converter.inference_output_type = tf.uint8
+    converter.target_spec.supported_types = [tf.float16]
     return converter.convert()
 
 
@@ -140,7 +138,7 @@ def train(name: str, synth: Path, out: Path, epochs: tuple[int, int], weights: s
     model, backbone = build(len(classes), size, weights)
     fit(model, backbone, train_ds, val_ds, epochs)
     keras_accuracy = float(model.evaluate(val_ds, verbose=0)[1])
-    tflite = to_tflite(model, train_ds)
+    tflite = to_tflite(model)
     lite_accuracy = tflite_accuracy(tflite, val_ds)
 
     out.mkdir(parents=True, exist_ok=True)
