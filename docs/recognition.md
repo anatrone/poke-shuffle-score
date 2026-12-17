@@ -44,13 +44,17 @@ Half the scenes pick each slot's species uniformly. The other half pick its Pok√
 
 Without the camera and the noise (`render(..., realistic=False)`), each region is exactly the reference half. A test checks this, so the layout and the app's regions agree.
 
+## Models
+
+Both models fine-tune MobileNetV3-Small with ImageNet weights: first the new classifier alone, then the whole network. They use the **minimalistic** variant, which has no squeeze-and-excite blocks and no hard-swish. Quantized to int8, the full variant fails on XNNPACK, TFLite's default CPU accelerator, and it is twice the size. The minimalistic variant takes about 700 KB per model. Each model is exported with uint8 input and output, and its accuracy is measured on the exported TFLite model, not only on the Keras one.
+
 ## Pipeline
 
 | Step | Script | Output |
 | --- | --- | --- |
 | Reference crops | `pipeline.crop_halves` | `backend/assets/halves/`: the regions of every card (`species/`), their ball corners (`balls/`) and `labels.json`. Regenerated, not committed. |
 | Synthetic training images | `pipeline.synth_dataset` | `backend/assets/synth/`: inputs of both models (224 px regions, 112 px ball patches) in class folders, and `manifest.json`. Regenerated, not committed (`--scenes`, `--seed`; `--preview FILE` for a contact sheet). |
-| Training | `pipeline.train` *(next)* | both models, fine-tuned from MobileNetV3 |
+| Training | `pipeline.train` (needs `uv sync --extra train`) | `backend/models/`: both models as Keras and int8 TFLite (uint8 RGB input), with a report of their classes and validation accuracy. Not committed. |
 | Evaluation | `pipeline.evaluate` *(next)* | accuracy on held-out synthetic images and on real photos of assembled Gyms (`backend/assets/photos_test/`) |
 | Export | `pipeline.export` *(next)* | int8 TFLite models and `labels.json` bundled in the app |
 
