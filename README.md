@@ -62,6 +62,8 @@ The pipeline also generates the assets the app bundles. Run the matching script 
 | `pipeline.export_card_images` | card scans, `docs/manual/*.png` | `frontend/assets/cards/`, `frontend/assets/manual/`, `frontend/src/catalog/images.ts` |
 | `pipeline.export_app_icon` | `docs/manual/app-icon-source.png` (the Pokémon Shuffle cover) | app icon, adaptive icon layers, splash image and favicon in `frontend/assets/images/` |
 
+Card recognition (design in [docs/recognition.md](docs/recognition.md)) starts with `uv run python -m pipeline.crop_halves`. It writes the reference crops of every card region to `backend/assets/halves/`, which is not committed.
+
 ## Git workflow
 
 ```
