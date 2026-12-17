@@ -5,6 +5,9 @@ import { Alert, type AlertButton } from 'react-native';
 import { catalog } from '@/catalog';
 import { addHost, addToSlot, createGame, useGameStore, type SavedGame } from '@/store';
 
+// The first render loads every route, which can take a few seconds on CI runners.
+jest.setTimeout(30_000);
+
 const initial = useGameStore.getState();
 
 /** Makes Alert.alert press the button with this text. */
