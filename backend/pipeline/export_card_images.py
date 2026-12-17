@@ -1,4 +1,4 @@
-"""Export downscaled card images (WebP) and the manual images to the app.
+"""Export downscaled card images (WebP), the card back and the manual images to the app.
 
 Writes frontend/assets/cards/<id>.webp, frontend/assets/manual/*.webp and the generated
 frontend/src/catalog/images.ts (static requires, as Metro needs them).
@@ -21,10 +21,14 @@ FRONTEND = ROOT / "frontend"
 CARDS_OUT = FRONTEND / "assets" / "cards"
 MANUAL_OUT = FRONTEND / "assets" / "manual"
 INDEX_OUT = FRONTEND / "src" / "catalog" / "images.ts"
-MANUAL_IMAGES = {"disclaimer": ROOT / "docs" / "manual" / "disclaimer.png",
-                 "support": ROOT / "docs" / "manual" / "card-of-support.png"}
 CARD_WIDTH = 320
-MANUAL_WIDTH = 870  # source width: keep full resolution for zooming
+# name -> (source, width). The disclaimer and support card keep their full width for zooming;
+# the card back (used to draw a Pokédex) is sized like the cards.
+MANUAL_IMAGES = {
+    "disclaimer": (ROOT / "docs" / "manual" / "disclaimer.png", 870),
+    "support": (ROOT / "docs" / "manual" / "card-of-support.png", 870),
+    "back": (ROOT / "docs" / "manual" / "card-back.png", CARD_WIDTH),
+}
 QUALITY = 80
 
 
@@ -85,8 +89,8 @@ def main(argv: list[str] | None = None, frontend: Path = FRONTEND) -> int:
         return 0
     for cid, image in card_ids(catalog):
         write_webp(validate_catalog.CARDS_DIR / image, cards_out / f"{cid}.webp", CARD_WIDTH)
-    for name, src in MANUAL_IMAGES.items():
-        write_webp(src, manual_out / f"{name}.webp", MANUAL_WIDTH)
+    for name, (src, width) in MANUAL_IMAGES.items():
+        write_webp(src, manual_out / f"{name}.webp", width)
     index_out.parent.mkdir(parents=True, exist_ok=True)
     index_out.write_text(index, encoding="utf-8")
     print(f"wrote {len(card_ids(catalog))} card images, {len(MANUAL_IMAGES)} manual images and {index_out}")

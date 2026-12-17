@@ -1,0 +1,140 @@
+import { CatalogIndex } from '@/catalog';
+import type { PlayerScore } from '@/scoring';
+import { addHost, addToSlot, createGame } from '@/store';
+import { CARD_RATIO, halfCrop } from '@/ui/card-geometry';
+import { hostPoints, pokecentroOptions } from '@/ui/field-summary';
+import { formatDateTime, pluralize } from '@/ui/format';
+import { crossLayout } from '@/ui/host-layout';
+import { pickerOptions, usedCards } from '@/ui/picker';
+import { ranking } from '@/ui/ranking';
+
+const index = new CatalogIndex();
+
+describe('halfCrop', () => {
+  const h = 100 * CARD_RATIO;
+  it.each([
+    ['tree', { width: 100, height: h, offsetX: 0, offsetY: 0 }],
+    ['top', { width: 100, height: h / 2, offsetX: 0, offsetY: 0 }],
+    ['bottom', { width: 100, height: h / 2, offsetX: 0, offsetY: -h / 2 }],
+    ['left', { width: 50, height: h, offsetX: 0, offsetY: 0 }],
+    ['right', { width: 50, height: h, offsetX: -50, offsetY: 0 }],
+  ] as const)('%s', (position, expected) => {
+    expect(halfCrop(position, 100)).toEqual({ ...expected, imageWidth: 100, imageHeight: h });
+  });
+});
+
+it('crossLayout fits two card widths and two gaps', () => {
+  const { cardWidth, gap } = crossLayout(358);
+  expect(cardWidth * 2 + gap * 2).toBeLessThanOrEqual(358);
+  expect(cardWidth).toBe(173);
+});
+
+describe('format', () => {
+  it('formats local dates as dd/mm/yyyy hh:mm', () => {
+    expect(formatDateTime(new Date(2026, 11, 6, 9, 5).toISOString())).toBe('06/12/2026 09:05');
+  });
+  it('pluralizes', () => {
+    expect(pluralize(1, 'carta', 'cartas')).toBe('1 carta');
+    expect(pluralize(0, 'carta', 'cartas')).toBe('0 cartas');
+  });
+});
+
+describe('ranking', () => {
+  const game = createGame(['Ana', 'Bia', 'Caio', 'Duda']);
+  const [a, b, c, d] = game.players;
+  const score = (playerId: string, total: number): PlayerScore => ({ playerId, total, cards: [], pokecentro: 0 });
+
+  it('sorts by points and shares the position on ties', () => {
+    const rows = ranking(game.players, [score(a.id, 10), score(b.id, 30), score(c.id, 10), score(d.id, 5)]);
+    expect(rows.map((r) => [r.player.name, r.position])).toEqual([
+      ['Bia', 1],
+      ['Ana', 2],
+      ['Caio', 2],
+      ['Duda', 4],
+    ]);
+  });
+
+  it('fails when a player has no score', () => {
+    expect(() => ranking(game.players, [])).toThrow('no score for player');
+  });
+});
+
+describe('picker', () => {
+  let game = createGame(['Ana']);
+  const ana = game.players[0].id;
+  let hostId: string;
+  [game, hostId] = addHost(game, ana, '001');
+  game = addToSlot(game, ana, hostId, 'top', '114');
+  game = addToSlot(game, ana, hostId, 'top', '114');
+
+  it('counts placed cards', () => {
+    expect(usedCards(game)).toEqual(new Map([['001', 1], ['114', 2]]));
+  });
+
+  it('lists only cards with a half for the position', () => {
+    const trees = pickerOptions(index, 'tree', '', game);
+    expect(trees.every((o) => ['gym', 'arena'].includes(o.species.kind))).toBe(true);
+    expect(pickerOptions(index, 'top', '', game).every((o) => index.card(o.cardId).kind === 'vertical')).toBe(true);
+    expect(pickerOptions(index, 'left', '', game).every((o) => index.card(o.cardId).kind === 'horizontal')).toBe(true);
+  });
+
+  it('shows identical copies once and counts the free ones', () => {
+    const empty = createGame(['Bia']);
+    const diglett = pickerOptions(index, 'left', 'diglett', empty).filter((o) => o.speciesKey === 'diglett');
+    const keys = diglett.map((o) => o.key);
+    expect(new Set(keys).size).toBe(keys.length);
+    expect(diglett.every((o) => o.key === `diglett@${o.ball}`)).toBe(true);
+    // every copy is counted once, across Pokéball variants and both halves (left and right)
+    const right = pickerOptions(index, 'right', 'diglett', empty).filter((o) => o.speciesKey === 'diglett');
+    const total = [...diglett, ...right].reduce((n, o) => n + o.available, 0);
+    expect(total).toBe(index.data.species.diglett.printed_count);
+  });
+
+  it('picks a free copy and hides a group once all its copies are placed', () => {
+    const vermilion = pickerOptions(index, 'tree', 'vermilion', game)[0];
+    expect(vermilion.cardId).not.toBe('001'); // 001 is already a gym in this game
+    expect(vermilion.available).toBe(index.data.species.vermilion.printed_count - 1);
+    let g = createGame(['Bia']);
+    const bia = g.players[0].id;
+    let hostId: string;
+    [g, hostId] = addHost(g, bia, '001');
+    g = addToSlot(g, bia, hostId, 'top', 'p012_v1');
+    expect(pickerOptions(index, 'top', 'p012_v1', g)).toEqual([]);
+    // the card being replaced counts as free
+    expect(pickerOptions(index, 'top', 'p012_v1', g, 'p012_v1').map((o) => o.cardId)).toEqual(['p012_v1']);
+  });
+
+  it('searches by name without accents, by type and by code, sorted by name', () => {
+    const names = pickerOptions(index, 'tree', 'ginasio de pew', game).map((o) => o.species.name);
+    expect(new Set(names)).toEqual(new Set(['Ginásio de Pewter']));
+    expect(pickerOptions(index, 'bottom', 'psiquico', game).every((o) => o.species.types?.includes('psiquico'))).toBe(true);
+    expect(pickerOptions(index, 'top', 'p012_v1', createGame([])).map((o) => o.cardId)).toEqual(['p012_v1']);
+    const all = pickerOptions(index, 'top', '', game).map((o) => o.species.name);
+    expect(all).toEqual([...all].sort((x, y) => x.localeCompare(y, 'pt-BR')));
+  });
+});
+
+describe('field summary', () => {
+  it('adds the host card and the Pokémon on it', () => {
+    const score: PlayerScore = {
+      playerId: 'p',
+      total: 9,
+      pokecentro: 0,
+      cards: [
+        { instanceId: 'h1', cardId: '001', speciesKey: 'x', name: 'x', points: 1 },
+        { instanceId: 'h1:top:0', cardId: '114', speciesKey: 'y', name: 'y', points: 5 },
+        { instanceId: 'h10', cardId: '002', speciesKey: 'x', name: 'x', points: 3 },
+      ],
+    };
+    expect(hostPoints(score, 'h1')).toBe(6);
+    expect(hostPoints(undefined, 'h1')).toBe(0);
+  });
+
+  it('offers the base Pokécentro and the five Sinnoh ones', () => {
+    const options = pokecentroOptions(index);
+    expect(options.map((o) => o.cardId)).toEqual(['pc01', 'pc06', 'pc07', 'pc08', 'pc09', 'pc10']);
+    expect(options[0]).toEqual({ cardId: 'pc01', label: 'Pokécentro (base)', rule: '1 por carta' });
+    expect(options.find((o) => o.cardId === 'pc07')?.rule).toBe('1 por carta, +3 por fogo');
+    expect(options.find((o) => o.cardId === 'pc08')).toMatchObject({ label: 'Snowpoint', rule: '1 por carta, ou 5 se vazio' });
+  });
+});
