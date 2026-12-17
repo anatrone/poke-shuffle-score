@@ -16,6 +16,7 @@ def test_index_lists_every_card_and_manual_image():
     assert index.count("require('../../assets/cards/") == 273
     assert "'p012_v1': require('../../assets/cards/p012_v1.webp')," in index
     assert "disclaimer: require('../../assets/manual/disclaimer.webp') as number," in index
+    assert "back: require('../../assets/manual/back.webp') as number," in index
 
 
 @pytest.fixture

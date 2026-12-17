@@ -280,4 +280,5 @@ export const cardImages: Record<string, number> = {
 export const manualImages = {
   disclaimer: require('../../assets/manual/disclaimer.webp') as number,
   support: require('../../assets/manual/support.webp') as number,
+  back: require('../../assets/manual/back.webp') as number,
 };
