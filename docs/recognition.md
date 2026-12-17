@@ -26,14 +26,30 @@ Measured on the card scans (`backend/tests/test_crop_halves.py` checks these fac
 At the 224 px input of a usual mobile classifier, that icon would be about 16 px wide, too small to read reliably through camera blur. So each region is read twice:
 
 1. **Species model.** Input: the whole region. Output: one of 180 `<position>:<species>` classes, plus `tree:pokedex` and `empty`. The app only keeps the outputs of the slot it is reading.
-2. **Pokéball model.** Input: the square in the region's top-right corner, 18% of the card width (`BALL_PATCH`). Output: one of 13 Pokéballs, or `none` for Ginásio Secreto, Mew and Mewtwo.
+2. **Pokéball model.** Input: a square around the icon's expected place, half a card wide (`BALL_PATCH`, `BALL_CENTER`), cut from the whole frame. Output: one of 13 Pokéballs, or `none` for Ginásio Secreto, Mew and Mewtwo.
+
+   The patch is three times the icon's size so that the icon stays inside when the cards are off the guide frame, and the model learns to find it in there. The nearest other card's icon stays outside: it is 140 px away at the working scale, and half the patch is 70 px.
+
+## Synthetic training images
+
+`pipeline.synth_dataset` lays out a Gym and up to four tucked cards on a random table (plain, wood or cloth), as in play. Sometimes a second card peeks out under a slot's card, sometimes a slot is empty, sometimes the Gym is a Pokédex. Then it "photographs" the scene:
+
+- **Camera pose:** up to ±4° of rotation, ±5% of scale, ±5% of a card off-centre and some perspective. The guide shows the whole cross of five regions, so the user lines all of it up.
+- **Light:** exposure, white balance, uneven light, a hand shadow, glare on the glossy cards.
+- **Image quality:** focus blur, hand shake, a low-resolution sensor, noise and JPEG compression.
+
+The regions and the ball patches are then cut at the guide's fixed positions, exactly as the app will cut them.
+
+Half the scenes pick each slot's species uniformly. The other half pick its Pokéball uniformly first, so the balls printed on a single card (gold, moon, hisuian) are seen as often as the others. 10% of the scenes go to validation.
+
+Without the camera and the noise (`render(..., realistic=False)`), each region is exactly the reference half. A test checks this, so the layout and the app's regions agree.
 
 ## Pipeline
 
 | Step | Script | Output |
 | --- | --- | --- |
 | Reference crops | `pipeline.crop_halves` | `backend/assets/halves/`: the regions of every card (`species/`), their ball corners (`balls/`) and `labels.json`. Regenerated, not committed. |
-| Synthetic training images | `pipeline.synth_dataset` *(next)* | regions as a phone camera would see them: perspective, lighting, blur, noise, framing errors and neighbouring cards |
+| Synthetic training images | `pipeline.synth_dataset` | `backend/assets/synth/`: inputs of both models (224 px regions, 112 px ball patches) in class folders, and `manifest.json`. Regenerated, not committed (`--scenes`, `--seed`; `--preview FILE` for a contact sheet). |
 | Training | `pipeline.train` *(next)* | both models, fine-tuned from MobileNetV3 |
 | Evaluation | `pipeline.evaluate` *(next)* | accuracy on held-out synthetic images and on real photos of assembled Gyms (`backend/assets/photos_test/`) |
 | Export | `pipeline.export` *(next)* | int8 TFLite models and `labels.json` bundled in the app |

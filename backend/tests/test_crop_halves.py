@@ -75,10 +75,11 @@ def test_copies_of_a_class_are_identical(all_regions):
             seen[key] = r.image
 
 
-def test_balls_differ_inside_the_ball_patch(all_regions):
-    """Same species, different ball: the ball patch always changes. Other pixels may change too:
-    many cards print their ball a second time (by the name, or in the scoring text), and a few
-    species have more than one art (Electabuzz)."""
+def test_ball_patch_covers_the_icon(all_regions):
+    """Same species, different ball: the pixels that change around the top-right corner (the
+    icon) all fall inside the ball patch. Other pixels may change too: many cards print their ball
+    a second time (by the name, or in the scoring text), and a few species have more than one art
+    (Electabuzz)."""
     by_species = defaultdict(list)
     for r in all_regions:
         by_species[(r.position, r.species)].append(r)
@@ -89,20 +90,28 @@ def test_balls_differ_inside_the_ball_patch(all_regions):
             continue
         a, b = list(balls.values())[:2]
         changed = np.abs(a.image.astype(int) - b.image.astype(int)).sum(axis=2) > 60
-        card_width = a.image.shape[1] * (2 if a.position in ("left", "right") else 1)
-        side = round(card_width * ch.BALL_PATCH)
-        inside = changed[:side, a.image.shape[1] - side :].sum()
-        assert inside > 0.2 * side * side, (a.position, a.species)
+        w = a.image.shape[1]
+        card_width = w * (2 if a.position in ("left", "right") else 1)
+        corner = changed[:110, w - 110 :]  # the icon: about 90 px, 15 px from the edge
+        assert corner.sum() > 1000, (a.position, a.species)
+        x, y, side = ch.ball_box(0, 0, w, card_width)
+        patch = np.zeros_like(changed)
+        patch[max(y, 0) : y + side, max(x, 0) : x + side] = True
+        assert changed[:110, w - 110 :][patch[:110, w - 110 :]].sum() >= 0.98 * corner.sum()
         pairs += 1
     assert pairs > 50
 
 
-def test_ball_patch_is_a_square_in_the_top_right_corner():
+def test_ball_patch_is_centred_on_the_icon_and_padded():
     region = np.zeros((870, 280, 3), np.uint8)
-    region[0, -1] = 255
+    cx = 280 - round(560 * ch.BALL_CENTER[0])
+    cy = round(560 * ch.BALL_CENTER[1])
+    region[cy, cx] = 255
     patch = ch.ball_patch(region, card_width=560)
-    assert patch.shape[:2] == (101, 101)
-    assert patch[0, -1].max() == 255
+    side = round(560 * ch.BALL_PATCH)
+    assert patch.shape[:2] == (side, side)
+    ys, xs = np.nonzero(patch[..., 0])
+    assert abs(ys[0] - side / 2) <= 1 and abs(xs[0] - side / 2) <= 1
 
 
 def test_main_writes_crops_and_labels(tmp_path, catalog):

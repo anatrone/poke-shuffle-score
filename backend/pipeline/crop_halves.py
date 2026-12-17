@@ -6,7 +6,7 @@ right half to its right. The scanner knows which slot a region comes from, and r
 models (docs/recognition.md):
 
 - the species model looks at the whole region (Pokémon or Gym art);
-- the Pokéball model looks at the region's top-right corner, where every card prints its ball.
+- the Pokéball model looks around the region's top-right corner, where every card prints its ball.
   Copies of a species that differ only in their ball are otherwise pixel-identical.
 
 Writes, under backend/assets/halves/ (not committed, recreated by this script):
@@ -42,10 +42,14 @@ POKEDEX = "pokedex"
 EMPTY = "empty"
 # The Pokéball model's class for cards printed without one (Ginásio Secreto, Mew, Mewtwo).
 NO_BALL = "none"
-# The ball icon sits in the region's top-right corner: about 90 px wide, 15 px from the edge, on a
-# 560 px wide card. The patch is a square of this fraction of the card width, flush with the
-# corner, with some margin for framing errors.
-BALL_PATCH = 0.18
+# The ball icon sits in the region's top-right corner: about 90 px wide, its centre 55 px from the
+# right edge and 45 px from the top, on a 560 px wide card. In card widths:
+BALL_CENTER = (55 / 560, 45 / 560)  # from the region's top-right corner, leftwards and down
+# The patch is a square around that centre, half a card wide (three times the icon), so the icon
+# stays inside when the card is off the guide frame; the model finds it in there. The nearest
+# other card's icon is a quarter card width further than the patch's edge. The patch may reach
+# past the region (padded here; the app and the synthetic images cut it from the whole frame).
+BALL_PATCH = 0.5
 
 
 @dataclass(frozen=True)
@@ -73,10 +77,20 @@ def crop(image: np.ndarray, position: str) -> np.ndarray:
     raise ValueError(f"unknown position {position!r}")
 
 
-def ball_patch(region: np.ndarray, card_width: int) -> np.ndarray:
-    """The square in the region's top-right corner that holds the Pokéball icon."""
+def ball_box(region_x: float, region_y: float, region_w: float, card_width: float) -> tuple[int, int, int]:
+    """(x, y, side) of the Pokéball patch of a region, in the coordinates of the region's frame."""
     side = round(card_width * BALL_PATCH)
-    return region[:side, region.shape[1] - side :]
+    cx = region_x + region_w - card_width * BALL_CENTER[0]
+    cy = region_y + card_width * BALL_CENTER[1]
+    return round(cx - side / 2), round(cy - side / 2), side
+
+
+def ball_patch(region: np.ndarray, card_width: int) -> np.ndarray:
+    """The Pokéball patch of a region on its own, padded where it reaches past the region."""
+    x, y, side = ball_box(0, 0, region.shape[1], card_width)
+    pad = side
+    padded = cv2.copyMakeBorder(region, pad, pad, pad, pad, cv2.BORDER_REPLICATE)
+    return padded[y + pad : y + pad + side, x + pad : x + pad + side]
 
 
 def load(path: Path) -> np.ndarray:
