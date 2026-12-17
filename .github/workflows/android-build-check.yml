@@ -33,6 +33,6 @@ jobs:
           variant: preview
           task: assembleRelease
           version-code: 1
-          architectures: arm64-v8a   # enough to validate the build; releases compile every ABI
+          architectures: arm64-v8a   # same ABI as the releases
       - name: Check the APK was produced
         run: ls -lh frontend/android/app/build/outputs/apk/release/app-release.apk

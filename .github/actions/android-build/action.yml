@@ -11,9 +11,11 @@ inputs:
     description: Android versionCode
     required: true
   architectures:
-    description: Native ABIs to compile (fewer ABIs = much faster builds)
+    # Every phone sold in recent years is arm64. x86_64 only runs on emulators (local builds
+    # cover those) and armeabi-v7a on old 32-bit phones: each would add ~20 MB to the APK.
+    description: Native ABIs to compile (fewer ABIs = much faster builds and a smaller APK)
     required: false
-    default: armeabi-v7a,arm64-v8a,x86_64
+    default: arm64-v8a
 runs:
   using: composite
   steps:
