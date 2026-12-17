@@ -49,3 +49,10 @@ describe('androidVersionCode', () => {
     expect(() => androidVersionCode(value)).toThrow(/positive integer/);
   });
 });
+
+describe('app.json', () => {
+  it('does not export a web server: the release build would run the app in Node and fail', () => {
+    const { expo } = require('../app.json') as { expo: { web?: { output?: string } } };
+    expect(expo.web?.output).not.toBe('server');
+  });
+});
