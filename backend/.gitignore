@@ -7,3 +7,5 @@ assets/halves/
 assets/synth/
 models/
 .coverage
+assets/photos_test/*.jpg
+assets/photos_test/review/

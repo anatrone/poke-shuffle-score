@@ -57,7 +57,23 @@ First run, on 12,000 synthetic scenes (54k species and 48k Pokéball images; val
 | Species | 224 x 224 | 99.97% | 1.1 MB |
 | Pokéball | 112 x 112 | 99.5% | 0.9 MB |
 
-These are synthetic images. Real photos (`pipeline.evaluate`) will tell how well they transfer.
+## Real photos
+
+`backend/assets/photos_test/` holds 40 phone photos of 7 Gyms built up slot by slot, in sleeves, on a dark table, some turned a quarter or half way. The photos are not committed (167 MB); their answer key `labels.json` is.
+
+The answer key comes from `pipeline.label_photos`, not from the models: every visible card is matched against the card scans with SIFT. The tree card found is the Gym, and its corners are kept. Another card belongs to a slot when its centre lies where that slot's card would, half under the Gym. Cards shown at the same place by several printings (other Pokéballs) are told apart by template matching of the ball icon on the Lab channels, since sleeve glare washes colour out but keeps hue. One blurred photo has no Gym found and is left out. The review images (`photos_test/review/`, not committed) were checked by eye.
+
+`pipeline.evaluate` simulates the scanner. It warps each photo so that the Gym's corners land on the guide frame's Gym region, optionally off by a random hand shake (`--jitter N`: about 3% of a card width per corner per unit of N). It then cuts the five regions and the ball patches as for the synthetic images and runs both TFLite models.
+
+| Alignment | Species (195 regions) | Pokéball (158 patches) |
+| --- | --- | --- |
+| exact | 100% | 96.2% |
+| `--jitter 1` (two seeds) | 99.0–100% | 93.0–95.6% |
+| `--jitter 2` (two seeds) | 96.4–96.9% | 87.3–88.6% |
+
+When the model's confidence is at least 0.9, species are right in 194/194 regions (exact) and 176/177 (jitter 2), and Pokéballs in 149/151 and 128/132. The scanner can therefore lock a slot only after a few confident frames agree.
+
+With exact alignment, the six Pokéball mistakes are Safari Ball instead of Park or Heavy Ball, and Sports Ball instead of Level Ball, on the same cards across consecutive photos. On the photos, sleeve glare makes the icons paler than on the scans, and the synthetic images do not simulate sleeves yet. That is the next thing to add to the training data.
 
 ## Pipeline
 
@@ -66,7 +82,8 @@ These are synthetic images. Real photos (`pipeline.evaluate`) will tell how well
 | Reference crops | `pipeline.crop_halves` | `backend/assets/halves/`: the regions of every card (`species/`), their ball corners (`balls/`) and `labels.json`. Regenerated, not committed. |
 | Synthetic training images | `pipeline.synth_dataset` | `backend/assets/synth/`: inputs of both models (224 px regions, 112 px ball patches) in class folders, and `manifest.json`. Regenerated, not committed (`--scenes`, `--seed`; `--preview FILE` for a contact sheet). |
 | Training | `pipeline.train` (needs `uv sync --extra train`) | `backend/models/`: both models as Keras and TFLite (float16 weights, uint8 RGB input), with a report of their classes and validation accuracy. Not committed. |
-| Evaluation | `pipeline.evaluate` *(next)* | accuracy on held-out synthetic images and on real photos of assembled Gyms (`backend/assets/photos_test/`) |
+| Photo answer key | `pipeline.label_photos [PHOTO ...]` | `backend/assets/photos_test/labels.json` (committed) and `review/` images with the answers drawn |
+| Evaluation | `pipeline.evaluate [--jitter N] [--seed S] [--samples DIR]` (needs `--extra train`) | accuracy per model and position on the real photos, and every mistake |
 | Export | `pipeline.export` *(next)* | the TFLite models and `labels.json` bundled in the app |
 
 `labels.json` lists both models' classes in output order. Under `cards` it maps every `<position>:<species>@<ball>` to the card ids printed with it.
