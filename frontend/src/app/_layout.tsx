@@ -32,7 +32,7 @@ export default function RootLayout() {
           <Stack.Screen name="new" options={{ title: 'Nova contagem', headerShown: false }} />
           <Stack.Screen name="game/[gameId]/index" options={{ title: 'Campo', headerShown: false }} />
           <Stack.Screen name="game/[gameId]/host/[hostId]" options={{ title: 'Ginásio', headerShown: false }} />
-          <Stack.Screen name="game/[gameId]/pick" options={{ title: 'Escolher carta', presentation: 'modal' }} />
+          <Stack.Screen name="game/[gameId]/pick" options={{ title: 'Escolher carta', headerShown: false }} />
           <Stack.Screen name="game/[gameId]/results" options={{ title: 'Resultado', headerShown: false }} />
           <Stack.Screen name="about" options={{ title: 'Sobre' }} />
           <Stack.Screen name="glossary" options={{ title: 'Glossário', headerShown: false }} />

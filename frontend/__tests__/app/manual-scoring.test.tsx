@@ -100,7 +100,10 @@ describe('field and gym editor', () => {
     const game = seed(createGame(['Ana']));
     await renderRouter('./src/app', { initialUrl: `/game/${game.id}` });
     await fireEvent.press(screen.getByLabelText('Adicionar Ginásio'));
+    expect(await screen.findByText('Escolher Ginásio')).toBeTruthy();
+    expect(screen.getByText('Carta do centro')).toBeTruthy();
     await fireEvent.changeText(await screen.findByLabelText('Buscar carta'), 'cerulean');
+    expect(screen.getByText(/^\d+ cartas? disponíve/)).toBeTruthy();
     await fireEvent.press(screen.getAllByLabelText(/^Ginásio de Cerulean/)[0]);
     expect(await screen.findByLabelText('Opções do Ginásio Ginásio de Cerulean')).toBeTruthy();
     const host = useGameStore.getState().games[game.id].players[0].hosts[0];
@@ -108,7 +111,12 @@ describe('field and gym editor', () => {
     expect(screen.getByText('Ginásio de Cerulean')).toBeTruthy();
 
     await fireEvent.press(screen.getByLabelText('Adicionar carta em Cima'));
+    expect(await screen.findByText('Escolher carta')).toBeTruthy();
+    expect(screen.getByText('Lado: Cima')).toBeTruthy();
     await fireEvent.changeText(await screen.findByLabelText('Buscar carta'), 'hoothoot');
+    await fireEvent.press(screen.getByLabelText('Limpar busca'));
+    expect(screen.queryByLabelText('Limpar busca')).toBeNull();
+    await fireEvent.changeText(screen.getByLabelText('Buscar carta'), 'hoothoot');
     await fireEvent.press(screen.getAllByLabelText(/^Hoothoot/)[0]);
     expect(await screen.findByLabelText('Cima: Hoothoot')).toBeTruthy();
     expect(useGameStore.getState().games[game.id].players[0].hosts[0].slots.top).toHaveLength(1);
@@ -176,6 +184,7 @@ describe('field and gym editor', () => {
 
     await fireEvent.press(screen.getByLabelText('Cima: Geodude'));
     await fireEvent.press(screen.getByLabelText('Trocar'));
+    expect(await screen.findByText('Trocar carta')).toBeTruthy();
     await fireEvent.changeText(await screen.findByLabelText('Buscar carta'), 'natu');
     await fireEvent.press(screen.getAllByLabelText(/^Natu/)[0]);
     expect(await screen.findByLabelText('Cima: Natu')).toBeTruthy();

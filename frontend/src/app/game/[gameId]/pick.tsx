@@ -2,12 +2,14 @@ import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { CatalogIndex, type HalfPosition, type Slot } from '@/catalog';
-import { IconButton } from '@/components/buttons';
 import { CardBack, CardImage } from '@/components/card-image';
+import { ForestBackground } from '@/components/forest-background';
+import { GlassButton } from '@/components/round-buttons';
 import { addToSlot, replaceInSlot, setHostCard, useGame, useGameStore } from '@/store';
-import { pickerOptions, SLOT_LABELS, type PickerOption } from '@/ui/picker';
+import { pickerColumns, pickerOptions, SLOT_LABELS, type PickerOption } from '@/ui/picker';
 import { colors, font, radius, spacing } from '@/ui/theme';
 
 const index = new CatalogIndex();
@@ -35,13 +37,46 @@ export default function PickerScreen() {
     () => (game ? pickerOptions(index, position, query, game, replaced) : []),
     [game, position, query, replaced],
   );
-  if (!game) return <Text style={styles.missing}>Contagem não encontrada.</Text>;
+  const replacing = params.index !== undefined;
+  // a gym is replaced unless it is a new one; a slot card is replaced when the menu said so
+  const title =
+    position === 'tree'
+      ? params.host === 'new'
+        ? 'Escolher Ginásio'
+        : 'Trocar Ginásio'
+      : replacing
+        ? 'Trocar carta'
+        : 'Escolher carta';
+  const subtitle = position === 'tree' ? 'Carta do centro' : `Lado: ${SLOT_LABELS[position]}`;
 
-  const columns = position === 'left' || position === 'right' ? 4 : position === 'tree' ? 3 : 2;
+  const columns = pickerColumns(position, width);
   const gap = spacing.sm;
   const tile = (width - spacing.lg * 2 - gap * (columns - 1)) / columns;
-  // the visible half fills the tile width: horizontal halves are half as wide as the card
-  const cardWidth = position === 'left' || position === 'right' ? tile * 2 : tile;
+  // the visible half fills the tile width (minus its padding): horizontal halves are half as wide as the card
+  const inner = tile - 2 * TILE_PADDING;
+  const cardWidth = position === 'left' || position === 'right' ? inner * 2 : inner;
+
+  const page = (children: React.ReactNode) => (
+    <View style={styles.screen}>
+      <Stack.Screen options={{ headerShown: false }} />
+      <ForestBackground />
+      <View style={styles.dim} pointerEvents="none" />
+      <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
+        <View style={styles.header}>
+          <GlassButton icon="arrow-left" label="Voltar" onPress={() => router.back()} />
+          <View style={styles.titleBox}>
+            <Text style={styles.title} accessibilityRole="header" numberOfLines={1}>
+              {title}
+            </Text>
+            <Text style={styles.subtitle}>{subtitle}</Text>
+          </View>
+          <GlassButton icon="help-circle-outline" label="Carta de suporte" onPress={() => router.push('/support')} />
+        </View>
+        {children}
+      </SafeAreaView>
+    </View>
+  );
+  if (!game) return page(<Text style={styles.missing}>Contagem não encontrada.</Text>);
 
   const choose = (cardId: string | null) => {
     const playerId = params.player;
@@ -62,22 +97,23 @@ export default function PickerScreen() {
       accessibilityRole="button"
       accessibilityLabel={`${item.species.name}, ${item.available} disponíve${item.available === 1 ? 'l' : 'is'}`}
       onPress={() => choose(item.cardId)}
-      style={({ pressed }) => [{ width: tile }, pressed && styles.pressed]}>
+      style={({ pressed }) => [styles.tile, { width: tile }, pressed && styles.pressed]}>
       <CardImage cardId={item.cardId} position={position} cardWidth={cardWidth} />
-      <Text style={styles.name} numberOfLines={1}>
-        {item.species.name.replace('Ginásio de ', '')}
-      </Text>
+      <View style={styles.nameRow}>
+        <Text style={styles.name} numberOfLines={1}>
+          {item.species.name.replace('Ginásio de ', '')}
+        </Text>
+        {item.available > 1 && (
+          <View style={styles.copies}>
+            <Text style={styles.copiesText}>×{item.available}</Text>
+          </View>
+        )}
+      </View>
     </Pressable>
   );
 
-  return (
-    <View style={styles.screen}>
-      <Stack.Screen
-        options={{
-          title: params.index !== undefined ? `Trocar · ${SLOT_LABELS[position]}` : `Escolher · ${SLOT_LABELS[position]}`,
-          headerRight: () => <IconButton icon="help-circle-outline" label="Carta de suporte" onPress={() => router.push('/support')} />,
-        }}
-      />
+  const header = (
+    <View style={styles.listHeader}>
       <View style={styles.search}>
         <MaterialCommunityIcons name="magnify" size={22} color={colors.textMuted} />
         <TextInput
@@ -87,8 +123,14 @@ export default function PickerScreen() {
           placeholderTextColor={colors.textMuted}
           accessibilityLabel="Buscar carta"
           autoCorrect={false}
+          returnKeyType="search"
           style={styles.input}
         />
+        {query !== '' && (
+          <Pressable accessibilityRole="button" accessibilityLabel="Limpar busca" hitSlop={8} onPress={() => setQuery('')}>
+            <MaterialCommunityIcons name="close-circle" size={20} color={colors.textMuted} />
+          </Pressable>
+        )}
       </View>
       {position === 'tree' && (
         <Pressable
@@ -101,52 +143,85 @@ export default function PickerScreen() {
             <Text style={styles.pokedexText}>Pokédex</Text>
             <Text style={styles.pokedexHint}>Qualquer carta jogada virada para baixo</Text>
           </View>
+          <MaterialCommunityIcons name="chevron-right" size={24} color={colors.primary} />
         </Pressable>
       )}
-      <FlatList
-        key={columns}
-        data={options}
-        numColumns={columns}
-        keyExtractor={(o) => o.key}
-        renderItem={renderItem}
-        columnWrapperStyle={columns > 1 ? { gap } : undefined}
-        contentContainerStyle={styles.list}
-        initialNumToRender={12}
-        ListEmptyComponent={<Text style={styles.missing}>Nenhuma carta encontrada.</Text>}
-      />
+      <Text style={styles.count}>{options.length === 1 ? '1 carta disponível' : `${options.length} cartas disponíveis`}</Text>
     </View>
+  );
+
+  return page(
+    <FlatList
+      key={columns}
+      data={options}
+      numColumns={columns}
+      keyExtractor={(o) => o.key}
+      renderItem={renderItem}
+      ListHeaderComponent={header}
+      keyboardShouldPersistTaps="handled"
+      keyboardDismissMode="on-drag"
+      columnWrapperStyle={columns > 1 ? { gap } : undefined}
+      contentContainerStyle={styles.list}
+      initialNumToRender={12}
+      ListEmptyComponent={<Text style={styles.missing}>Nenhuma carta encontrada.</Text>}
+    />,
   );
 }
 
+const TILE_PADDING = spacing.xs;
+const shadow = { textShadowColor: 'rgba(0, 0, 0, 0.8)', textShadowRadius: 6 } as const;
+
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  missing: { color: colors.textMuted, textAlign: 'center', margin: spacing.xl },
+  dim: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(8, 20, 12, 0.6)' },
+  safe: { flex: 1 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingHorizontal: spacing.lg, paddingTop: spacing.sm },
+  titleBox: { flex: 1 },
+  title: { color: colors.text, fontSize: font.title + 2, fontWeight: '800', ...shadow },
+  subtitle: { color: colors.textMuted, fontSize: font.small, ...shadow },
+  missing: { color: colors.text, textAlign: 'center', margin: spacing.xl, ...shadow },
+  listHeader: { gap: spacing.md, marginBottom: spacing.xs },
   search: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-    margin: spacing.lg,
-    marginBottom: spacing.sm,
+    minHeight: 48,
     paddingHorizontal: spacing.md,
-    borderRadius: radius.md,
-    backgroundColor: colors.surface,
+    borderRadius: radius.pill,
+    backgroundColor: colors.glass,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: colors.glassBorder,
   },
-  input: { flex: 1, color: colors.text, fontSize: font.body, paddingVertical: spacing.md },
+  input: { flex: 1, color: colors.text, fontSize: font.body, paddingVertical: spacing.sm },
   pokedex: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.sm,
-    marginHorizontal: spacing.lg,
+    gap: spacing.md,
     padding: spacing.md,
-    borderRadius: radius.md,
-    backgroundColor: colors.surfaceAlt,
+    borderRadius: radius.lg,
+    backgroundColor: 'rgba(240, 176, 64, 0.14)',
+    borderWidth: 1,
+    borderColor: colors.primary,
   },
   pokedexBody: { flex: 1 },
-  pokedexText: { color: colors.text, fontWeight: '700' },
+  pokedexText: { color: colors.text, fontSize: font.body + 1, fontWeight: '800' },
   pokedexHint: { color: colors.textMuted, fontSize: font.small },
-  list: { padding: spacing.lg, gap: spacing.sm },
+  count: { color: colors.textMuted, fontSize: font.small, fontWeight: '700', ...shadow },
+  list: { padding: spacing.lg, paddingTop: spacing.md, gap: spacing.sm },
+  tile: {
+    padding: TILE_PADDING,
+    borderRadius: radius.md,
+    backgroundColor: colors.glass,
+    borderWidth: 1,
+    borderColor: colors.glassBorder,
+  },
+  nameRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, marginTop: spacing.xs },
+  copies: {
+    paddingHorizontal: 5,
+    borderRadius: radius.pill,
+    backgroundColor: colors.primary,
+  },
+  copiesText: { color: colors.onPrimary, fontSize: 12, fontWeight: '800' },
   pressed: { opacity: 0.6 },
-  name: { color: colors.text, fontSize: font.small, fontWeight: '600', marginTop: spacing.xs },
+  name: { flexShrink: 1, color: colors.text, fontSize: font.small, fontWeight: '700', textAlign: 'center' },
 });

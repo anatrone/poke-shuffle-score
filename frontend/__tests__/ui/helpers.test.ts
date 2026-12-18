@@ -5,7 +5,7 @@ import { CARD_RATIO, halfCrop } from '@/ui/card-geometry';
 import { hostPoints, pokecentroOptions } from '@/ui/field-summary';
 import { formatDateTime, pluralize } from '@/ui/format';
 import { crossLayout } from '@/ui/host-layout';
-import { pickerOptions, usedCards } from '@/ui/picker';
+import { pickerColumns, pickerOptions, usedCards } from '@/ui/picker';
 import { ranking } from '@/ui/ranking';
 
 const index = new CatalogIndex();
@@ -147,5 +147,21 @@ describe('field summary', () => {
     expect(options[0]).toEqual({ cardId: 'pc01', label: 'Pokécentro (base)', rule: '1 por carta' });
     expect(options.find((o) => o.cardId === 'pc07')?.rule).toBe('1 por carta, +3 por fogo');
     expect(options.find((o) => o.cardId === 'pc08')).toMatchObject({ label: 'Snowpoint', rule: '1 por carta, ou 5 se vazio' });
+  });
+});
+
+describe('pickerColumns', () => {
+  it('keeps the phone layout: 3 gyms, 2 top/bottom halves, 4 sides', () => {
+    for (const w of [320, 360, 411]) {
+      expect(pickerColumns('tree', w)).toBe(3);
+      expect(pickerColumns('top', w)).toBe(2);
+      expect(pickerColumns('left', w)).toBe(4);
+    }
+  });
+
+  it('shows more across a tablet', () => {
+    expect(pickerColumns('tree', 800)).toBe(6);
+    expect(pickerColumns('bottom', 800)).toBe(4);
+    expect(pickerColumns('right', 800)).toBe(8);
   });
 });

@@ -49,7 +49,14 @@ export function pickerOptions(
   const expansions = new Set(playedExpansions(game.expansions));
   const groups = new Map<string, PickerOption>();
   for (const card of index.data.cards) {
-    const half = card.kind === 'tree' ? (position === 'tree' ? card.tree : undefined) : position === 'tree' ? undefined : card.halves[position];
+    const half =
+      card.kind === 'tree'
+        ? position === 'tree'
+          ? card.tree
+          : undefined
+        : position === 'tree'
+          ? undefined
+          : card.halves[position];
     if (!half || !expansions.has(card.expansion)) continue;
     const species = index.species(half.species);
     const haystack = normalize([species.name, ...(species.types ?? []), card.id].join(' '));
@@ -73,3 +80,13 @@ export const SLOT_LABELS: Record<HalfPosition, string> = {
   left: 'Esquerda',
   right: 'Direita',
 };
+
+/** Width a picker tile aims for, by the shape of what is shown: a whole gym, a wide top/bottom half, a narrow side. */
+const PICKER_TILE: Record<HalfPosition, number> = { tree: 120, top: 170, bottom: 170, left: 90, right: 90 };
+/** Columns on a phone, never fewer. */
+const PICKER_MIN_COLUMNS: Record<HalfPosition, number> = { tree: 3, top: 2, bottom: 2, left: 4, right: 4 };
+
+/** How many cards across the picker shows: the phone's count, more on a wide screen. */
+export function pickerColumns(position: HalfPosition, width: number): number {
+  return Math.max(PICKER_MIN_COLUMNS[position], Math.floor(width / PICKER_TILE[position]));
+}
