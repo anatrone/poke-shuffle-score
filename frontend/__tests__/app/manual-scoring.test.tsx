@@ -251,7 +251,9 @@ describe('results and history', () => {
     const { game } = sampleGame();
     await renderRouter('./src/app', { initialUrl: '/' });
     const row = screen.getByLabelText(/^Abrir contagem de/);
-    expect(within(row).getByText('1º Ana (5)  ·  2º Bia (0)')).toBeTruthy();
+    expect(within(row).getByText('★ Ana')).toBeTruthy();
+    expect(within(row).getByText('5')).toBeTruthy();
+    expect(within(row).getByText('Bia')).toBeTruthy();
     answerAlert('Apagar');
     await fireEvent.press(screen.getByLabelText('Apagar contagem'));
     expect(useGameStore.getState().games).toEqual({});

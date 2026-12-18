@@ -1,0 +1,82 @@
+import { act, fireEvent, screen } from '@testing-library/react-native';
+import { renderRouter } from 'expo-router/testing-library';
+
+import { CatalogIndex } from '@/catalog';
+import { createGame, useGameStore, type SavedGame } from '@/store';
+import { copiesIn, countLabel, filterGlossary, glossaryEntries } from '@/ui/glossary';
+
+const ENTRIES = glossaryEntries(new CatalogIndex());
+const label = (shown: typeof ENTRIES) => countLabel(shown.length, copiesIn(shown));
+
+jest.setTimeout(30_000);
+
+const initial = useGameStore.getState();
+
+beforeEach(() => {
+  useGameStore.setState({ ...initial, games: {}, disclaimerAccepted: true, hydrated: true }, true);
+});
+
+function seed(...games: SavedGame[]) {
+  useGameStore.setState({ games: Object.fromEntries(games.map((g) => [g.id, g])) });
+}
+
+describe('home', () => {
+  it('has no header: the painting fills the screen', async () => {
+    await renderRouter('./src/app', { initialUrl: '/' });
+    expect(screen.queryByText('Poke Shuffle Score')).toBeNull();
+    expect(screen.getByLabelText('Nova contagem')).toBeTruthy();
+  });
+
+  it('goes back to the game used last', async () => {
+    const older = { ...createGame(['Ana']), updatedAt: '2026-01-01T00:00:00.000Z' };
+    const newer = { ...createGame(['Bia']), updatedAt: '2026-02-01T00:00:00.000Z' };
+    seed(older, newer);
+    await renderRouter('./src/app', { initialUrl: '/' });
+    await fireEvent.press(screen.getByLabelText('Voltar à última contagem'));
+    expect(await screen.findByLabelText('Bia, 0 pontos')).toBeTruthy();
+  });
+
+  it('cannot go back to a game when there is none', async () => {
+    await renderRouter('./src/app', { initialUrl: '/' });
+    expect(screen.getByLabelText('Voltar à última contagem')).toBeDisabled();
+  });
+
+  it('opens About from the copyright button', async () => {
+    await renderRouter('./src/app', { initialUrl: '/' });
+    await fireEvent.press(screen.getByLabelText('Sobre'));
+    expect(await screen.findByText(/Daniel Sas/)).toBeTruthy();
+  });
+});
+
+describe('glossary', () => {
+  it('lists the cards and filters them', async () => {
+    await renderRouter('./src/app', { initialUrl: '/' });
+    await fireEvent.press(screen.getByLabelText('Glossário de cartas'));
+    expect(await screen.findByText(label(ENTRIES))).toBeTruthy();
+
+    await fireEvent.press(screen.getByLabelText('Liga Sinnoh'));
+    await fireEvent.press(screen.getByLabelText('Ginásios'));
+    const sinnohGyms = filterGlossary(ENTRIES, { expansions: new Set(['sinnoh']), kinds: new Set(['gym']) });
+    expect(copiesIn(sinnohGyms)).toBe(4);
+    expect(screen.getByText(label(sinnohGyms))).toBeTruthy();
+    expect(screen.getByLabelText('Liga Sinnoh')).toBeChecked();
+
+    await fireEvent.press(screen.getByLabelText('Liga Sinnoh'));
+    await fireEvent.press(screen.getByLabelText('Ginásios'));
+    await act(async () => {
+      fireEvent.changeText(screen.getByLabelText('Buscar carta'), 'zzz');
+    });
+    expect(screen.getByText('Nenhuma carta com esses filtros.')).toBeTruthy();
+  });
+
+  it('opens a card full screen', async () => {
+    await renderRouter('./src/app', { initialUrl: '/glossary' });
+    await act(async () => {
+      fireEvent.changeText(screen.getByLabelText('Buscar carta'), 'equipe rocket');
+    });
+    expect(screen.getByText('1 carta (3 com as cópias)')).toBeTruthy();
+    await fireEvent.press(screen.getByLabelText('Equipe Rocket (067)'));
+    expect(await screen.findByLabelText('Carta Equipe Rocket')).toBeTruthy();
+    expect(screen.getByText(/Liga Kanto · Outras · 3 cópias \(067, 068, 069\)/)).toBeTruthy();
+  });
+});
