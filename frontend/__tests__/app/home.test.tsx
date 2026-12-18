@@ -69,6 +69,21 @@ describe('glossary', () => {
     expect(screen.getByText('Nenhuma carta com esses filtros.')).toBeTruthy();
   });
 
+  it('shows the details of a card: types and its code', async () => {
+    await renderRouter('./src/app', { initialUrl: '/card/es01' });
+    expect(screen.getByText('Mew / Mewtwo')).toBeTruthy();
+    expect(screen.getByText('Cartas promocionais')).toBeTruthy();
+    expect(screen.getByText('Esquerda e direita')).toBeTruthy();
+    expect(screen.getByText('Dragão')).toBeTruthy();
+    expect(screen.getByText('Código')).toBeTruthy();
+    expect(screen.getByText('ES01')).toBeTruthy();
+  });
+
+  it('says so when the card does not exist', async () => {
+    await renderRouter('./src/app', { initialUrl: '/card/nope' });
+    expect(screen.getByText('Carta não encontrada.')).toBeTruthy();
+  });
+
   it('filters by type and clears every filter at once', async () => {
     await renderRouter('./src/app', { initialUrl: '/glossary' });
     expect(screen.queryByLabelText('Limpar filtros')).toBeNull();
@@ -93,6 +108,12 @@ describe('glossary', () => {
     expect(screen.getByText('1 carta (3 com as cópias)')).toBeTruthy();
     await fireEvent.press(screen.getByLabelText('Equipe Rocket (067)'));
     expect(await screen.findByLabelText('Carta Equipe Rocket')).toBeTruthy();
-    expect(screen.getByText(/Liga Kanto · Outras · 3 cópias \(067, 068, 069\)/)).toBeTruthy();
+    expect(screen.getByText('Liga Kanto')).toBeTruthy();
+    expect(screen.getByText('Outras')).toBeTruthy();
+    expect(screen.getByText('3 cópias')).toBeTruthy();
+    for (const code of ['067', '068', '069']) expect(screen.getByText(code)).toBeTruthy();
+
+    await fireEvent.press(screen.getByLabelText('Voltar'));
+    expect(await screen.findByLabelText('Buscar carta')).toBeTruthy();
   });
 });

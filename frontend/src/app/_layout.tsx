@@ -36,7 +36,7 @@ export default function RootLayout() {
           <Stack.Screen name="game/[gameId]/results" options={{ title: 'Resultado' }} />
           <Stack.Screen name="about" options={{ title: 'Sobre' }} />
           <Stack.Screen name="glossary" options={{ title: 'Glossário', headerShown: false }} />
-          <Stack.Screen name="card/[cardId]" options={{ title: 'Carta', presentation: 'modal' }} />
+          <Stack.Screen name="card/[cardId]" options={{ title: 'Carta', headerShown: false }} />
           <Stack.Screen name="support" options={{ title: 'Carta de suporte' }} />
           <Stack.Screen name="disclaimer" options={{ title: 'Aviso legal' }} />
         </Stack>
