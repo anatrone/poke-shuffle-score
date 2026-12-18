@@ -4,19 +4,21 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { manualImages } from '@/catalog/images';
 import { useGameStore } from '@/store';
+import { useSplash } from '@/store/splash';
 import { colors, font, spacing } from '@/ui/theme';
 
 import { Button } from './buttons';
 
 export const DISCLAIMER_RATIO = 870 / 560;
 
-/** Shows the legal notice once, on first launch, after saved data has loaded. */
+/** Shows the legal notice once, on first launch, after saved data has loaded and the opening screen is gone. */
 export function DisclaimerGate() {
   const hydrated = useGameStore((s) => s.hydrated);
   const accepted = useGameStore((s) => s.disclaimerAccepted);
   const accept = useGameStore((s) => s.acceptDisclaimer);
+  const splashDone = useSplash((s) => s.done);
   return (
-    <Modal visible={hydrated && !accepted} animationType="fade" onRequestClose={() => undefined}>
+    <Modal visible={hydrated && splashDone && !accepted} animationType="fade" onRequestClose={() => undefined}>
       <SafeAreaView style={styles.screen}>
         <ScrollView contentContainerStyle={styles.content}>
           <Text style={styles.title} accessibilityRole="header">
