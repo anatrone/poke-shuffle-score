@@ -278,7 +278,19 @@ describe('results and history', () => {
     expect(screen.getByLabelText('2º lugar, Bia, 0 pontos')).toBeTruthy();
     await fireEvent.press(first);
     expect(screen.getByText('Geodude')).toBeTruthy();
-    expect(screen.getByText('Pokécentro (0 cartas)')).toBeTruthy();
+    // the Pokécentro line: where, then how many cards are in it
+    expect(screen.getByText('Pokécentro')).toBeTruthy();
+    expect(screen.getByText('0 cartas')).toBeTruthy();
+
+    // the official score sheet's view: points by position, one column per player
+    await fireEvent.press(screen.getByLabelText('Por posição'));
+    expect(screen.getByLabelText('Por posição')).toBeSelected();
+    for (const label of ['Ginásios', 'Cima', 'Laterais', 'Baixo', 'Pokécentro']) expect(screen.getByText(label)).toBeTruthy();
+    expect(screen.getByLabelText(/^Cima: Ana \d+, Bia 0$/)).toBeTruthy();
+    expect(screen.getByLabelText('Pokécentro: Ana 0, Bia 0')).toBeTruthy();
+
+    await fireEvent.press(screen.getByLabelText('Ranking'));
+    expect(screen.getByLabelText('1º lugar, Ana, 5 pontos')).toBeTruthy();
   });
 
   it('lists saved games, opens and deletes them', async () => {
