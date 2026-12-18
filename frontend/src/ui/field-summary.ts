@@ -1,4 +1,4 @@
-import type { CatalogIndex } from '@/catalog';
+import { playedExpansions, type CatalogIndex, type Expansion } from '@/catalog';
 import type { PlayerScore } from '@/scoring';
 
 /** Points of a host card plus every Pokémon on it. */
@@ -22,10 +22,11 @@ function ruleText(perCard: number, plus?: string, ifEmpty?: number): string {
   return parts.join(', ');
 }
 
-/** The base Pokécentro (pc01–pc05 are identical) and the Sinnoh ones. */
-export function pokecentroOptions(index: CatalogIndex): PokecentroOption[] {
+/** The base Pokécentro (pc01–pc05 are identical) and, when Sinnoh is played, the Sinnoh ones. */
+export function pokecentroOptions(index: CatalogIndex, expansions?: readonly Expansion[]): PokecentroOption[] {
+  const played = new Set(playedExpansions(expansions));
   return index.data.other_cards
-    .filter((c) => c.kind === 'pokecentro' && (c.id === 'pc01' || c.expansion !== 'kanto'))
+    .filter((c) => c.kind === 'pokecentro' && (c.id === 'pc01' || c.expansion !== 'kanto') && played.has(c.expansion))
     .map((c) => {
       const s = c.scoring!;
       const plus = s.plus ? `+${s.plus.points} por ${s.plus.of.map((o) => o.split(':')[1]).join('/')}` : undefined;

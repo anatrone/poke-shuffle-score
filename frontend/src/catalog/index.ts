@@ -2,6 +2,7 @@ import data from './catalog.json';
 import type { Card, Catalog, HalfPosition, HalfRef, OtherCard, Species } from './types';
 
 export type * from './types';
+export { BASE_EXPANSION, EXPANSIONS, playedExpansions } from './expansions';
 
 /** The bundled card catalog, generated from backend/catalog/cards.yaml by pipeline.export_catalog. */
 export const catalog = data as unknown as Catalog;

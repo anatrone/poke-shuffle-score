@@ -5,7 +5,7 @@ from pathlib import Path
 
 CARDS = Path(__file__).resolve().parents[1] / "assets" / "cards"
 KINDS = {"trees", "vertical", "horizontal", "other"}
-EXPANSIONS = {"base", "expansion_one", "expansion_two", "expansion_three", "promotional_cards"}
+EXPANSIONS = {"base", "expansion_johto_league", "expansion_hoenn_league", "expansion_sinnoh_league", "promotional_cards"}
 NAME = re.compile(r"^pokemon_shuffle_card_(\d{3}|[ab]\d{2}|p\d{3}|es\d{2}|pc\d{2})(_v\d+)?\.png$")
 
 

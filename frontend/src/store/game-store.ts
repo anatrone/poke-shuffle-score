@@ -2,6 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import type { Expansion } from '@/catalog';
+
 import { addHost, createGame, type SavedGame } from './game-actions';
 
 export interface GameStore {
@@ -10,7 +12,8 @@ export interface GameStore {
   disclaimerAccepted: boolean;
   /** Persisted state has been loaded from the device. */
   hydrated: boolean;
-  createGame: (playerNames: string[]) => string;
+  /** Starts a game with these players and expansions (the base game is always included). */
+  createGame: (playerNames: string[], expansions?: Expansion[]) => string;
   deleteGame: (gameId: string) => void;
   /** Applies a pure update from game-actions.ts to one game. */
   update: (gameId: string, change: (game: SavedGame) => SavedGame) => void;
@@ -31,8 +34,8 @@ export const useGameStore = create<GameStore>()(
       games: {},
       disclaimerAccepted: false,
       hydrated: false,
-      createGame: (playerNames) => {
-        const game = createGame(playerNames);
+      createGame: (playerNames, expansions) => {
+        const game = createGame(playerNames, new Date(), expansions);
         set((s) => ({ games: { ...s.games, [game.id]: game } }));
         return game.id;
       },

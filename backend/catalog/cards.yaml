@@ -1618,132 +1618,132 @@ cards:
 - id: b01
   kind: tree
   expansion: hoenn
-  image: trees/expansion_two/pokemon_shuffle_card_b01.png
+  image: trees/expansion_hoenn_league/pokemon_shuffle_card_b01.png
   tree: {species: arena_planta, ball: level}
 - id: b02
   kind: tree
   expansion: hoenn
-  image: trees/expansion_two/pokemon_shuffle_card_b02.png
+  image: trees/expansion_hoenn_league/pokemon_shuffle_card_b02.png
   tree: {species: arena_planta, ball: poke}
 - id: b03
   kind: tree
   expansion: hoenn
-  image: trees/expansion_two/pokemon_shuffle_card_b03.png
+  image: trees/expansion_hoenn_league/pokemon_shuffle_card_b03.png
   tree: {species: arena_planta, ball: friend}
 - id: b04
   kind: tree
   expansion: hoenn
-  image: trees/expansion_two/pokemon_shuffle_card_b04.png
+  image: trees/expansion_hoenn_league/pokemon_shuffle_card_b04.png
   tree: {species: arena_planta, ball: safari}
 - id: b05
   kind: tree
   expansion: hoenn
-  image: trees/expansion_two/pokemon_shuffle_card_b05.png
+  image: trees/expansion_hoenn_league/pokemon_shuffle_card_b05.png
   tree: {species: arena_fogo, ball: sports}
 - id: b06
   kind: tree
   expansion: hoenn
-  image: trees/expansion_two/pokemon_shuffle_card_b06.png
+  image: trees/expansion_hoenn_league/pokemon_shuffle_card_b06.png
   tree: {species: arena_fogo, ball: safari}
 - id: b07
   kind: tree
   expansion: hoenn
-  image: trees/expansion_two/pokemon_shuffle_card_b07.png
+  image: trees/expansion_hoenn_league/pokemon_shuffle_card_b07.png
   tree: {species: arena_fogo, ball: park}
 - id: b08
   kind: tree
   expansion: hoenn
-  image: trees/expansion_two/pokemon_shuffle_card_b08.png
+  image: trees/expansion_hoenn_league/pokemon_shuffle_card_b08.png
   tree: {species: arena_fogo, ball: friend}
 - id: b09
   kind: tree
   expansion: hoenn
-  image: trees/expansion_two/pokemon_shuffle_card_b09.png
+  image: trees/expansion_hoenn_league/pokemon_shuffle_card_b09.png
   tree: {species: arena_veneno, ball: dive}
 - id: b10
   kind: tree
   expansion: hoenn
-  image: trees/expansion_two/pokemon_shuffle_card_b10.png
+  image: trees/expansion_hoenn_league/pokemon_shuffle_card_b10.png
   tree: {species: arena_veneno, ball: friend}
 - id: b11
   kind: tree
   expansion: hoenn
-  image: trees/expansion_two/pokemon_shuffle_card_b11.png
+  image: trees/expansion_hoenn_league/pokemon_shuffle_card_b11.png
   tree: {species: arena_veneno, ball: heavy}
 - id: b12
   kind: tree
   expansion: hoenn
-  image: trees/expansion_two/pokemon_shuffle_card_b12.png
+  image: trees/expansion_hoenn_league/pokemon_shuffle_card_b12.png
   tree: {species: arena_veneno, ball: poke}
 - id: a01
   kind: tree
   expansion: johto
-  image: trees/expansion_one/pokemon_shuffle_card_a01.png
+  image: trees/expansion_johto_league/pokemon_shuffle_card_a01.png
   tree: {species: goldenrod, ball: master}
 - id: a02
   kind: tree
   expansion: johto
-  image: trees/expansion_one/pokemon_shuffle_card_a02.png
+  image: trees/expansion_johto_league/pokemon_shuffle_card_a02.png
   tree: {species: goldenrod, ball: master}
 - id: a03
   kind: tree
   expansion: johto
-  image: trees/expansion_one/pokemon_shuffle_card_a03.png
+  image: trees/expansion_johto_league/pokemon_shuffle_card_a03.png
   tree: {species: goldenrod, ball: master}
 - id: a04
   kind: tree
   expansion: johto
-  image: trees/expansion_one/pokemon_shuffle_card_a04.png
+  image: trees/expansion_johto_league/pokemon_shuffle_card_a04.png
   tree: {species: goldenrod, ball: master}
 - id: a05
   kind: tree
   expansion: johto
-  image: trees/expansion_one/pokemon_shuffle_card_a05.png
+  image: trees/expansion_johto_league/pokemon_shuffle_card_a05.png
   tree: {species: goldenrod, ball: master}
 - id: a06
   kind: tree
   expansion: johto
-  image: trees/expansion_one/pokemon_shuffle_card_a06.png
+  image: trees/expansion_johto_league/pokemon_shuffle_card_a06.png
   tree: {species: goldenrod, ball: master}
 - id: a07
   kind: tree
   expansion: johto
-  image: trees/expansion_one/pokemon_shuffle_card_a07.png
+  image: trees/expansion_johto_league/pokemon_shuffle_card_a07.png
   tree: {species: goldenrod, ball: master}
 - id: a08
   kind: tree
   expansion: johto
-  image: trees/expansion_one/pokemon_shuffle_card_a08.png
+  image: trees/expansion_johto_league/pokemon_shuffle_card_a08.png
   tree: {species: azalea, ball: love}
 - id: a09
   kind: tree
   expansion: johto
-  image: trees/expansion_one/pokemon_shuffle_card_a09.png
+  image: trees/expansion_johto_league/pokemon_shuffle_card_a09.png
   tree: {species: azalea, ball: love}
 - id: a10
   kind: tree
   expansion: johto
-  image: trees/expansion_one/pokemon_shuffle_card_a10.png
+  image: trees/expansion_johto_league/pokemon_shuffle_card_a10.png
   tree: {species: azalea, ball: love}
 - id: a11
   kind: tree
   expansion: johto
-  image: trees/expansion_one/pokemon_shuffle_card_a11.png
+  image: trees/expansion_johto_league/pokemon_shuffle_card_a11.png
   tree: {species: azalea, ball: love}
 - id: a12
   kind: tree
   expansion: johto
-  image: trees/expansion_one/pokemon_shuffle_card_a12.png
+  image: trees/expansion_johto_league/pokemon_shuffle_card_a12.png
   tree: {species: azalea, ball: love}
 - id: a13
   kind: tree
   expansion: johto
-  image: trees/expansion_one/pokemon_shuffle_card_a13.png
+  image: trees/expansion_johto_league/pokemon_shuffle_card_a13.png
   tree: {species: azalea, ball: love}
 - id: a14
   kind: tree
   expansion: johto
-  image: trees/expansion_one/pokemon_shuffle_card_a14.png
+  image: trees/expansion_johto_league/pokemon_shuffle_card_a14.png
   tree: {species: azalea, ball: love}
 - id: '001'
   kind: tree
@@ -2088,188 +2088,188 @@ cards:
 - id: p001
   kind: tree
   expansion: sinnoh
-  image: trees/expansion_three/pokemon_shuffle_card_p001.png
+  image: trees/expansion_sinnoh_league/pokemon_shuffle_card_p001.png
   tree: {species: lavaridge, ball: friend}
 - id: p004
   kind: tree
   expansion: sinnoh
-  image: trees/expansion_three/pokemon_shuffle_card_p004.png
+  image: trees/expansion_sinnoh_league/pokemon_shuffle_card_p004.png
   tree: {species: violet, ball: gold}
 - id: p014
   kind: tree
   expansion: sinnoh
-  image: trees/expansion_three/pokemon_shuffle_card_p014.png
+  image: trees/expansion_sinnoh_league/pokemon_shuffle_card_p014.png
   tree: {species: mauville, ball: safari}
 - id: p015
   kind: tree
   expansion: sinnoh
-  image: trees/expansion_three/pokemon_shuffle_card_p015.png
+  image: trees/expansion_sinnoh_league/pokemon_shuffle_card_p015.png
   tree: {species: police_jenny, ball: heavy}
 - id: b13
   kind: vertical
   expansion: hoenn
-  image: vertical/expansion_two/pokemon_shuffle_card_b13.png
+  image: vertical/expansion_hoenn_league/pokemon_shuffle_card_b13.png
   halves:
     top: {species: masquerain, ball: level}
     bottom: {species: treecko, ball: dive}
 - id: b14
   kind: vertical
   expansion: hoenn
-  image: vertical/expansion_two/pokemon_shuffle_card_b14.png
+  image: vertical/expansion_hoenn_league/pokemon_shuffle_card_b14.png
   halves:
     top: {species: masquerain, ball: poke}
     bottom: {species: roselia, ball: friend}
 - id: b15
   kind: vertical
   expansion: hoenn
-  image: vertical/expansion_two/pokemon_shuffle_card_b15.png
+  image: vertical/expansion_hoenn_league/pokemon_shuffle_card_b15.png
   halves:
     top: {species: masquerain, ball: safari}
     bottom: {species: surskit, ball: heavy}
 - id: b16
   kind: vertical
   expansion: hoenn
-  image: vertical/expansion_two/pokemon_shuffle_card_b16.png
+  image: vertical/expansion_hoenn_league/pokemon_shuffle_card_b16.png
   halves:
     top: {species: masquerain, ball: heavy}
     bottom: {species: unown_hoenn, ball: poke}
 - id: b17
   kind: vertical
   expansion: hoenn
-  image: vertical/expansion_two/pokemon_shuffle_card_b17.png
+  image: vertical/expansion_hoenn_league/pokemon_shuffle_card_b17.png
   halves:
     bottom: {species: treecko, ball: friend}
     top: {species: wingull, ball: park}
 - id: b18
   kind: vertical
   expansion: hoenn
-  image: vertical/expansion_two/pokemon_shuffle_card_b18.png
+  image: vertical/expansion_hoenn_league/pokemon_shuffle_card_b18.png
   halves:
     bottom: {species: roselia, ball: sports}
     top: {species: wingull, ball: heavy}
 - id: b19
   kind: vertical
   expansion: hoenn
-  image: vertical/expansion_two/pokemon_shuffle_card_b19.png
+  image: vertical/expansion_hoenn_league/pokemon_shuffle_card_b19.png
   halves:
     bottom: {species: surskit, ball: park}
     top: {species: wingull, ball: friend}
 - id: b20
   kind: vertical
   expansion: hoenn
-  image: vertical/expansion_two/pokemon_shuffle_card_b20.png
+  image: vertical/expansion_hoenn_league/pokemon_shuffle_card_b20.png
   halves:
     bottom: {species: treecko, ball: poke}
     top: {species: swablu, ball: park}
 - id: b21
   kind: vertical
   expansion: hoenn
-  image: vertical/expansion_two/pokemon_shuffle_card_b21.png
+  image: vertical/expansion_hoenn_league/pokemon_shuffle_card_b21.png
   halves:
     bottom: {species: roselia, ball: poke}
     top: {species: swablu, ball: safari}
 - id: b22
   kind: vertical
   expansion: hoenn
-  image: vertical/expansion_two/pokemon_shuffle_card_b22.png
+  image: vertical/expansion_hoenn_league/pokemon_shuffle_card_b22.png
   halves:
     bottom: {species: unown_hoenn, ball: park}
     top: {species: swablu, ball: sports}
 - id: b23
   kind: vertical
   expansion: hoenn
-  image: vertical/expansion_two/pokemon_shuffle_card_b23.png
+  image: vertical/expansion_hoenn_league/pokemon_shuffle_card_b23.png
   halves:
     bottom: {species: treecko, ball: safari}
     top: {species: rayquaza, ball: friend}
 - id: b24
   kind: vertical
   expansion: hoenn
-  image: vertical/expansion_two/pokemon_shuffle_card_b24.png
+  image: vertical/expansion_hoenn_league/pokemon_shuffle_card_b24.png
   halves:
     bottom: {species: surskit, ball: safari}
     top: {species: rayquaza, ball: poke}
 - id: a24
   kind: vertical
   expansion: johto
-  image: vertical/expansion_one/pokemon_shuffle_card_a24.png
+  image: vertical/expansion_johto_league/pokemon_shuffle_card_a24.png
   halves:
     top: {species: ledyba, ball: love}
     bottom: {species: wobbuffet, ball: master}
 - id: a25
   kind: vertical
   expansion: johto
-  image: vertical/expansion_one/pokemon_shuffle_card_a25.png
+  image: vertical/expansion_johto_league/pokemon_shuffle_card_a25.png
   halves:
     top: {species: ledyba, ball: dive}
     bottom: {species: chikorita, ball: love}
 - id: a26
   kind: vertical
   expansion: johto
-  image: vertical/expansion_one/pokemon_shuffle_card_a26.png
+  image: vertical/expansion_johto_league/pokemon_shuffle_card_a26.png
   halves:
     top: {species: ledyba, ball: master}
     bottom: {species: jumpluff, ball: friend}
 - id: a27
   kind: vertical
   expansion: johto
-  image: vertical/expansion_one/pokemon_shuffle_card_a27.png
+  image: vertical/expansion_johto_league/pokemon_shuffle_card_a27.png
   halves:
     top: {species: ledyba, ball: heavy}
     bottom: {species: totodile, ball: love}
 - id: a28
   kind: vertical
   expansion: johto
-  image: vertical/expansion_one/pokemon_shuffle_card_a28.png
+  image: vertical/expansion_johto_league/pokemon_shuffle_card_a28.png
   halves:
     bottom: {species: wobbuffet, ball: love}
     top: {species: ho_oh, ball: park}
 - id: a29
   kind: vertical
   expansion: johto
-  image: vertical/expansion_one/pokemon_shuffle_card_a29.png
+  image: vertical/expansion_johto_league/pokemon_shuffle_card_a29.png
   halves:
     top: {species: murkrow, ball: heavy}
     bottom: {species: bellossom, ball: master}
 - id: a30
   kind: vertical
   expansion: johto
-  image: vertical/expansion_one/pokemon_shuffle_card_a30.png
+  image: vertical/expansion_johto_league/pokemon_shuffle_card_a30.png
   halves:
     bottom: {species: totodile, ball: dive}
     top: {species: ho_oh, ball: master}
 - id: a31
   kind: vertical
   expansion: johto
-  image: vertical/expansion_one/pokemon_shuffle_card_a31.png
+  image: vertical/expansion_johto_league/pokemon_shuffle_card_a31.png
   halves:
     bottom: {species: bellossom, ball: park}
     top: {species: natu, ball: master}
 - id: a32
   kind: vertical
   expansion: johto
-  image: vertical/expansion_one/pokemon_shuffle_card_a32.png
+  image: vertical/expansion_johto_league/pokemon_shuffle_card_a32.png
   halves:
     bottom: {species: jumpluff, ball: love}
     top: {species: natu, ball: dive}
 - id: a33
   kind: vertical
   expansion: johto
-  image: vertical/expansion_one/pokemon_shuffle_card_a33.png
+  image: vertical/expansion_johto_league/pokemon_shuffle_card_a33.png
   halves:
     bottom: {species: totodile, ball: heavy}
     top: {species: murkrow, ball: master}
 - id: a34
   kind: vertical
   expansion: johto
-  image: vertical/expansion_one/pokemon_shuffle_card_a34.png
+  image: vertical/expansion_johto_league/pokemon_shuffle_card_a34.png
   halves:
     bottom: {species: chikorita, ball: master}
     top: {species: murkrow, ball: love}
 - id: a35
   kind: vertical
   expansion: johto
-  image: vertical/expansion_one/pokemon_shuffle_card_a35.png
+  image: vertical/expansion_johto_league/pokemon_shuffle_card_a35.png
   halves:
     top: {species: ho_oh, ball: heavy}
     bottom: {species: bellossom, ball: love}
@@ -2661,196 +2661,196 @@ cards:
 - id: p002
   kind: vertical
   expansion: sinnoh
-  image: vertical/expansion_three/pokemon_shuffle_card_p002.png
+  image: vertical/expansion_sinnoh_league/pokemon_shuffle_card_p002.png
   halves:
     top: {species: mega_pidgeot, ball: sports}
     bottom: {species: gigantamax_lapras, ball: park}
 - id: p006
   kind: vertical
   expansion: sinnoh
-  image: vertical/expansion_three/pokemon_shuffle_card_p006.png
+  image: vertical/expansion_sinnoh_league/pokemon_shuffle_card_p006.png
   halves:
     top: {species: lugia, ball: friend}
     bottom: {species: unown, ball: level}
 - id: p008
   kind: vertical
   expansion: sinnoh
-  image: vertical/expansion_three/pokemon_shuffle_card_p008.png
+  image: vertical/expansion_sinnoh_league/pokemon_shuffle_card_p008.png
   halves:
     top: {species: zapdos_galar, ball: poke}
     bottom: {species: illumise, ball: level}
 - id: p010
   kind: vertical
   expansion: sinnoh
-  image: vertical/expansion_three/pokemon_shuffle_card_p010.png
+  image: vertical/expansion_sinnoh_league/pokemon_shuffle_card_p010.png
   halves:
     top: {species: togepi, ball: friend}
     bottom: {species: smoochum, ball: dive}
 - id: p012
   kind: vertical
   expansion: sinnoh
-  image: vertical/expansion_three/pokemon_shuffle_card_p012.png
+  image: vertical/expansion_sinnoh_league/pokemon_shuffle_card_p012.png
   halves:
     top: {species: celebi, ball: level}
     bottom: {species: sunflora, ball: sports}
 - id: p028
   kind: vertical
   expansion: sinnoh
-  image: vertical/expansion_three/pokemon_shuffle_card_p028.png
+  image: vertical/expansion_sinnoh_league/pokemon_shuffle_card_p028.png
   halves:
     top: {species: volcarona, ball: dive}
     bottom: {species: scovillain, ball: moon}
 - id: b25
   kind: horizontal
   expansion: hoenn
-  image: horizontal/expansion_two/pokemon_shuffle_card_b25.png
+  image: horizontal/expansion_hoenn_league/pokemon_shuffle_card_b25.png
   halves:
     left: {species: raichu, ball: friend}
     right: {species: heracross, ball: poke}
 - id: b26
   kind: horizontal
   expansion: hoenn
-  image: horizontal/expansion_two/pokemon_shuffle_card_b26.png
+  image: horizontal/expansion_hoenn_league/pokemon_shuffle_card_b26.png
   halves:
     left: {species: electrike, ball: safari}
     right: {species: raichu, ball: poke}
 - id: b27
   kind: horizontal
   expansion: hoenn
-  image: horizontal/expansion_two/pokemon_shuffle_card_b27.png
+  image: horizontal/expansion_hoenn_league/pokemon_shuffle_card_b27.png
   halves:
     left: {species: raichu, ball: heavy}
     right: {species: zigzagoon, ball: sports}
 - id: b28
   kind: horizontal
   expansion: hoenn
-  image: horizontal/expansion_two/pokemon_shuffle_card_b28.png
+  image: horizontal/expansion_hoenn_league/pokemon_shuffle_card_b28.png
   halves:
     left: {species: torchic, ball: level}
     right: {species: pichu_hoenn, ball: heavy}
 - id: b29
   kind: horizontal
   expansion: hoenn
-  image: horizontal/expansion_two/pokemon_shuffle_card_b29.png
+  image: horizontal/expansion_hoenn_league/pokemon_shuffle_card_b29.png
   halves:
     left: {species: pichu_hoenn, ball: sports}
     right: {species: nincada, ball: park}
 - id: b30
   kind: horizontal
   expansion: hoenn
-  image: horizontal/expansion_two/pokemon_shuffle_card_b30.png
+  image: horizontal/expansion_hoenn_league/pokemon_shuffle_card_b30.png
   halves:
     right: {species: pichu_hoenn, ball: dive}
     left: {species: mudkip, ball: heavy}
 - id: b31
   kind: horizontal
   expansion: hoenn
-  image: horizontal/expansion_two/pokemon_shuffle_card_b31.png
+  image: horizontal/expansion_hoenn_league/pokemon_shuffle_card_b31.png
   halves:
     left: {species: heracross, ball: park}
     right: {species: torchic, ball: poke}
 - id: b32
   kind: horizontal
   expansion: hoenn
-  image: horizontal/expansion_two/pokemon_shuffle_card_b32.png
+  image: horizontal/expansion_hoenn_league/pokemon_shuffle_card_b32.png
   halves:
     right: {species: heracross, ball: friend}
     left: {species: zigzagoon, ball: safari}
 - id: b33
   kind: horizontal
   expansion: hoenn
-  image: horizontal/expansion_two/pokemon_shuffle_card_b33.png
+  image: horizontal/expansion_hoenn_league/pokemon_shuffle_card_b33.png
   halves:
     left: {species: torchic, ball: friend}
     right: {species: electrike, ball: park}
 - id: b34
   kind: horizontal
   expansion: hoenn
-  image: horizontal/expansion_two/pokemon_shuffle_card_b34.png
+  image: horizontal/expansion_hoenn_league/pokemon_shuffle_card_b34.png
   halves:
     left: {species: electrike, ball: park}
     right: {species: mudkip, ball: poke}
 - id: b35
   kind: horizontal
   expansion: hoenn
-  image: horizontal/expansion_two/pokemon_shuffle_card_b35.png
+  image: horizontal/expansion_hoenn_league/pokemon_shuffle_card_b35.png
   halves:
     right: {species: mudkip, ball: safari}
     left: {species: nincada, ball: friend}
 - id: b36
   kind: horizontal
   expansion: hoenn
-  image: horizontal/expansion_two/pokemon_shuffle_card_b36.png
+  image: horizontal/expansion_hoenn_league/pokemon_shuffle_card_b36.png
   halves:
     right: {species: nincada, ball: safari}
     left: {species: zigzagoon, ball: poke}
 - id: a15
   kind: horizontal
   expansion: johto
-  image: horizontal/expansion_one/pokemon_shuffle_card_a15.png
+  image: horizontal/expansion_johto_league/pokemon_shuffle_card_a15.png
   halves:
     left: {species: phanpy, ball: park}
     right: {species: mareep, ball: love}
 - id: a16
   kind: horizontal
   expansion: johto
-  image: horizontal/expansion_one/pokemon_shuffle_card_a16.png
+  image: horizontal/expansion_johto_league/pokemon_shuffle_card_a16.png
   halves:
     left: {species: phanpy, ball: master}
     right: {species: hoppip, ball: dive}
 - id: a17
   kind: horizontal
   expansion: johto
-  image: horizontal/expansion_one/pokemon_shuffle_card_a17.png
+  image: horizontal/expansion_johto_league/pokemon_shuffle_card_a17.png
   halves:
     left: {species: diglett_alola, ball: heavy}
     right: {species: phanpy, ball: love}
 - id: a18
   kind: horizontal
   expansion: johto
-  image: horizontal/expansion_one/pokemon_shuffle_card_a18.png
+  image: horizontal/expansion_johto_league/pokemon_shuffle_card_a18.png
   halves:
     right: {species: phanpy, ball: friend}
     left: {species: raikou, ball: master}
 - id: a19
   kind: horizontal
   expansion: johto
-  image: horizontal/expansion_one/pokemon_shuffle_card_a19.png
+  image: horizontal/expansion_johto_league/pokemon_shuffle_card_a19.png
   halves:
     right: {species: hoppip, ball: park}
     left: {species: mareep, ball: master}
 - id: a20
   kind: horizontal
   expansion: johto
-  image: horizontal/expansion_one/pokemon_shuffle_card_a20.png
+  image: horizontal/expansion_johto_league/pokemon_shuffle_card_a20.png
   halves:
     right: {species: mareep, ball: dive}
     left: {species: diglett_alola, ball: master}
 - id: a21
   kind: horizontal
   expansion: johto
-  image: horizontal/expansion_one/pokemon_shuffle_card_a21.png
+  image: horizontal/expansion_johto_league/pokemon_shuffle_card_a21.png
   halves:
     left: {species: cyndaquil, ball: heavy}
     right: {species: raikou, ball: love}
 - id: a22
   kind: horizontal
   expansion: johto
-  image: horizontal/expansion_one/pokemon_shuffle_card_a22.png
+  image: horizontal/expansion_johto_league/pokemon_shuffle_card_a22.png
   halves:
     left: {species: hoppip, ball: master}
     right: {species: cyndaquil, ball: love}
 - id: a23
   kind: horizontal
   expansion: johto
-  image: horizontal/expansion_one/pokemon_shuffle_card_a23.png
+  image: horizontal/expansion_johto_league/pokemon_shuffle_card_a23.png
   halves:
     right: {species: raikou, ball: dive}
     left: {species: hoppip, ball: love}
 - id: a36
   kind: horizontal
   expansion: johto
-  image: horizontal/expansion_one/pokemon_shuffle_card_a36.png
+  image: horizontal/expansion_johto_league/pokemon_shuffle_card_a36.png
   halves:
     left: {species: cyndaquil, ball: master}
     right: {species: diglett_alola, ball: love}
@@ -3207,35 +3207,35 @@ cards:
 - id: p005
   kind: horizontal
   expansion: sinnoh
-  image: horizontal/expansion_three/pokemon_shuffle_card_p005.png
+  image: horizontal/expansion_sinnoh_league/pokemon_shuffle_card_p005.png
   halves:
     left: {species: scizor, ball: safari}
     right: {species: stufful, ball: hisuian}
 - id: p007
   kind: horizontal
   expansion: sinnoh
-  image: horizontal/expansion_three/pokemon_shuffle_card_p007.png
+  image: horizontal/expansion_sinnoh_league/pokemon_shuffle_card_p007.png
   halves:
     left: {species: mega_manectric, ball: park}
     right: {species: articuno_galar, ball: safari}
 - id: p009
   kind: horizontal
   expansion: sinnoh
-  image: horizontal/expansion_three/pokemon_shuffle_card_p009.png
+  image: horizontal/expansion_sinnoh_league/pokemon_shuffle_card_p009.png
   halves:
     left: {species: marowak_alola, ball: safari}
     right: {species: sandshrew_alola, ball: park}
 - id: p011
   kind: horizontal
   expansion: sinnoh
-  image: horizontal/expansion_three/pokemon_shuffle_card_p011.png
+  image: horizontal/expansion_sinnoh_league/pokemon_shuffle_card_p011.png
   halves:
     left: {species: zeraora, ball: friend}
     right: {species: jigglypuff, ball: dive}
 - id: p016
   kind: horizontal
   expansion: sinnoh
-  image: horizontal/expansion_three/pokemon_shuffle_card_p016.png
+  image: horizontal/expansion_sinnoh_league/pokemon_shuffle_card_p016.png
   halves:
     left: {species: gigantamax_eevee, ball: safari}
     right: {species: lickitung, ball: heavy}
@@ -3278,7 +3278,7 @@ other_cards:
   expansion: sinnoh
   name: Pokécentro da Cidade de Oreburgh
   scoring: {per_card: 2}
-  image: other/expansion_three/pokemon_shuffle_card_pc06.png
+  image: other/expansion_sinnoh_league/pokemon_shuffle_card_pc06.png
 - id: pc07
   kind: pokecentro
   expansion: sinnoh
@@ -3289,22 +3289,22 @@ other_cards:
       type: per
       of: ['type:fogo']
       points: 3
-  image: other/expansion_three/pokemon_shuffle_card_pc07.png
+  image: other/expansion_sinnoh_league/pokemon_shuffle_card_pc07.png
 - id: pc08
   kind: pokecentro
   expansion: sinnoh
   name: Pokécentro da Cidade de Snowpoint
   scoring: {per_card: 1, if_empty: 5}
-  image: other/expansion_three/pokemon_shuffle_card_pc08.png
+  image: other/expansion_sinnoh_league/pokemon_shuffle_card_pc08.png
 - id: pc09
   kind: pokecentro
   expansion: sinnoh
   name: Pokécentro da Cidade de Sunyshore
   scoring: {per_card: 1}
-  image: other/expansion_three/pokemon_shuffle_card_pc09.png
+  image: other/expansion_sinnoh_league/pokemon_shuffle_card_pc09.png
 - id: pc10
   kind: pokecentro
   expansion: sinnoh
   name: Pokécentro da Cidade de Canalave
   scoring: {per_card: 1}
-  image: other/expansion_three/pokemon_shuffle_card_pc10.png
+  image: other/expansion_sinnoh_league/pokemon_shuffle_card_pc10.png

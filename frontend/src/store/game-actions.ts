@@ -1,5 +1,5 @@
 // Pure, immutable updates of a saved game. The zustand store (game-store.ts) wraps them.
-import type { Slot } from '@/catalog';
+import { EXPANSIONS, playedExpansions, type Expansion, type Slot } from '@/catalog';
 import { SLOTS, type Game, type Host, type Player } from '@/scoring';
 
 export interface SavedGame extends Game {
@@ -7,6 +7,8 @@ export interface SavedGame extends Game {
   /** ISO dates. */
   createdAt: string;
   updatedAt: string;
+  /** Expansions played besides the base game; missing in games saved before they could be chosen. */
+  expansions?: Expansion[];
 }
 
 export const DEFAULT_POKECENTRO = 'pc01';
@@ -23,12 +25,13 @@ export function emptySlots(): Record<Slot, string[]> {
   return { top: [], bottom: [], left: [], right: [] };
 }
 
-export function createGame(playerNames: string[], now = new Date()): SavedGame {
+export function createGame(playerNames: string[], now = new Date(), expansions: readonly Expansion[] = EXPANSIONS): SavedGame {
   const date = now.toISOString();
   return {
     id: makeId('game'),
     createdAt: date,
     updatedAt: date,
+    expansions: playedExpansions(expansions),
     players: playerNames.map(createPlayer),
     manualPoints: {},
   };
