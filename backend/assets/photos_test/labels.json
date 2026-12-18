@@ -2035,5 +2035,1415 @@
    "inliers": 93,
    "species": "viridian"
   }
+ },
+ "IMG_20261218_042243.jpg": {
+  "bottom": {
+   "ball": "safari",
+   "ball_margin": 0.333,
+   "card": "157",
+   "inliers": 91,
+   "species": "slowpoke"
+  },
+  "corners": [
+   [
+    1144.0,
+    1508.4000244140625
+   ],
+   [
+    2177.39990234375,
+    1515.199951171875
+   ],
+   [
+    2175.89990234375,
+    3172.800048828125
+   ],
+   [
+    1062.9000244140625,
+    3144.39990234375
+   ]
+  ],
+  "left": {
+   "ball": "level",
+   "ball_margin": 0.583,
+   "card": "086",
+   "inliers": 92,
+   "species": "eevee"
+  },
+  "right": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "094",
+   "inliers": 127,
+   "species": "onix"
+  },
+  "top": {
+   "ball": "level",
+   "ball_margin": 0.493,
+   "card": "115",
+   "inliers": 62,
+   "species": "pikipek"
+  },
+  "tree": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "017",
+   "inliers": 130,
+   "species": "viridian"
+  }
+ },
+ "IMG_20261218_042246.jpg": {
+  "bottom": {
+   "ball": "safari",
+   "ball_margin": 0.322,
+   "card": "157",
+   "inliers": 92,
+   "species": "slowpoke"
+  },
+  "corners": [
+   [
+    1111.0999755859375,
+    1379.300048828125
+   ],
+   [
+    2305.10009765625,
+    1376.800048828125
+   ],
+   [
+    2302.699951171875,
+    3273.0
+   ],
+   [
+    1076.300048828125,
+    3250.800048828125
+   ]
+  ],
+  "left": {
+   "ball": "level",
+   "ball_margin": 0.573,
+   "card": "086",
+   "inliers": 99,
+   "species": "eevee"
+  },
+  "right": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "094",
+   "inliers": 106,
+   "species": "onix"
+  },
+  "top": {
+   "ball": "level",
+   "ball_margin": 0.482,
+   "card": "115",
+   "inliers": 60,
+   "species": "pikipek"
+  },
+  "tree": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "017",
+   "inliers": 158,
+   "species": "viridian"
+  }
+ },
+ "IMG_20261218_042254.jpg": {
+  "bottom": {
+   "ball": "safari",
+   "ball_margin": 0.34,
+   "card": "157",
+   "inliers": 93,
+   "species": "slowpoke"
+  },
+  "corners": [
+   [
+    1200.699951171875,
+    1412.0
+   ],
+   [
+    2278.5,
+    1420.9000244140625
+   ],
+   [
+    2308.699951171875,
+    3147.60009765625
+   ],
+   [
+    1104.199951171875,
+    3123.39990234375
+   ]
+  ],
+  "left": {
+   "ball": "level",
+   "ball_margin": 0.55,
+   "card": "086",
+   "inliers": 84,
+   "species": "eevee"
+  },
+  "right": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "094",
+   "inliers": 114,
+   "species": "onix"
+  },
+  "top": {
+   "ball": "level",
+   "ball_margin": 0.472,
+   "card": "115",
+   "inliers": 53,
+   "species": "pikipek"
+  },
+  "tree": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "017",
+   "inliers": 120,
+   "species": "viridian"
+  }
+ },
+ "IMG_20261218_042323.jpg": {
+  "bottom": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "corners": [
+   [
+    1167.699951171875,
+    2332.800048828125
+   ],
+   [
+    1194.4000244140625,
+    1125.4000244140625
+   ],
+   [
+    3109.39990234375,
+    1155.199951171875
+   ],
+   [
+    3063.699951171875,
+    2415.199951171875
+   ]
+  ],
+  "left": {
+   "ball": "park",
+   "ball_margin": 0.384,
+   "card": "096",
+   "inliers": 101,
+   "species": "growlithe"
+  },
+  "right": {
+   "ball": "level",
+   "ball_margin": 1.0,
+   "card": "104",
+   "inliers": 101,
+   "species": "ponyta"
+  },
+  "top": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "tree": {
+   "ball": "park",
+   "ball_margin": 1.0,
+   "card": "035",
+   "inliers": 96,
+   "species": "fuchsia"
+  }
+ },
+ "IMG_20261218_042334.jpg": {
+  "bottom": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "corners": [
+   [
+    1293.5,
+    2373.89990234375
+   ],
+   [
+    1300.4000244140625,
+    1107.199951171875
+   ],
+   [
+    3357.300048828125,
+    1047.0999755859375
+   ],
+   [
+    3324.5,
+    2524.89990234375
+   ]
+  ],
+  "left": {
+   "ball": "park",
+   "ball_margin": 0.394,
+   "card": "096",
+   "inliers": 117,
+   "species": "growlithe"
+  },
+  "right": {
+   "ball": "level",
+   "ball_margin": 1.0,
+   "card": "071",
+   "inliers": 108,
+   "species": "ponyta"
+  },
+  "top": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "tree": {
+   "ball": "park",
+   "ball_margin": 1.0,
+   "card": "035",
+   "inliers": 83,
+   "species": "fuchsia"
+  }
+ },
+ "IMG_20261218_042354.jpg": {
+  "bottom": {
+   "ball": "sports",
+   "ball_margin": 0.527,
+   "card": "150",
+   "inliers": 101,
+   "species": "exeggcute"
+  },
+  "corners": [
+   [
+    913.0,
+    2304.60009765625
+   ],
+   [
+    928.5999755859375,
+    1043.0
+   ],
+   [
+    2901.0,
+    1021.2999877929688
+   ],
+   [
+    2897.0,
+    2343.699951171875
+   ]
+  ],
+  "left": {
+   "ball": "park",
+   "ball_margin": 0.37,
+   "card": "096",
+   "inliers": 150,
+   "species": "growlithe"
+  },
+  "right": {
+   "ball": "level",
+   "ball_margin": 1.0,
+   "card": "071",
+   "inliers": 137,
+   "species": "ponyta"
+  },
+  "top": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "tree": {
+   "ball": "park",
+   "ball_margin": 1.0,
+   "card": "035",
+   "inliers": 110,
+   "species": "fuchsia"
+  }
+ },
+ "IMG_20261218_042358.jpg": {
+  "bottom": {
+   "ball": "sports",
+   "ball_margin": 0.511,
+   "card": "150",
+   "inliers": 150,
+   "species": "exeggcute"
+  },
+  "corners": [
+   [
+    949.4000244140625,
+    2343.89990234375
+   ],
+   [
+    953.0,
+    1146.0999755859375
+   ],
+   [
+    2799.199951171875,
+    1041.9000244140625
+   ],
+   [
+    2804.39990234375,
+    2444.300048828125
+   ]
+  ],
+  "left": {
+   "ball": "park",
+   "ball_margin": 0.359,
+   "card": "096",
+   "inliers": 124,
+   "species": "growlithe"
+  },
+  "right": {
+   "ball": "level",
+   "ball_margin": 1.0,
+   "card": "104",
+   "inliers": 127,
+   "species": "ponyta"
+  },
+  "top": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "tree": {
+   "ball": "park",
+   "ball_margin": 1.0,
+   "card": "035",
+   "inliers": 92,
+   "species": "fuchsia"
+  }
+ },
+ "IMG_20261218_042413.jpg": {
+  "bottom": {
+   "ball": "sports",
+   "ball_margin": 0.541,
+   "card": "150",
+   "inliers": 128,
+   "species": "exeggcute"
+  },
+  "corners": [
+   [
+    988.7000122070312,
+    298.6000061035156
+   ],
+   [
+    2477.800048828125,
+    307.6000061035156
+   ],
+   [
+    2494.0,
+    2606.89990234375
+   ],
+   [
+    1022.5,
+    2632.800048828125
+   ]
+  ],
+  "left": {
+   "ball": "park",
+   "ball_margin": 0.384,
+   "card": "096",
+   "inliers": 134,
+   "species": "growlithe"
+  },
+  "right": {
+   "ball": "level",
+   "ball_margin": 1.0,
+   "card": "071",
+   "inliers": 139,
+   "species": "ponyta"
+  },
+  "top": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "tree": {
+   "ball": "park",
+   "ball_margin": 1.0,
+   "card": "033",
+   "inliers": 94,
+   "species": "fuchsia"
+  }
+ },
+ "IMG_20261218_042439.jpg": {
+  "bottom": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "corners": [
+   [
+    1093.0,
+    1641.300048828125
+   ],
+   [
+    2416.5,
+    1641.4000244140625
+   ],
+   [
+    2424.39990234375,
+    3788.89990234375
+   ],
+   [
+    1030.9000244140625,
+    3748.10009765625
+   ]
+  ],
+  "left": {
+   "ball": "park",
+   "ball_margin": 1.0,
+   "card": "093",
+   "inliers": 123,
+   "species": "ponyta"
+  },
+  "right": {
+   "ball": "sports",
+   "ball_margin": 0.184,
+   "card": "103",
+   "inliers": 134,
+   "species": "electabuzz"
+  },
+  "top": {
+   "ball": "level",
+   "ball_margin": 0.49,
+   "card": "115",
+   "inliers": 95,
+   "species": "pikipek"
+  },
+  "tree": {
+   "ball": "sports",
+   "ball_margin": 1.0,
+   "card": "056",
+   "inliers": 81,
+   "species": "saffron"
+  }
+ },
+ "IMG_20261218_042442.jpg": {
+  "bottom": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "corners": [
+   [
+    1093.0,
+    1603.4000244140625
+   ],
+   [
+    2526.10009765625,
+    1577.0
+   ],
+   [
+    2585.5,
+    3876.300048828125
+   ],
+   [
+    1090.800048828125,
+    3877.0
+   ]
+  ],
+  "left": {
+   "ball": "park",
+   "ball_margin": 1.0,
+   "card": "093",
+   "inliers": 89,
+   "species": "ponyta"
+  },
+  "right": {
+   "ball": "sports",
+   "ball_margin": 0.187,
+   "card": "111",
+   "inliers": 73,
+   "species": "electabuzz"
+  },
+  "top": {
+   "ball": "level",
+   "ball_margin": 0.459,
+   "card": "115",
+   "inliers": 85,
+   "species": "pikipek"
+  },
+  "tree": {
+   "ball": "sports",
+   "ball_margin": 1.0,
+   "card": "056",
+   "inliers": 63,
+   "species": "saffron"
+  }
+ },
+ "IMG_20261218_042517.jpg": {
+  "bottom": {
+   "ball": "sports",
+   "ball_margin": 0.293,
+   "card": "126",
+   "inliers": 93,
+   "species": "oddish"
+  },
+  "corners": [
+   [
+    1182.4000244140625,
+    1457.0
+   ],
+   [
+    2294.0,
+    1475.300048828125
+   ],
+   [
+    2284.60009765625,
+    3239.300048828125
+   ],
+   [
+    1117.5,
+    3213.199951171875
+   ]
+  ],
+  "left": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "right": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "top": {
+   "ball": "heavy",
+   "ball_margin": 0.426,
+   "card": "121",
+   "inliers": 41,
+   "species": "venomoth"
+  },
+  "tree": {
+   "ball": "safari",
+   "ball_margin": 1.0,
+   "card": "012",
+   "inliers": 124,
+   "species": "pewter"
+  }
+ },
+ "IMG_20261218_042520.jpg": {
+  "bottom": {
+   "ball": "sports",
+   "ball_margin": 0.306,
+   "card": "126",
+   "inliers": 129,
+   "species": "oddish"
+  },
+  "corners": [
+   [
+    1167.5999755859375,
+    1384.199951171875
+   ],
+   [
+    2317.60009765625,
+    1395.800048828125
+   ],
+   [
+    2370.39990234375,
+    3237.60009765625
+   ],
+   [
+    1073.9000244140625,
+    3223.800048828125
+   ]
+  ],
+  "left": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "right": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "top": {
+   "ball": "heavy",
+   "ball_margin": 0.389,
+   "card": "121",
+   "inliers": 38,
+   "species": "venomoth"
+  },
+  "tree": {
+   "ball": "safari",
+   "ball_margin": 1.0,
+   "card": "012",
+   "inliers": 150,
+   "species": "pewter"
+  }
+ },
+ "IMG_20261218_042524.jpg": {
+  "bottom": {
+   "ball": "sports",
+   "ball_margin": 0.303,
+   "card": "126",
+   "inliers": 63,
+   "species": "oddish"
+  },
+  "corners": [
+   [
+    1058.5,
+    1255.0999755859375
+   ],
+   [
+    2348.800048828125,
+    1271.5999755859375
+   ],
+   [
+    2318.800048828125,
+    3264.10009765625
+   ],
+   [
+    1043.699951171875,
+    3250.699951171875
+   ]
+  ],
+  "left": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "right": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "top": {
+   "ball": "heavy",
+   "ball_margin": 0.459,
+   "card": "121",
+   "inliers": 46,
+   "species": "venomoth"
+  },
+  "tree": {
+   "ball": "safari",
+   "ball_margin": 1.0,
+   "card": "012",
+   "inliers": 153,
+   "species": "pewter"
+  }
+ },
+ "IMG_20261218_042526.jpg": {
+  "bottom": {
+   "ball": "sports",
+   "ball_margin": 0.291,
+   "card": "126",
+   "inliers": 70,
+   "species": "oddish"
+  },
+  "corners": [
+   [
+    1114.0999755859375,
+    1435.9000244140625
+   ],
+   [
+    2345.699951171875,
+    1456.0999755859375
+   ],
+   [
+    2322.800048828125,
+    3370.60009765625
+   ],
+   [
+    1080.699951171875,
+    3360.199951171875
+   ]
+  ],
+  "left": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "right": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "top": {
+   "ball": "heavy",
+   "ball_margin": 0.434,
+   "card": "121",
+   "inliers": 35,
+   "species": "venomoth"
+  },
+  "tree": {
+   "ball": "safari",
+   "ball_margin": 1.0,
+   "card": "010",
+   "inliers": 142,
+   "species": "pewter"
+  }
+ },
+ "IMG_20261218_042606.jpg": {
+  "bottom": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "corners": [
+   [
+    1066.9000244140625,
+    1885.300048828125
+   ],
+   [
+    2186.699951171875,
+    1894.800048828125
+   ],
+   [
+    2213.699951171875,
+    3768.60009765625
+   ],
+   [
+    944.5999755859375,
+    3733.89990234375
+   ]
+  ],
+  "left": {
+   "ball": "park",
+   "ball_margin": 0.54,
+   "card": "102",
+   "inliers": 75,
+   "species": "cubone"
+  },
+  "right": {
+   "ball": "park",
+   "ball_margin": 0.635,
+   "card": "081",
+   "inliers": 93,
+   "species": "snorlax"
+  },
+  "top": {
+   "ball": "safari",
+   "ball_margin": 0.379,
+   "card": "151",
+   "inliers": 59,
+   "species": "spearow"
+  },
+  "tree": {
+   "ball": "park",
+   "ball_margin": 1.0,
+   "card": "035",
+   "inliers": 96,
+   "species": "fuchsia"
+  }
+ },
+ "IMG_20261218_042610.jpg": {
+  "bottom": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "corners": [
+   [
+    978.2000122070312,
+    1789.4000244140625
+   ],
+   [
+    2346.300048828125,
+    1766.4000244140625
+   ],
+   [
+    2389.300048828125,
+    3935.699951171875
+   ],
+   [
+    990.2000122070312,
+    3946.300048828125
+   ]
+  ],
+  "left": {
+   "ball": "park",
+   "ball_margin": 0.572,
+   "card": "102",
+   "inliers": 52,
+   "species": "cubone"
+  },
+  "right": {
+   "ball": "park",
+   "ball_margin": 0.661,
+   "card": "081",
+   "inliers": 67,
+   "species": "snorlax"
+  },
+  "top": {
+   "ball": "safari",
+   "ball_margin": 0.374,
+   "card": "151",
+   "inliers": 55,
+   "species": "spearow"
+  },
+  "tree": {
+   "ball": "park",
+   "ball_margin": 1.0,
+   "card": "035",
+   "inliers": 96,
+   "species": "fuchsia"
+  }
+ },
+ "IMG_20261218_042632.jpg": {
+  "bottom": {
+   "ball": "sports",
+   "ball_margin": 0.535,
+   "card": "150",
+   "inliers": 115,
+   "species": "exeggcute"
+  },
+  "corners": [
+   [
+    3283.89990234375,
+    1180.5999755859375
+   ],
+   [
+    3305.699951171875,
+    2248.89990234375
+   ],
+   [
+    1610.4000244140625,
+    2304.0
+   ],
+   [
+    1602.0,
+    1169.9000244140625
+   ]
+  ],
+  "left": {
+   "ball": "park",
+   "ball_margin": 0.541,
+   "card": "102",
+   "inliers": 153,
+   "species": "cubone"
+  },
+  "right": {
+   "ball": "park",
+   "ball_margin": 0.631,
+   "card": "081",
+   "inliers": 125,
+   "species": "snorlax"
+  },
+  "top": {
+   "ball": "safari",
+   "ball_margin": 0.398,
+   "card": "151",
+   "inliers": 62,
+   "species": "spearow"
+  },
+  "tree": {
+   "ball": "park",
+   "ball_margin": 1.0,
+   "card": "035",
+   "inliers": 98,
+   "species": "fuchsia"
+  }
+ },
+ "IMG_20261218_042635.jpg": {
+  "bottom": {
+   "ball": "sports",
+   "ball_margin": 0.5,
+   "card": "150",
+   "inliers": 69,
+   "species": "exeggcute"
+  },
+  "corners": [
+   [
+    3308.89990234375,
+    1134.699951171875
+   ],
+   [
+    3339.699951171875,
+    2282.10009765625
+   ],
+   [
+    1535.5,
+    2339.39990234375
+   ],
+   [
+    1506.4000244140625,
+    1171.0999755859375
+   ]
+  ],
+  "left": {
+   "ball": "park",
+   "ball_margin": 0.547,
+   "card": "102",
+   "inliers": 89,
+   "species": "cubone"
+  },
+  "right": {
+   "ball": "park",
+   "ball_margin": 0.641,
+   "card": "081",
+   "inliers": 102,
+   "species": "snorlax"
+  },
+  "top": {
+   "ball": "safari",
+   "ball_margin": 0.392,
+   "card": "151",
+   "inliers": 46,
+   "species": "spearow"
+  },
+  "tree": {
+   "ball": "park",
+   "ball_margin": 1.0,
+   "card": "035",
+   "inliers": 86,
+   "species": "fuchsia"
+  }
+ },
+ "IMG_20261218_042641.jpg": {
+  "bottom": {
+   "ball": "sports",
+   "ball_margin": 0.568,
+   "card": "150",
+   "inliers": 118,
+   "species": "exeggcute"
+  },
+  "corners": [
+   [
+    3477.300048828125,
+    1132.0999755859375
+   ],
+   [
+    3570.300048828125,
+    2286.89990234375
+   ],
+   [
+    1782.5,
+    2567.39990234375
+   ],
+   [
+    1654.5999755859375,
+    1222.9000244140625
+   ]
+  ],
+  "left": {
+   "ball": "park",
+   "ball_margin": 0.511,
+   "card": "102",
+   "inliers": 105,
+   "species": "cubone"
+  },
+  "right": {
+   "ball": "park",
+   "ball_margin": 0.628,
+   "card": "081",
+   "inliers": 81,
+   "species": "snorlax"
+  },
+  "top": {
+   "ball": "safari",
+   "ball_margin": 0.321,
+   "card": "151",
+   "inliers": 21,
+   "species": "spearow"
+  },
+  "tree": {
+   "ball": "park",
+   "ball_margin": 1.0,
+   "card": "035",
+   "inliers": 83,
+   "species": "fuchsia"
+  }
+ },
+ "IMG_20261218_042645.jpg": {
+  "bottom": {
+   "ball": "sports",
+   "ball_margin": 0.518,
+   "card": "150",
+   "inliers": 79,
+   "species": "exeggcute"
+  },
+  "corners": [
+   [
+    3120.60009765625,
+    990.4000244140625
+   ],
+   [
+    3184.89990234375,
+    2162.10009765625
+   ],
+   [
+    1365.5,
+    2266.199951171875
+   ],
+   [
+    1297.699951171875,
+    1095.9000244140625
+   ]
+  ],
+  "left": {
+   "ball": "park",
+   "ball_margin": 0.566,
+   "card": "102",
+   "inliers": 95,
+   "species": "cubone"
+  },
+  "right": {
+   "ball": "park",
+   "ball_margin": 0.678,
+   "card": "081",
+   "inliers": 113,
+   "species": "snorlax"
+  },
+  "top": {
+   "ball": "safari",
+   "ball_margin": 0.385,
+   "card": "151",
+   "inliers": 46,
+   "species": "spearow"
+  },
+  "tree": {
+   "ball": "park",
+   "ball_margin": 1.0,
+   "card": "035",
+   "inliers": 99,
+   "species": "fuchsia"
+  }
+ },
+ "IMG_20261218_042706.jpg": {
+  "bottom": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "corners": [
+   [
+    1406.199951171875,
+    2734.699951171875
+   ],
+   [
+    1402.4000244140625,
+    1384.5999755859375
+   ],
+   [
+    3569.39990234375,
+    1358.800048828125
+   ],
+   [
+    3571.199951171875,
+    2787.5
+   ]
+  ],
+  "left": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "right": {
+   "ball": "safari",
+   "ball_margin": 0.181,
+   "card": "084",
+   "inliers": 78,
+   "species": "cubone"
+  },
+  "top": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "tree": {
+   "ball": "sports",
+   "ball_margin": 1.0,
+   "card": "056",
+   "inliers": 78,
+   "species": "saffron"
+  }
+ },
+ "IMG_20261218_042709.jpg": {
+  "bottom": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "corners": [
+   [
+    1266.0999755859375,
+    3044.800048828125
+   ],
+   [
+    1257.0999755859375,
+    1307.5999755859375
+   ],
+   [
+    3913.5,
+    1309.4000244140625
+   ],
+   [
+    3910.60009765625,
+    2987.0
+   ]
+  ],
+  "left": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "right": {
+   "ball": "safari",
+   "ball_margin": 0.197,
+   "card": "084",
+   "inliers": 82,
+   "species": "cubone"
+  },
+  "top": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "tree": {
+   "ball": "sports",
+   "ball_margin": 1.0,
+   "card": "056",
+   "inliers": 82,
+   "species": "saffron"
+  }
+ },
+ "IMG_20261218_042816.jpg": {
+  "bottom": {
+   "ball": "sports",
+   "ball_margin": 0.261,
+   "card": "126",
+   "inliers": 125,
+   "species": "oddish"
+  },
+  "corners": [
+   [
+    1353.5,
+    2238.199951171875
+   ],
+   [
+    1411.699951171875,
+    1168.699951171875
+   ],
+   [
+    3115.5,
+    1236.5
+   ],
+   [
+    3041.699951171875,
+    2382.199951171875
+   ]
+  ],
+  "left": {
+   "ball": "park",
+   "ball_margin": 0.518,
+   "card": "102",
+   "inliers": 121,
+   "species": "cubone"
+  },
+  "right": {
+   "ball": "safari",
+   "ball_margin": 0.158,
+   "card": "084",
+   "inliers": 112,
+   "species": "cubone"
+  },
+  "top": {
+   "ball": "dive",
+   "ball_margin": 0.426,
+   "card": "122",
+   "inliers": 33,
+   "species": "pidgey"
+  },
+  "tree": {
+   "ball": "level",
+   "ball_margin": 1.0,
+   "card": "001",
+   "inliers": 135,
+   "species": "vermilion"
+  }
+ },
+ "IMG_20261218_042819.jpg": {
+  "bottom": {
+   "ball": "sports",
+   "ball_margin": 0.278,
+   "card": "126",
+   "inliers": 146,
+   "species": "oddish"
+  },
+  "corners": [
+   [
+    1165.0,
+    2340.5
+   ],
+   [
+    1212.800048828125,
+    1175.5999755859375
+   ],
+   [
+    3065.10009765625,
+    1197.800048828125
+   ],
+   [
+    2998.199951171875,
+    2527.5
+   ]
+  ],
+  "left": {
+   "ball": "park",
+   "ball_margin": 0.557,
+   "card": "102",
+   "inliers": 114,
+   "species": "cubone"
+  },
+  "right": {
+   "ball": "safari",
+   "ball_margin": 0.168,
+   "card": "084",
+   "inliers": 138,
+   "species": "cubone"
+  },
+  "top": {
+   "ball": "dive",
+   "ball_margin": 0.432,
+   "card": "122",
+   "inliers": 21,
+   "species": "pidgey"
+  },
+  "tree": {
+   "ball": "level",
+   "ball_margin": 1.0,
+   "card": "001",
+   "inliers": 145,
+   "species": "vermilion"
+  }
+ },
+ "IMG_20261218_042823.jpg": {
+  "bottom": {
+   "ball": "sports",
+   "ball_margin": 0.283,
+   "card": "126",
+   "inliers": 85,
+   "species": "oddish"
+  },
+  "corners": [
+   [
+    1181.0,
+    2285.10009765625
+   ],
+   [
+    1248.5,
+    1034.0
+   ],
+   [
+    3205.39990234375,
+    1146.300048828125
+   ],
+   [
+    3122.89990234375,
+    2405.60009765625
+   ]
+  ],
+  "left": {
+   "ball": "park",
+   "ball_margin": 0.551,
+   "card": "102",
+   "inliers": 115,
+   "species": "cubone"
+  },
+  "right": {
+   "ball": "safari",
+   "ball_margin": 0.157,
+   "card": "084",
+   "inliers": 90,
+   "species": "cubone"
+  },
+  "top": {
+   "ball": "dive",
+   "ball_margin": 0.405,
+   "card": "132",
+   "inliers": 41,
+   "species": "pidgey"
+  },
+  "tree": {
+   "ball": "level",
+   "ball_margin": 1.0,
+   "card": "001",
+   "inliers": 147,
+   "species": "vermilion"
+  }
+ },
+ "IMG_20261218_042827.jpg": {
+  "bottom": {
+   "ball": "sports",
+   "ball_margin": 0.309,
+   "card": "126",
+   "inliers": 62,
+   "species": "oddish"
+  },
+  "corners": [
+   [
+    1207.9000244140625,
+    2344.199951171875
+   ],
+   [
+    1280.800048828125,
+    1050.300048828125
+   ],
+   [
+    3276.199951171875,
+    1180.5999755859375
+   ],
+   [
+    3195.5,
+    2448.0
+   ]
+  ],
+  "left": {
+   "ball": "park",
+   "ball_margin": 0.549,
+   "card": "102",
+   "inliers": 80,
+   "species": "cubone"
+  },
+  "right": {
+   "ball": "safari",
+   "ball_margin": 0.176,
+   "card": "084",
+   "inliers": 77,
+   "species": "cubone"
+  },
+  "top": {
+   "ball": "dive",
+   "ball_margin": 0.43,
+   "card": "132",
+   "inliers": 40,
+   "species": "pidgey"
+  },
+  "tree": {
+   "ball": "level",
+   "ball_margin": 1.0,
+   "card": "001",
+   "inliers": 129,
+   "species": "vermilion"
+  }
+ },
+ "IMG_20261218_042831.jpg": {
+  "bottom": {
+   "ball": "sports",
+   "ball_margin": 0.283,
+   "card": "126",
+   "inliers": 85,
+   "species": "oddish"
+  },
+  "corners": [
+   [
+    1151.9000244140625,
+    2328.10009765625
+   ],
+   [
+    1217.5999755859375,
+    1029.300048828125
+   ],
+   [
+    3277.39990234375,
+    1117.800048828125
+   ],
+   [
+    3196.800048828125,
+    2483.5
+   ]
+  ],
+  "left": {
+   "ball": "park",
+   "ball_margin": 0.513,
+   "card": "102",
+   "inliers": 88,
+   "species": "cubone"
+  },
+  "right": {
+   "ball": "safari",
+   "ball_margin": 0.168,
+   "card": "084",
+   "inliers": 79,
+   "species": "cubone"
+  },
+  "top": {
+   "ball": "dive",
+   "ball_margin": 0.418,
+   "card": "122",
+   "inliers": 26,
+   "species": "pidgey"
+  },
+  "tree": {
+   "ball": "level",
+   "ball_margin": 1.0,
+   "card": "001",
+   "inliers": 135,
+   "species": "vermilion"
+  }
  }
 }
