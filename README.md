@@ -31,6 +31,23 @@ Scoring Forest Shuffle by hand is slow and error-prone: every card scores differ
 - Manual review and editing: add, change or remove cards, or add whole trees.
 - Base game, the three expansions (Johto, Hoenn, Sinnoh) and promo cards.
 
+## Download
+
+The app is not on Google Play. Download the APK from this project's releases:
+
+**[⬇ Download from Releases](https://github.com/anatrone/poke-shuffle-score/releases)**
+
+1. Open the latest release and tap **poke-shuffle-score-vX.Y.Z-….apk** under *Assets*.
+2. Open the downloaded file. Android asks you once to allow installing apps from your browser or file manager.
+3. To update, install the newer APK over the old one. Your saved games are kept.
+
+| Release | App name | For |
+|---|---|---|
+| `vX.Y.Z-prod` | Poke Shuffle Score | Everyone: the stable version |
+| `vX.Y.Z-dev` (pre-release) | Poke Shuffle (Dev) | Testing new features; installs next to the stable app |
+
+Requires Android 8.0 or newer on a 64-bit (arm64) phone, which covers almost every phone from the last several years. Everything runs offline; the app needs only the camera.
+
 ## Credits
 
 **Pokémon Shuffle**, the game this app scores, was created by **Daniel Sas** (@sas_). All credit for the game, its rules and its card art goes to him.
