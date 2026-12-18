@@ -17,7 +17,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from pipeline.export_app_icon import is_current
+from pipeline.export_splash import lossy_current
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "docs" / "manual" / "home-background.jpg"
@@ -61,17 +61,11 @@ def render(image: np.ndarray) -> np.ndarray:
     return np.clip(out, 0, 255).round().astype(np.uint8)
 
 
-def encoded(image: np.ndarray) -> np.ndarray:
-    ok, data = cv2.imencode(".jpg", image, [cv2.IMWRITE_JPEG_QUALITY, JPEG_QUALITY])
-    assert ok
-    return cv2.imdecode(data, cv2.IMREAD_COLOR)
-
-
 def main(argv: list[str] | None = None, source: Path = SOURCE, out: Path = OUT) -> int:
     check = "--check" in (argv if argv is not None else sys.argv[1:])
     image = render(load(source))
     if check:
-        if not is_current(out, encoded(image)):
+        if not lossy_current(out, image):
             print(f"stale or missing: {out}")
             print("Run: uv run python -m pipeline.export_home_background")
             return 1
