@@ -35,3 +35,14 @@ export function currentReadings(votes: Votes): Partial<Record<Position, Reading>
 export function allLocked(votes: Votes): boolean {
   return POSITIONS.every((p) => votes[p].state.status === 'locked');
 }
+
+/** Frames a capture reads before it stops: enough for a shaky hand or a glare on one frame to be outvoted. */
+export const CAPTURE_FRAMES = 10;
+
+/** A capture that cannot read enough frames (a slow phone) stops after this long with what it has. */
+export const CAPTURE_TIMEOUT_MS = 4000;
+
+/** A capture is over once it has read its frames, or earlier when every position has locked. */
+export function captureDone(votes: Votes, frames: number): boolean {
+  return frames >= CAPTURE_FRAMES || allLocked(votes);
+}

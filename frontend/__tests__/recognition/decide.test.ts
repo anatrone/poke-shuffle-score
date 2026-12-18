@@ -4,6 +4,7 @@ import {
   BALL_CLASSES,
   CONFIDENT,
   EMPTY,
+  MIN_SCORE,
   NEW_VOTE,
   NO_BALL,
   POKEDEX,
@@ -39,10 +40,11 @@ function cardWith(position: 'tree' | 'top' | 'left', species: string) {
 }
 
 describe('allowed classes', () => {
-  it('lets each position answer only its own species, empty slots and, for the Gym, the Pokédex', () => {
+  it('lets each position answer only its own species or empty and, for the Gym, the Pokédex', () => {
     const allowedAt = (p: 'tree' | 'top') => SPECIES_CLASSES.filter((_, i) => all.species[p][i]);
-    expect(allowedAt('tree').every((c) => c.startsWith('tree:'))).toBe(true);
+    expect(allowedAt('tree').every((c) => c === EMPTY || c.startsWith('tree:'))).toBe(true);
     expect(allowedAt('tree')).toContain(`tree:${POKEDEX}`);
+    expect(allowedAt('tree')).toContain(EMPTY);
     expect(allowedAt('top').every((c) => c === EMPTY || c.startsWith('top:'))).toBe(true);
     expect(allowedAt('top')).toContain(EMPTY);
   });
@@ -70,11 +72,26 @@ describe('reading a position', () => {
     expect(bestAllowed([0.5], [0])).toEqual([-1, 0]);
   });
 
-  it('ignores a confident answer that cannot be at this position', () => {
+  it('ignores answers that cannot be at this position', () => {
     // the model answers a "top" species for the Gym region: only tree classes count
-    const s = scores(SPECIES_CLASSES, SPECIES_CLASSES.find((c) => c.startsWith('top:'))!, 0.6, ['tree:viridian', 0.3]);
-    const reading = read(all, 'tree', s, scores(BALL_CLASSES, 'heavy'));
-    expect(reading.species).toBe('viridian');
+    const top = SPECIES_CLASSES.find((c) => c.startsWith('top:'))!;
+    const s = scores(SPECIES_CLASSES, top, 0.3, ['tree:viridian', 0.6]);
+    expect(read(all, 'tree', s, scores(BALL_CLASSES, 'heavy')).species).toBe('viridian');
+  });
+
+  it('reads nothing instead of guessing when no card that fits is seen', () => {
+    // a table: the model says empty, even for the Gym
+    expect(read(all, 'tree', scores(SPECIES_CLASSES, EMPTY), null)).toMatchObject({ species: EMPTY, ball: NO_BALL });
+    // the Gym region shows the half of another card: the best Gym is only a weak second
+    const top = SPECIES_CLASSES.find((c) => c.startsWith('top:'))!;
+    const weak = read(all, 'tree', scores(SPECIES_CLASSES, top, 0.6, ['tree:viridian', MIN_SCORE - 0.1]), null);
+    expect(weak.species).toBe(EMPTY);
+    expect(weak.confidence).toBeGreaterThan(0.5);
+    // the same for a slot
+    const left = read(all, 'left', scores(SPECIES_CLASSES, 'tree:viridian', 0.7, ['left:caterpie', 0.2]), null);
+    expect(left.species).toBe(EMPTY);
+    // a clear answer still counts
+    expect(read(all, 'tree', scores(SPECIES_CLASSES, 'tree:viridian', MIN_SCORE + 0.1), null).species).toBe('viridian');
   });
 
   it('asks the ball model only among the balls the species has', () => {

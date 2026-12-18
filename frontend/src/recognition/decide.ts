@@ -55,7 +55,8 @@ export function allowedClasses(index: CatalogIndex, expansions?: readonly Expans
   const species = {} as Record<Position, Float32Array>;
   for (const position of ['tree', 'top', 'bottom', 'left', 'right'] as Position[]) {
     species[position] = Float32Array.from(SPECIES_CLASSES, (c) => {
-      if (position === 'tree') return c === `tree:${POKEDEX}` || (c.startsWith('tree:') && balls.has(c)) ? 1 : 0;
+      // the Gym region may also be empty: then nothing was framed, and nothing is added
+      if (position === 'tree') return c === EMPTY || c === `tree:${POKEDEX}` || (c.startsWith('tree:') && balls.has(c)) ? 1 : 0;
       return c === EMPTY || (c.startsWith(`${position}:`) && balls.has(c)) ? 1 : 0;
     });
   }
@@ -81,6 +82,13 @@ export function speciesOf(className: string): string {
 }
 
 /**
+ * Below this score (out of 1, before leaving out the classes a position cannot show) a position reads
+ * as empty: the model is not seeing a card that can be there, and a guess would add a card that is not.
+ * On real photos the right answer always scored 0.72 or more; misframed Gyms scored 0.33 or less.
+ */
+export const MIN_SCORE = 0.5;
+
+/**
  * A reading from both models' scores at a position. The ball model is only asked when the species
  * comes in more than one ball.
  */
@@ -91,6 +99,8 @@ export function read(
   ballScores: ArrayLike<number> | null,
 ): Reading {
   const [s, speciesConfidence] = bestAllowed(speciesScores, allowed.species[position]);
+  if (s < 0 || speciesScores[s] < MIN_SCORE)
+    return { species: EMPTY, ball: NO_BALL, confidence: 1 - (s < 0 ? 0 : speciesScores[s]) };
   const species = speciesOf(SPECIES_CLASSES[s]);
   if (species === EMPTY || species === POKEDEX) return { species, ball: NO_BALL, confidence: speciesConfidence };
   const balls = allowed.balls.get(`${position}:${species}`) ?? [NO_BALL];

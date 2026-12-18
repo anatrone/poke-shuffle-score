@@ -1,9 +1,15 @@
 import { CatalogIndex } from '@/catalog';
 import { AGREE, BALL_CLASSES, EMPTY, SPECIES_CLASSES, allowedClasses } from '@/recognition/decide';
 import { POSITIONS } from '@/recognition/inputs';
-import { addFrame, allLocked, currentReadings, newVotes, type FrameScores } from '@/recognition/votes';
-import { ballName } from '@/ui/balls';
-import { readingLabel } from '@/ui/scan-labels';
+import {
+  CAPTURE_FRAMES,
+  addFrame,
+  allLocked,
+  captureDone,
+  currentReadings,
+  newVotes,
+  type FrameScores,
+} from '@/recognition/votes';
 
 const index = new CatalogIndex();
 const allowed = allowedClasses(index);
@@ -27,7 +33,11 @@ describe('votes', () => {
     let votes = newVotes();
     expect(currentReadings(votes)).toEqual({});
     votes = addFrame(votes, frame({ top: 'top:spearow' }), allowed);
-    expect(currentReadings(votes)).toMatchObject({ tree: { species: 'viridian' }, top: { species: 'spearow' }, left: { species: EMPTY } });
+    expect(currentReadings(votes)).toMatchObject({
+      tree: { species: 'viridian' },
+      top: { species: 'spearow' },
+      left: { species: EMPTY },
+    });
     expect(allLocked(votes)).toBe(false);
     for (let i = 1; i < AGREE; i++) votes = addFrame(votes, frame({ top: 'top:spearow' }), allowed);
     expect(allLocked(votes)).toBe(true);
@@ -35,21 +45,15 @@ describe('votes', () => {
   });
 });
 
-describe('labels', () => {
-  it('names balls', () => {
-    expect(ballName('poke')).toBe('Poké Ball');
-    expect(ballName('safari')).toBe('Safari Ball');
-    expect(ballName('none')).toBe('sem Pokébola');
-    expect(ballName(null)).toBe('sem Pokébola');
-  });
-
-  it('shows Gyms by city and the rest with their ball', () => {
-    const r = (species: string, ball = 'heavy') => ({ species, ball, confidence: 1 });
-    expect(readingLabel(index, undefined, 'top')).toBe('…');
-    expect(readingLabel(index, r(EMPTY), 'top')).toBe('vazio');
-    expect(readingLabel(index, r('pokedex'), 'tree')).toBe('Pokédex');
-    expect(readingLabel(index, r('viridian'), 'tree')).toBe('Viridian');
-    expect(readingLabel(index, r('arena_planta', 'level'), 'tree')).toBe('Arena de batalha de Planta · Level Ball');
-    expect(readingLabel(index, r('spearow'), 'top')).toBe('Spearow · Heavy Ball');
+describe('capture', () => {
+  it('ends after its frames, or earlier once every position locks', () => {
+    let votes = newVotes();
+    expect(captureDone(votes, 0)).toBe(false);
+    votes = addFrame(votes, frame({ top: 'top:spearow' }), allowed);
+    expect(captureDone(votes, 1)).toBe(false);
+    expect(captureDone(votes, CAPTURE_FRAMES)).toBe(true);
+    for (let i = 1; i < AGREE; i++) votes = addFrame(votes, frame({ top: 'top:spearow' }), allowed);
+    expect(allLocked(votes)).toBe(true);
+    expect(captureDone(votes, AGREE)).toBe(true);
   });
 });

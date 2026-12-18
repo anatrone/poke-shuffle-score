@@ -6,7 +6,7 @@ Scoring Forest Shuffle by hand is slow and error-prone: every card scores differ
 
 ## Features (planned)
 
-- Live recognition from the camera preview. You don't need to take photos.
+- Scans a Gym with the camera: lay out the Gym and its cards in the on-screen guide and press capture. The app reads the camera there and then; no photo is saved.
 - Works fully offline: recognition and scoring run on the device.
 - Scores per player, including rules that compare players and the Pokécentro (cave).
 - Manual review and editing: add, change or remove cards, or add whole trees.
