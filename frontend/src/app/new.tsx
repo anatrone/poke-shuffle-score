@@ -1,18 +1,51 @@
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { BASE_EXPANSION, EXPANSIONS, type Expansion } from '@/catalog';
 import { Button, IconButton } from '@/components/buttons';
 import { useGameStore } from '@/store';
+import { EXPANSION_INFO } from '@/ui/expansions';
 import { colors, font, radius, spacing } from '@/ui/theme';
 
 const MAX_PLAYERS = 5;
+
+function ExpansionRow({ expansion, selected, onToggle }: { expansion: Expansion; selected: boolean; onToggle?: () => void }) {
+  const info = EXPANSION_INFO[expansion];
+  const fixed = !onToggle;
+  return (
+    <Pressable
+      accessibilityRole="checkbox"
+      accessibilityLabel={info.name}
+      accessibilityState={{ checked: selected, disabled: fixed }}
+      disabled={fixed}
+      onPress={onToggle}
+      style={({ pressed }) => [styles.expansion, selected && styles.expansionOn, pressed && styles.pressed]}>
+      <Image source={info.icon} style={styles.expansionIcon} />
+      <View style={styles.expansionText}>
+        <Text style={styles.expansionName}>{info.name}</Text>
+        <Text style={styles.expansionDescription}>{fixed ? `${info.description} · sempre incluído` : info.description}</Text>
+      </View>
+      <MaterialCommunityIcons
+        name={fixed ? 'lock-outline' : selected ? 'checkbox-marked' : 'checkbox-blank-outline'}
+        size={24}
+        color={selected ? colors.primary : colors.textMuted}
+      />
+    </Pressable>
+  );
+}
 
 export default function NewGameScreen() {
   const router = useRouter();
   const createGame = useGameStore((s) => s.createGame);
   const [names, setNames] = useState<string[]>([]);
   const [draft, setDraft] = useState('');
+  const [expansions, setExpansions] = useState<Expansion[]>([]);
+
+  const toggle = (e: Expansion) =>
+    setExpansions(expansions.includes(e) ? expansions.filter((x) => x !== e) : [...expansions, e]);
 
   const add = () => {
     const name = draft.trim() || `Jogador ${names.length + 1}`;
@@ -22,7 +55,7 @@ export default function NewGameScreen() {
   };
 
   const start = () => {
-    const gameId = createGame(names);
+    const gameId = createGame(names, expansions);
     router.replace({ pathname: '/game/[gameId]', params: { gameId } });
   };
 
@@ -57,6 +90,15 @@ export default function NewGameScreen() {
           />
         </View>
       ))}
+      <Text style={styles.title}>Quais expansões?</Text>
+      <Text style={styles.hint}>Só as cartas das expansões escolhidas aparecem na hora de montar os ginásios.</Text>
+      {EXPANSIONS.map((e) =>
+        e === BASE_EXPANSION ? (
+          <ExpansionRow key={e} expansion={e} selected />
+        ) : (
+          <ExpansionRow key={e} expansion={e} selected={expansions.includes(e)} onToggle={() => toggle(e)} />
+        ),
+      )}
       <Button label="Começar" icon="play" onPress={start} disabled={names.length === 0} style={styles.start} />
     </ScrollView>
   );
@@ -89,4 +131,20 @@ const styles = StyleSheet.create({
   },
   playerName: { color: colors.text, fontSize: font.body, fontWeight: '600' },
   start: { marginTop: spacing.lg },
+  expansion: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    padding: spacing.md,
+    borderRadius: radius.md,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  expansionOn: { borderColor: colors.primary },
+  expansionIcon: { width: 36, height: 36 },
+  expansionText: { flex: 1, gap: 2 },
+  expansionName: { color: colors.text, fontSize: font.body, fontWeight: '700' },
+  expansionDescription: { color: colors.textMuted, fontSize: font.small },
+  pressed: { opacity: 0.7 },
 });

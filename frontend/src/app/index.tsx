@@ -3,6 +3,7 @@ import { Stack, useRouter } from 'expo-router';
 import { Alert, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { IconButton } from '@/components/buttons';
+import { ExpansionIcons } from '@/components/expansion-icons';
 import { scoreGame } from '@/scoring';
 import { sortedGames, useGameStore, type SavedGame } from '@/store';
 import { formatDateTime } from '@/ui/format';
@@ -18,7 +19,10 @@ function GameRow({ game, onOpen, onDelete }: { game: SavedGame; onOpen: () => vo
       onPress={onOpen}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}>
       <View style={styles.rowBody}>
-        <Text style={styles.date}>{formatDateTime(game.createdAt)}</Text>
+        <View style={styles.rowHeader}>
+          <Text style={styles.date}>{formatDateTime(game.createdAt)}</Text>
+          <ExpansionIcons expansions={game.expansions} />
+        </View>
         <Text style={styles.players} numberOfLines={2}>
           {rows.map((r) => `${r.position}º ${r.player.name} (${r.score.total})`).join('  ·  ') || 'Sem jogadores'}
         </Text>
@@ -98,6 +102,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   rowBody: { flex: 1, gap: spacing.xs },
+  rowHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
   date: { color: colors.text, fontSize: font.body, fontWeight: '700' },
   players: { color: colors.textMuted, fontSize: font.small },
 });

@@ -53,7 +53,7 @@ export default function FieldScreen() {
   const [selected, setSelected] = useState<string>();
   const [naming, setNaming] = useState<'add' | 'rename' | null>(null);
   const [choosingPokecentro, setChoosingPokecentro] = useState(false);
-  const centers = useMemo(() => pokecentroOptions(index), []);
+  const centers = useMemo(() => pokecentroOptions(index, game?.expansions), [game?.expansions]);
 
   if (!game) return <Text style={styles.missing}>Contagem não encontrada.</Text>;
   const player = game.players.find((p) => p.id === selected) ?? game.players[0];
