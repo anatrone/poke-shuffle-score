@@ -29,7 +29,7 @@ export default function RootLayout() {
         <StatusBar style="light" />
         <Stack screenOptions={{ headerStyle: { backgroundColor: colors.surface }, headerTintColor: colors.text }}>
           <Stack.Screen name="index" options={{ title: 'Poke Shuffle Score', headerShown: false }} />
-          <Stack.Screen name="new" options={{ title: 'Nova contagem' }} />
+          <Stack.Screen name="new" options={{ title: 'Nova contagem', headerShown: false }} />
           <Stack.Screen name="game/[gameId]/index" options={{ title: 'Campo' }} />
           <Stack.Screen name="game/[gameId]/host/[hostId]" options={{ title: 'Ginásio' }} />
           <Stack.Screen name="game/[gameId]/pick" options={{ title: 'Escolher carta', presentation: 'modal' }} />

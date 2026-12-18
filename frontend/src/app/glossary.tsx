@@ -17,13 +17,13 @@ import {
   typesIn,
   type CardKindFilter,
 } from '@/ui/glossary';
+import { cellWidth, gridColumns } from '@/ui/responsive';
 import { colors, font, radius, spacing } from '@/ui/theme';
 
 const index = new CatalogIndex();
 const ENTRIES = glossaryEntries(index);
 const TYPES = typesIn(ENTRIES);
 const KINDS = Object.keys(KIND_LABELS) as CardKindFilter[];
-const COLUMNS = 3;
 
 function Chip({ label, on, onPress, icon }: { label: string; on: boolean; onPress: () => void; icon?: number }) {
   return (
@@ -58,7 +58,8 @@ export default function GlossaryScreen() {
     () => filterGlossary(ENTRIES, { expansions, kinds, types, query }),
     [expansions, kinds, types, query],
   );
-  const cardWidth = (width - spacing.lg * 2 - spacing.sm * (COLUMNS - 1)) / COLUMNS;
+  const columns = gridColumns(width);
+  const cardWidth = cellWidth(width, columns, spacing.lg, spacing.sm);
 
   return (
     <View style={styles.screen}>
@@ -97,7 +98,8 @@ export default function GlossaryScreen() {
       <FlatList
         data={shown}
         keyExtractor={(e) => e.id}
-        numColumns={COLUMNS}
+        key={columns}
+        numColumns={columns}
         contentContainerStyle={styles.grid}
         columnWrapperStyle={styles.gridRow}
         initialNumToRender={12}

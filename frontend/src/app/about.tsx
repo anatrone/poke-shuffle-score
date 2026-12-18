@@ -1,31 +1,15 @@
-import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import Constants from 'expo-constants';
 import { Image } from 'expo-image';
 import { Stack, useRouter } from 'expo-router';
-import { Linking, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Linking, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
-import type { IconName } from '@/components/buttons';
 import { ForestPage } from '@/components/forest-page';
-import { GlassButton } from '@/components/round-buttons';
+import { GlassButton, PillButton } from '@/components/round-buttons';
 import { ABOUT_PARAGRAPHS, CREDITS, GAME_CREATOR, MANUAL_URL } from '@/ui/about';
 import { colors, font, radius, spacing } from '@/ui/theme';
 
 const LOGO = require('../../assets/images/logo.png');
 const LOGO_RATIO = 900 / 434;
-
-function Action({ icon, label, onPress, primary }: { icon: IconName; label: string; onPress: () => void; primary?: boolean }) {
-  const fg = primary ? colors.onPrimary : colors.text;
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      onPress={onPress}
-      style={({ pressed }) => [styles.action, primary && styles.actionPrimary, pressed && styles.pressed]}>
-      <MaterialCommunityIcons name={icon} size={22} color={fg} />
-      <Text style={[styles.actionText, { color: fg }]}>{label}</Text>
-    </Pressable>
-  );
-}
 
 export default function AboutScreen() {
   const router = useRouter();
@@ -68,9 +52,9 @@ export default function AboutScreen() {
       </View>
 
       <View style={styles.actions}>
-        <Action icon="book-open-variant" label="Manual do jogo (PDF)" primary onPress={() => Linking.openURL(MANUAL_URL)} />
-        <Action icon="file-document-outline" label="Ver aviso legal" onPress={() => router.push('/disclaimer')} />
-        <Action icon="help-circle-outline" label="Ver carta de suporte" onPress={() => router.push('/support')} />
+        <PillButton icon="book-open-variant" label="Manual do jogo (PDF)" primary onPress={() => Linking.openURL(MANUAL_URL)} />
+        <PillButton icon="file-document-outline" label="Ver aviso legal" onPress={() => router.push('/disclaimer')} />
+        <PillButton icon="help-circle-outline" label="Ver carta de suporte" onPress={() => router.push('/support')} />
       </View>
 
       <Text style={styles.version}>Versão {Constants.expoConfig?.version ?? '-'}</Text>
@@ -98,19 +82,5 @@ const styles = StyleSheet.create({
   },
   paragraph: { color: colors.text, fontSize: font.body, lineHeight: 22 },
   actions: { alignSelf: 'stretch', gap: spacing.sm, marginTop: spacing.md },
-  action: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing.sm,
-    paddingVertical: spacing.md,
-    borderRadius: radius.pill,
-    backgroundColor: colors.glass,
-    borderWidth: 1,
-    borderColor: colors.glassBorder,
-  },
-  actionPrimary: { backgroundColor: colors.primary, borderColor: colors.primary },
-  actionText: { fontSize: font.body, fontWeight: '700' },
-  pressed: { opacity: 0.7 },
   version: { color: colors.textMuted, fontSize: font.small, marginTop: spacing.xl, ...shadow },
 });

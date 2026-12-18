@@ -1,5 +1,5 @@
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { scoreGame } from '@/scoring';
 import type { SavedGame } from '@/store';
@@ -25,7 +25,7 @@ export function HistoryPill({ game, onOpen, onDelete }: { game: SavedGame; onOpe
         <Text style={styles.rest}>{date.rest}</Text>
         <ExpansionIcons expansions={game.expansions} size={14} />
       </View>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.players} style={styles.playersBox}>
+      <View style={styles.players}>
         {rows.length === 0 && <Text style={styles.rest}>Sem jogadores</Text>}
         {rows.map((r) => (
           <View key={r.player.id} style={styles.player}>
@@ -36,7 +36,7 @@ export function HistoryPill({ game, onOpen, onDelete }: { game: SavedGame; onOpe
             <Text style={[styles.score, r.position === 1 && styles.winner]}>{r.score.total}</Text>
           </View>
         ))}
-      </ScrollView>
+      </View>
       <IconButton icon="trash-can-outline" label="Apagar contagem" size={20} color={colors.textMuted} onPress={onDelete} />
       <MaterialCommunityIcons name="chevron-right" size={26} color={colors.textMuted} />
     </Pressable>
@@ -60,9 +60,17 @@ const styles = StyleSheet.create({
   date: { alignItems: 'center', gap: 2, minWidth: 64 },
   day: { color: colors.text, fontSize: font.title, fontWeight: '800' },
   rest: { color: colors.textMuted, fontSize: 11 },
-  playersBox: { flex: 1 },
-  players: { alignItems: 'center', gap: spacing.lg, paddingHorizontal: spacing.sm },
-  player: { alignItems: 'center', maxWidth: 110 },
+  // the players wrap onto more lines on narrow screens instead of scrolling out of sight
+  players: {
+    flex: 1,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    columnGap: spacing.md,
+    rowGap: spacing.xs,
+    paddingHorizontal: spacing.xs,
+  },
+  player: { alignItems: 'center', minWidth: 52, maxWidth: 96 },
   name: { color: colors.textMuted, fontSize: font.small, fontWeight: '600' },
   score: { color: colors.text, fontSize: font.title, fontWeight: '800' },
   winner: { color: colors.primary },

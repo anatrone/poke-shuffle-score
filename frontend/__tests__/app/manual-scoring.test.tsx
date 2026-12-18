@@ -80,8 +80,18 @@ describe('new game', () => {
 
   it('accepts at most five players', async () => {
     await renderRouter('./src/app', { initialUrl: '/new' });
-    for (let i = 0; i < 7; i++) await fireEvent.press(screen.getByLabelText('Adicionar jogador'));
+    expect(screen.getByText('Adicione pelo menos um jogador para começar')).toBeTruthy();
+    for (let i = 0; i < 5; i++) await fireEvent.press(screen.getByLabelText('Adicionar jogador'));
     expect(screen.getByText('5/5 jogadores')).toBeTruthy();
+    expect(screen.getByText('Jogador 5')).toBeTruthy();
+    // the table is full: no more names to type
+    expect(screen.queryByLabelText('Adicionar jogador')).toBeNull();
+    expect(screen.getByText(/Mesa cheia/)).toBeTruthy();
+    expect(screen.queryByText('Adicione pelo menos um jogador para começar')).toBeNull();
+
+    await fireEvent.press(screen.getByLabelText('Remover Jogador 2'));
+    expect(screen.getByText('4/5 jogadores')).toBeTruthy();
+    expect(screen.getByLabelText('Adicionar jogador')).toBeTruthy();
   });
 });
 
