@@ -281,6 +281,6 @@ describe('about, disclaimer and support', () => {
   it('shows the support card', async () => {
     await renderRouter('./src/app', { initialUrl: '/about' });
     await fireEvent.press(screen.getByLabelText('Ver carta de suporte'));
-    expect(await screen.findByLabelText('Carta de suporte do Pokémon Shuffle')).toBeTruthy();
+    expect(await screen.findByText('Equivalentes em Forest Shuffle')).toBeTruthy();
   });
 });

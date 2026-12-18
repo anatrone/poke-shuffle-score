@@ -64,6 +64,7 @@ The pipeline also generates the assets the app bundles. Run the matching script 
 | `pipeline.export_expansion_icons` | `docs/manual/legend.png` (the reskin's reference sheet) | the expansion symbols in `frontend/assets/images/expansions/` |
 | `pipeline.export_splash` | `docs/manual/cover-art.png` (the Pokémon Shuffle cover art) | the opening screen's layers in `frontend/assets/images/splash/` and their geometry in `frontend/src/ui/splash-geometry.json` |
 | `pipeline.export_home_background` | `docs/manual/home-background.jpg` (a forest painting) | the home screen's background, without letterbox bars and darker at the top and bottom, in `frontend/assets/images/home-background.jpg` |
+| `pipeline.export_support_icons` | `docs/manual/card-of-support.png` (the support card) | the card's type badges, equivalent icons and card symbols, on transparent backgrounds, in `frontend/assets/images/support/` |
 | `pipeline.export_models` | `backend/models/*.tflite` (from `pipeline.train`) | the recognition models in `frontend/assets/ml/` and their description in `frontend/src/recognition/` |
 
 Card recognition (design in [docs/recognition.md](docs/recognition.md)) starts with `uv run python -m pipeline.crop_halves`. It writes the reference crops of every card region to `backend/assets/halves/`, which is not committed.

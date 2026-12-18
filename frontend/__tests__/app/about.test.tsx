@@ -54,3 +54,19 @@ describe('legal notice', () => {
     expect(await screen.findByText('App de pontuação')).toBeTruthy();
   });
 });
+
+describe('support card', () => {
+  it('shows the card as sections with its icons', async () => {
+    await renderRouter('./src/app', { initialUrl: '/support' });
+    for (const title of ['Tipos de Pokémon/Cartas', 'Equivalentes em Forest Shuffle', 'Cartas e Expansões', 'Símbolos das cartas']) {
+      expect(screen.getByText(title)).toBeTruthy();
+    }
+    expect(screen.getByLabelText('Tipo psíquico')).toBeTruthy();
+    expect(screen.getByLabelText('Tipo fada')).toBeTruthy();
+    expect(screen.getByText('Caverna')).toBeTruthy();
+    expect(screen.getByText('Clareira de cartas')).toBeTruthy();
+    expect(screen.getByText('2ª expansão de Forest Shuffle: Woodland Edge.')).toBeTruthy();
+    expect(screen.getByLabelText('Custo em tipo de Pokébola para bônus')).toBeTruthy();
+    expect(screen.getByText(/Ocorrências no deck/)).toBeTruthy();
+  });
+});

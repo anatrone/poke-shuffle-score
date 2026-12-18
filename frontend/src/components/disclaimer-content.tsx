@@ -1,32 +1,17 @@
-import { Image } from 'expo-image';
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { LEGAL_PARAGRAPHS, SKIN_NOTE } from '@/ui/disclaimer';
 import { colors, font, radius, spacing } from '@/ui/theme';
 
-const LOGO = require('../../assets/images/logo.png');
-const LOGO_RATIO = 900 / 434;
+import { GameHeader } from './game-header';
 
 const shadow = { textShadowColor: 'rgba(0, 0, 0, 0.8)', textShadowRadius: 6 } as const;
 
 /** The legal notice: logo and author, the note on the reskin, and the legal text. */
 export function DisclaimerContent() {
-  const { width } = useWindowDimensions();
-  const logoWidth = Math.min(width * 0.6, 280);
   return (
     <View style={styles.content}>
-      <Image
-        source={LOGO}
-        accessibilityLabel="Pokémon Shuffle"
-        style={{ width: logoWidth, height: logoWidth / LOGO_RATIO }}
-        contentFit="contain"
-      />
-      <View style={styles.author}>
-        <Text style={styles.authorLine}>
-          criado por <Text style={styles.authorName}>Daniel Sas</Text>
-        </Text>
-        <Text style={styles.handle}>@sas_</Text>
-      </View>
+      <GameHeader />
 
       <Text style={styles.title} accessibilityRole="header">
         Aviso legal
@@ -55,10 +40,6 @@ export function DisclaimerContent() {
 
 const styles = StyleSheet.create({
   content: { alignItems: 'center', gap: spacing.md },
-  author: { alignItems: 'center' },
-  authorLine: { color: colors.text, fontSize: font.body, ...shadow },
-  authorName: { fontWeight: '800' },
-  handle: { color: colors.textMuted, fontSize: font.small, fontStyle: 'italic', ...shadow },
   title: { color: colors.text, fontSize: font.hero, fontWeight: '800', marginTop: spacing.lg, ...shadow },
   note: {
     alignSelf: 'stretch',
