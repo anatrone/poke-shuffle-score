@@ -16,6 +16,7 @@ import { addPlayer, removePlayer, renamePlayer, setPokecentro, useGame, useGameS
 import { pokecentroOptions } from '@/ui/field-summary';
 import { CARD_RATIO } from '@/ui/card-geometry';
 import { pluralize } from '@/ui/format';
+import { tileName } from '@/ui/picker';
 import { cellWidth, FIELD_COLUMNS, MAX_CONTENT_WIDTH } from '@/ui/responsive';
 import { colors, font, radius, spacing } from '@/ui/theme';
 
@@ -47,11 +48,9 @@ function HostTile({ host, warning, onPress, width }: TileProps) {
         <CardBack cardWidth={cardWidth} />
       )}
       <Text style={styles.tileName} numberOfLines={1}>
-        {name.replace('Ginásio de ', '')}
+        {tileName(name)}
       </Text>
-      <Text style={styles.tileInfo}>
-        {pluralize(pokemon, 'carta', 'cartas')}
-      </Text>
+      <Text style={styles.tileInfo}>{pluralize(pokemon, 'carta', 'cartas')}</Text>
       {warning && (
         <View style={styles.warning}>
           <MaterialCommunityIcons name="alert" size={16} color={colors.warning} />
@@ -188,7 +187,7 @@ export default function FieldScreen() {
                       key={h.id}
                       host={h}
                       width={tileWidth}
-                        warning={placementProblems(solo, index).length > 0}
+                      warning={placementProblems(solo, index).length > 0}
                       onPress={() => openHost(h.id)}
                     />
                   );

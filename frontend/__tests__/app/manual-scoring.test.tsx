@@ -2,7 +2,7 @@ import { act, fireEvent, screen, within } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
 import { Alert, type AlertButton, Dimensions, StyleSheet } from 'react-native';
 
-import { catalog } from '@/catalog';
+import { catalog, type Expansion } from '@/catalog';
 import { addHost, addToSlot, createGame, useGameStore, type SavedGame } from '@/store';
 import { cellWidth, MAX_CONTENT_WIDTH } from '@/ui/responsive';
 
@@ -121,6 +121,40 @@ describe('field and gym editor', () => {
     expect(await screen.findByLabelText('Cima: Hoothoot')).toBeTruthy();
     expect(useGameStore.getState().games[game.id].players[0].hosts[0].slots.top).toHaveLength(1);
     expect(screen.getByText('Hoothoot')).toBeTruthy();
+  });
+
+  /** Opens the top slot picker of a Pewter gym in a game with these expansions. */
+  async function openTop(expansions?: Expansion[]) {
+    const created = createGame(['Ana'], new Date(), expansions);
+    const [game, hostId] = addHost(created, created.players[0].id, '010');
+    seed(game);
+    await renderRouter('./src/app', { initialUrl: `/game/${game.id}/host/${hostId}?player=${game.players[0].id}` });
+    await fireEvent.press(await screen.findByLabelText('Adicionar carta em Cima'));
+    expect(await screen.findByText('Tipos')).toBeTruthy();
+  }
+
+  it('hides the league filter when the game plays only the base game', async () => {
+    await openTop([]);
+    expect(screen.queryByText('Ligas')).toBeNull();
+  });
+
+  it('filters the picker by type and by league', async () => {
+    await openTop();
+    expect(screen.getByText('Ligas')).toBeTruthy();
+    const count = () => Number(/\d+/.exec(String(screen.getByText(/cartas? disponíve/).props.children))![0]);
+    const before = count();
+    expect(screen.getAllByLabelText(/^Hoothoot/).length).toBeGreaterThan(0);
+    expect(screen.queryByLabelText('Limpar filtros')).toBeNull();
+
+    await fireEvent.press(screen.getByRole('checkbox', { name: 'Inseto' }));
+    expect(screen.getByRole('checkbox', { name: 'Inseto' })).toBeChecked();
+    expect(screen.queryAllByLabelText(/^Hoothoot/)).toHaveLength(0);
+    expect(count()).toBeLessThan(before);
+
+    await fireEvent.press(screen.getByLabelText('Limpar filtros'));
+    expect(count()).toBe(before);
+    await fireEvent.press(screen.getByRole('checkbox', { name: 'Liga Johto' }));
+    expect(count()).toBeLessThan(before);
   });
 
   it('adds a Pokédex', async () => {

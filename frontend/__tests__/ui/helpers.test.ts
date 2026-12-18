@@ -1,11 +1,12 @@
-import { CatalogIndex } from '@/catalog';
+import { CatalogIndex, EXPANSIONS } from '@/catalog';
 import type { PlayerScore } from '@/scoring';
 import { addHost, addToSlot, createGame } from '@/store';
 import { CARD_RATIO, halfCrop } from '@/ui/card-geometry';
 import { hostPoints, pokecentroOptions } from '@/ui/field-summary';
 import { formatDateTime, pluralize } from '@/ui/format';
+import { TYPE_LABELS } from '@/ui/glossary';
 import { crossLayout } from '@/ui/host-layout';
-import { pickerColumns, pickerOptions, usedCards } from '@/ui/picker';
+import { pickerColumns, pickerExpansions, pickerOptions, pickerTypes, tileName, usedCards } from '@/ui/picker';
 import { ranking } from '@/ui/ranking';
 
 const index = new CatalogIndex();
@@ -122,6 +123,45 @@ describe('picker', () => {
     expect(pickerOptions(index, 'top', 'p012_v1', createGame([])).map((o) => o.cardId)).toEqual(['p012_v1']);
     const all = pickerOptions(index, 'top', '', game).map((o) => o.species.name);
     expect(all).toEqual([...all].sort((x, y) => x.localeCompare(y, 'pt-BR')));
+  });
+
+  it('filters by Pokémon type and by expansion', () => {
+    const bugs = pickerOptions(index, 'top', '', game, undefined, { types: new Set(['inseto']) });
+    expect(bugs.length).toBeGreaterThan(0);
+    expect(bugs.every((o) => o.species.types?.includes('inseto'))).toBe(true);
+    const bugsOrGrass = pickerOptions(index, 'top', '', game, undefined, { types: new Set(['inseto', 'planta']) });
+    expect(bugsOrGrass.length).toBeGreaterThan(bugs.length);
+    const johto = pickerOptions(index, 'left', '', game, undefined, { expansions: new Set(['johto']) });
+    expect(johto.length).toBeGreaterThan(0);
+    expect(johto.every((o) => index.card(o.cardId).expansion === 'johto' && o.expansions.join() === 'johto')).toBe(true);
+    // the filters add up with the search
+    expect(pickerOptions(index, 'top', 'hoothoot', game, undefined, { types: new Set(['inseto']) })).toEqual([]);
+    // empty sets filter nothing
+    const none = { types: new Set<string>(), expansions: new Set<never>() };
+    expect(pickerOptions(index, 'top', '', game, undefined, none)).toEqual(pickerOptions(index, 'top', '', game));
+  });
+
+  it('shortens gym and arena names under the tiles', () => {
+    expect(tileName('Ginásio de Pewter')).toBe('Pewter');
+    expect(tileName('Arena de batalha de Fogo')).toBe('Arena de Fogo');
+    expect(tileName('Hoothoot')).toBe('Hoothoot');
+  });
+
+  it('offers type chips sorted by label, and league chips only when there is more than one', () => {
+    const types = pickerTypes(pickerOptions(index, 'left', '', game));
+    expect(types).toContain('fogo');
+    // gyms have no Pokémon type; battle arenas stand for theirs
+    expect(pickerTypes(pickerOptions(index, 'tree', '', game))).toEqual(['fogo', 'planta', 'venenoso']);
+    const poison = pickerOptions(index, 'tree', '', game, undefined, { types: new Set(['venenoso']) });
+    expect(new Set(poison.map((o) => o.speciesKey))).toEqual(new Set(['arena_veneno']));
+    expect(pickerTypes(pickerOptions(index, 'tree', '', createGame(['Bia'], new Date(), [])))).toEqual([]);
+    expect(new Set(types).size).toBe(types.length);
+    expect(types).toEqual([...types].sort((a, b) => (TYPE_LABELS[a] ?? a).localeCompare(TYPE_LABELS[b] ?? b, 'pt-BR')));
+    expect(pickerExpansions(pickerOptions(index, 'left', '', game))).toEqual(
+      EXPANSIONS.filter((e) => pickerOptions(index, 'left', '', game, undefined, { expansions: new Set([e]) }).length > 0),
+    );
+    const kantoOnly = createGame(['Bia'], new Date(), []);
+    expect(pickerExpansions(pickerOptions(index, 'left', '', kantoOnly))).toEqual([]);
   });
 });
 

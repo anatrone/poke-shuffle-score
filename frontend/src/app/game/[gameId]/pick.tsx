@@ -4,16 +4,27 @@ import { useMemo, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { CatalogIndex, type HalfPosition, type Slot } from '@/catalog';
+import { CatalogIndex, type Expansion, type HalfPosition, type Slot } from '@/catalog';
 import { CardBack, CardImage } from '@/components/card-image';
+import { ExpansionRow, TypeRow } from '@/components/filter-chips';
 import { ForestBackground } from '@/components/forest-background';
 import { GlassButton } from '@/components/round-buttons';
 import { addToSlot, replaceInSlot, setHostCard, useGame, useGameStore } from '@/store';
-import { pickerColumns, pickerOptions, SLOT_LABELS, type PickerOption } from '@/ui/picker';
+import { toggle } from '@/ui/glossary';
+import {
+  pickerColumns,
+  pickerExpansions,
+  pickerOptions,
+  pickerTypes,
+  SLOT_LABELS,
+  tileName,
+  type PickerOption,
+} from '@/ui/picker';
 import { colors, font, radius, spacing } from '@/ui/theme';
 
 const index = new CatalogIndex();
 const POSITIONS: HalfPosition[] = ['tree', 'top', 'bottom', 'left', 'right'];
+const NONE = new Set<never>();
 
 type Params = { gameId: string; player: string; host: string; slot: string; index?: string };
 
@@ -26,6 +37,8 @@ export default function PickerScreen() {
   const update = useGameStore((s) => s.update);
   const addHost = useGameStore((s) => s.addHost);
   const [query, setQuery] = useState('');
+  const [types, setTypes] = useState<ReadonlySet<string>>(NONE);
+  const [expansions, setExpansions] = useState<ReadonlySet<Expansion>>(NONE);
   const position = (POSITIONS.includes(params.slot as HalfPosition) ? params.slot : 'tree') as HalfPosition;
   // when replacing a card, that card becomes free again
   const replaced = useMemo(() => {
@@ -33,10 +46,19 @@ export default function PickerScreen() {
     const host = game.players.find((p) => p.id === params.player)?.hosts.find((h) => h.id === params.host);
     return host?.slots[position as Slot][Number(params.index)];
   }, [game, params.player, params.host, params.index, position]);
+  // every free card of this position: the chips offer only the types and leagues found here
+  const all = useMemo(() => (game ? pickerOptions(index, position, '', game, replaced) : []), [game, position, replaced]);
+  const typeChoices = useMemo(() => pickerTypes(all), [all]);
+  const expansionChoices = useMemo(() => pickerExpansions(all), [all]);
   const options = useMemo(
-    () => (game ? pickerOptions(index, position, query, game, replaced) : []),
-    [game, position, query, replaced],
+    () => (game ? pickerOptions(index, position, query, game, replaced, { types, expansions }) : []),
+    [game, position, query, replaced, types, expansions],
   );
+  const filtered = types.size + expansions.size > 0;
+  const clearFilters = () => {
+    setTypes(NONE);
+    setExpansions(NONE);
+  };
   const replacing = params.index !== undefined;
   // a gym is replaced unless it is a new one; a slot card is replaced when the menu said so
   const title =
@@ -101,7 +123,7 @@ export default function PickerScreen() {
       <CardImage cardId={item.cardId} position={position} cardWidth={cardWidth} />
       <View style={styles.nameRow}>
         <Text style={styles.name} numberOfLines={1}>
-          {item.species.name.replace('Ginásio de ', '')}
+          {tileName(item.species.name)}
         </Text>
         {item.available > 1 && (
           <View style={styles.copies}>
@@ -132,6 +154,14 @@ export default function PickerScreen() {
           </Pressable>
         )}
       </View>
+      {expansionChoices.length > 0 && (
+        <ExpansionRow
+          expansions={expansionChoices}
+          selected={expansions}
+          onToggle={(e) => setExpansions(toggle(expansions, e))}
+        />
+      )}
+      {typeChoices.length > 0 && <TypeRow types={typeChoices} selected={types} onToggle={(t) => setTypes(toggle(types, t))} />}
       {position === 'tree' && (
         <Pressable
           accessibilityRole="button"
@@ -146,7 +176,14 @@ export default function PickerScreen() {
           <MaterialCommunityIcons name="chevron-right" size={24} color={colors.primary} />
         </Pressable>
       )}
-      <Text style={styles.count}>{options.length === 1 ? '1 carta disponível' : `${options.length} cartas disponíveis`}</Text>
+      <View style={styles.countRow}>
+        <Text style={styles.count}>{options.length === 1 ? '1 carta disponível' : `${options.length} cartas disponíveis`}</Text>
+        {filtered && (
+          <Pressable accessibilityRole="button" accessibilityLabel="Limpar filtros" hitSlop={8} onPress={clearFilters}>
+            <Text style={styles.clear}>Limpar filtros</Text>
+          </Pressable>
+        )}
+      </View>
     </View>
   );
 
@@ -206,7 +243,9 @@ const styles = StyleSheet.create({
   pokedexBody: { flex: 1 },
   pokedexText: { color: colors.text, fontSize: font.body + 1, fontWeight: '800' },
   pokedexHint: { color: colors.textMuted, fontSize: font.small },
-  count: { color: colors.textMuted, fontSize: font.small, fontWeight: '700', ...shadow },
+  countRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  count: { flex: 1, color: colors.textMuted, fontSize: font.small, fontWeight: '700', ...shadow },
+  clear: { color: colors.primary, fontSize: font.small, fontWeight: '800', ...shadow },
   list: { padding: spacing.lg, paddingTop: spacing.md, gap: spacing.sm },
   tile: {
     padding: TILE_PADDING,
