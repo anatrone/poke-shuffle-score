@@ -156,6 +156,14 @@ it('asks to frame again when no Gym was read', async () => {
   expect(screen.getByLabelText('Capturar Ginásio')).not.toBeDisabled();
 });
 
+it('adds nothing when the Gym region shows no Gym', async () => {
+  const game = seed();
+  await openScanner(game);
+  await capture(votesAfter(CAPTURE_FRAMES, EMPTY), CAPTURE_FRAMES);
+  expect(await screen.findByText(/Não encontrei o Ginásio/)).toBeTruthy();
+  expect(useGameStore.getState().games[game.id].players[0].hosts).toHaveLength(0);
+});
+
 it('switches player, and opens the results and the field', async () => {
   let game = createGame(['Ana', 'Bia']);
   useGameStore.setState({ games: { [game.id]: game } });
