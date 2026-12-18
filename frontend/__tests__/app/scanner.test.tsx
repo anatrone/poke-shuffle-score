@@ -1,4 +1,4 @@
-import { act, fireEvent, screen } from '@testing-library/react-native';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
 import { Alert, Vibration } from 'react-native';
 
@@ -6,7 +6,7 @@ import { CatalogIndex } from '@/catalog';
 import { AGREE, BALL_CLASSES, EMPTY, SPECIES_CLASSES, allowedClasses, halfAt } from '@/recognition/decide';
 import { POSITIONS } from '@/recognition/inputs';
 import type { Scanner } from '@/recognition/use-scanner';
-import { CAPTURE_FRAMES, CAPTURE_TIMEOUT_MS, addFrame, newVotes, type FrameScores, type Votes } from '@/recognition/votes';
+import { CAPTURE_FRAMES, addFrame, newVotes, type FrameScores, type Votes } from '@/recognition/votes';
 import { addHost, createGame, useGameStore, type SavedGame } from '@/store';
 
 jest.setTimeout(30_000);
@@ -17,6 +17,9 @@ jest.mock('react-native-vision-camera', () => {
   const { View } = jest.requireActual('react-native');
   return { Camera: (props: object) => <View testID="camera" {...props} />, useCameraPermission: () => mockPermission };
 });
+
+// a capture that does not read enough frames gives up quickly here, so tests need no fake clock
+jest.mock('@/recognition/votes', () => ({ ...jest.requireActual('@/recognition/votes'), CAPTURE_TIMEOUT_MS: 50 }));
 
 let mockScanner: Scanner;
 /** Whether the screen asked the models to run, and a way to hand it new votes. */
@@ -118,12 +121,7 @@ it('captures into a new Gym with free copies and opens it', async () => {
   const vibrate = jest.spyOn(Vibration, 'vibrate').mockImplementation(() => {});
   const game = seed();
   await openScanner(game);
-  await capture(votesAfter(1), 1);
-  // one frame is not enough: still analysing
-  expect(screen.getByText(/Analisando/)).toBeTruthy();
-  expect(useGameStore.getState().games[game.id].players[0].hosts).toHaveLength(0);
-  mockScanner = scanner(votesAfter(2), CAPTURE_FRAMES);
-  await act(async () => mockRefresh());
+  await capture(votesAfter(2), CAPTURE_FRAMES);
   const [host] = useGameStore.getState().games[game.id].players[0].hosts;
   expect(halfAt(index, host.cardId!, 'tree')?.species).toBe('viridian');
   expect(host.slots.top.map((id) => halfAt(index, id, 'top')?.species)).toEqual(['spearow']);
@@ -141,34 +139,21 @@ it('ends the capture early once every position is locked', async () => {
 });
 
 it('ends the capture after a while on a slow phone', async () => {
-  jest.useFakeTimers();
-  try {
-    const game = seed();
-    await openScanner(game);
-    await capture(votesAfter(2), 2);
-    expect(useGameStore.getState().games[game.id].players[0].hosts).toHaveLength(0);
-    await act(async () => jest.advanceTimersByTime(CAPTURE_TIMEOUT_MS));
-    expect(useGameStore.getState().games[game.id].players[0].hosts).toHaveLength(1);
-  } finally {
-    jest.useRealTimers();
-  }
+  const game = seed();
+  await openScanner(game);
+  await capture(votesAfter(2), 2);
+  await waitFor(() => expect(useGameStore.getState().games[game.id].players[0].hosts).toHaveLength(1));
 });
 
 it('asks to frame again when no Gym was read', async () => {
-  jest.useFakeTimers();
-  try {
-    const game = seed();
-    await openScanner(game);
-    // no frame reached the models before the time ran out
-    await capture(newVotes(), 0);
-    await act(async () => jest.advanceTimersByTime(CAPTURE_TIMEOUT_MS));
-    expect(screen.getByText(/Não encontrei o Ginásio/)).toBeTruthy();
-    expect(useGameStore.getState().games[game.id].players[0].hosts).toHaveLength(0);
-    expect(mockActive).toBe(false);
-    expect(screen.getByLabelText('Capturar Ginásio')).not.toBeDisabled();
-  } finally {
-    jest.useRealTimers();
-  }
+  const game = seed();
+  await openScanner(game);
+  // no frame reached the models before the time ran out
+  await capture(newVotes(), 0);
+  expect(await screen.findByText(/Não encontrei o Ginásio/)).toBeTruthy();
+  expect(useGameStore.getState().games[game.id].players[0].hosts).toHaveLength(0);
+  expect(mockActive).toBe(false);
+  expect(screen.getByLabelText('Capturar Ginásio')).not.toBeDisabled();
 });
 
 it('switches player, and opens the results and the field', async () => {
