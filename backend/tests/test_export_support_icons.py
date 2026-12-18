@@ -17,7 +17,7 @@ def test_committed_icons_are_up_to_date():
 def test_every_icon_is_there(icons):
     types = [name for _, names in sup.TYPE_ROWS for name in names]
     assert len(types) == 14
-    assert {f"type-{t}" for t in types} | {f"equivalent-{e}" for e in sup.EQUIVALENTS} | {
+    assert {f"type-{t}" for t in [*types, "dragao"]} | {f"equivalent-{e}" for e in sup.EQUIVALENTS} | {
         f"symbol-{s}" for s in sup.SYMBOLS
     } == set(icons)
 
@@ -45,6 +45,7 @@ def test_type_badges_have_their_colour(icons):
     assert 20 < hue(icons["type-eletrico"]) < 35  # yellow
     assert 40 < hue(icons["type-planta"]) < 80  # green
     assert hue(icons["type-fogo"]) < 20  # orange
+    assert 95 < hue(icons["type-dragao"]) < 125  # blue, from the Mew card
 
 
 def test_symbols_keep_their_shape(icons):

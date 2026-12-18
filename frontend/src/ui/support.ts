@@ -26,6 +26,12 @@ export const SUPPORT_TYPES: SupportType[] = [
   { key: 'fada', label: 'fada', icon: require('../../assets/images/support/type-fada.png') },
 ];
 
+/** Every type badge by catalog key: the support card's fourteen, and the dragon from Mew's card. */
+export const TYPE_ICONS: Record<string, number> = {
+  ...Object.fromEntries(SUPPORT_TYPES.map((t) => [t.key, t.icon])),
+  dragao: require('../../assets/images/support/type-dragao.png'),
+};
+
 export interface Equivalent {
   pokemon: string;
   forest: string;

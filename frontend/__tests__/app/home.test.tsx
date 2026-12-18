@@ -69,6 +69,22 @@ describe('glossary', () => {
     expect(screen.getByText('Nenhuma carta com esses filtros.')).toBeTruthy();
   });
 
+  it('filters by type and clears every filter at once', async () => {
+    await renderRouter('./src/app', { initialUrl: '/glossary' });
+    expect(screen.queryByLabelText('Limpar filtros')).toBeNull();
+
+    await fireEvent.press(screen.getByLabelText('Dragão'));
+    expect(screen.getByText('1 carta')).toBeTruthy();
+    expect(screen.getByLabelText('Mew e Mewtwo (es01)')).toBeTruthy();
+
+    await fireEvent.press(screen.getByLabelText('Esquerda e direita'));
+    expect(screen.getByLabelText('Esquerda e direita')).toBeChecked();
+    await fireEvent.press(screen.getByLabelText('Limpar filtros'));
+    expect(screen.getByText(label(ENTRIES))).toBeTruthy();
+    expect(screen.getByLabelText('Dragão')).not.toBeChecked();
+    expect(screen.getByLabelText('Esquerda e direita')).not.toBeChecked();
+  });
+
   it('opens a card full screen', async () => {
     await renderRouter('./src/app', { initialUrl: '/glossary' });
     await act(async () => {

@@ -5,6 +5,9 @@ content as text, with the icons cut out of the picture: the 14 Pokémon types, t
 Shuffle equivalents (Pokécentro, Ginásio...), and the symbols printed on the cards. Each is
 matted against the panel behind it and written to frontend/assets/images/support/<name>.png.
 
+The dragon type is not on the support card: only Mew and Mewtwo have it, so its badge is cut
+from their card (ES01) instead.
+
 Usage: uv run python -m pipeline.export_support_icons [--check]
 With --check nothing is written; the exit code is 1 when an output is missing or stale.
 """
@@ -22,6 +25,9 @@ from pipeline.export_app_icon import is_current
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "docs" / "manual" / "card-of-support.png"
 OUT = ROOT / "frontend" / "assets" / "images" / "support"
+DRAGON_SOURCE = ROOT / "backend" / "assets" / "cards" / "horizontal" / "promotional_cards" / "pokemon_shuffle_card_es01.png"
+# Mew's badge on ES01 (560x870), radius about 26.
+DRAGON_CENTRE = (45, 648)
 
 # The type badges: two rows of seven circles (radius about 25), named as the catalog does.
 TYPE_ROWS = (
@@ -142,11 +148,14 @@ def badge(image: np.ndarray, cx: float, cy: float) -> np.ndarray:
     return rgba[max(s0, 0) : s1 + 1, max(t0, 0) : t1 + 1]
 
 
-def render(image: np.ndarray) -> dict[str, np.ndarray]:
+def render(image: np.ndarray, dragon_card: np.ndarray | None = None) -> dict[str, np.ndarray]:
     out: dict[str, np.ndarray] = {}
     for cy, names in TYPE_ROWS:
         for cx, name in zip(TYPE_X, names):
             out[f"type-{name}"] = square(badge(image, cx, cy), TYPE_SIZE)
+    if dragon_card is None:
+        dragon_card = load(DRAGON_SOURCE)
+    out["type-dragao"] = square(badge(dragon_card, *DRAGON_CENTRE), TYPE_SIZE)
     for name, (cx, cy) in EQUIVALENTS.items():
         box = (cx - EQUIVALENT_HALF, cy - EQUIVALENT_HALF, cx + EQUIVALENT_HALF, cy + EQUIVALENT_HALF)
         out[f"equivalent-{name}"] = square(cut(image, box, "largest"), EQUIVALENT_SIZE)
