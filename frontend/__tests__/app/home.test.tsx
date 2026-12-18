@@ -36,12 +36,12 @@ describe('home', () => {
     expect(await screen.findByLabelText('Bia, 0 pontos')).toBeTruthy();
   });
 
-  it('shows three players in a history pill and counts the rest', async () => {
+  it('shows two players in a history pill and counts the rest', async () => {
     seed(createGame(['Ana', 'Bia', 'Caio', 'Duda', 'Edu']));
     await renderRouter('./src/app', { initialUrl: '/' });
-    expect(screen.getByText('+2')).toBeTruthy();
-    expect(screen.getByLabelText('e mais 2')).toBeTruthy();
-    expect(screen.queryByText(/Duda/)).toBeNull();
+    expect(screen.getByText('+3')).toBeTruthy();
+    expect(screen.getByLabelText('e mais 3')).toBeTruthy();
+    expect(screen.queryByText(/Caio/)).toBeNull();
   });
 
   it('cannot go back to a game when there is none', async () => {

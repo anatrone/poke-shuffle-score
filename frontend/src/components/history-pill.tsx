@@ -11,7 +11,7 @@ import { IconButton } from './buttons';
 import { ExpansionIcons } from './expansion-icons';
 
 /** Players shown in a pill, by rank; the rest are counted. */
-const SHOWN_PLAYERS = 3;
+const SHOWN_PLAYERS = 2;
 
 /** A saved game in the home history: date, expansions, players by rank, and its score. */
 export function HistoryPill({ game, onOpen, onDelete }: { game: SavedGame; onOpen: () => void; onDelete: () => void }) {

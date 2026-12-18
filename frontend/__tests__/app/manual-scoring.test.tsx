@@ -39,7 +39,6 @@ function geodudeCard(): string {
 
 beforeEach(() => {
   useGameStore.setState({ ...initial, games: {}, disclaimerAccepted: true, hydrated: true }, true);
-
 });
 
 describe('first launch', () => {
@@ -103,7 +102,7 @@ describe('field and gym editor', () => {
     await fireEvent.press(screen.getByLabelText('Adicionar Ginásio'));
     await fireEvent.changeText(await screen.findByLabelText('Buscar carta'), 'cerulean');
     await fireEvent.press(screen.getAllByLabelText(/^Ginásio de Cerulean/)[0]);
-    expect(await screen.findByLabelText('Trocar Ginásio')).toBeTruthy();
+    expect(await screen.findByLabelText('Opções do Ginásio Ginásio de Cerulean')).toBeTruthy();
     const host = useGameStore.getState().games[game.id].players[0].hosts[0];
     expect(screen).toHavePathname(`/game/${game.id}/host/${host.id}`);
     expect(screen.getByText('Ginásio de Cerulean')).toBeTruthy();
@@ -121,7 +120,7 @@ describe('field and gym editor', () => {
     await renderRouter('./src/app', { initialUrl: `/game/${game.id}` });
     await fireEvent.press(screen.getByLabelText('Adicionar Ginásio'));
     await fireEvent.press(await screen.findByLabelText('Pokédex (carta virada para baixo)'));
-    expect(await screen.findByText('Uma Pokédex não pontua sozinha.')).toBeTruthy();
+    expect(await screen.findByText('Toque no + de um lado para encaixar uma carta.')).toBeTruthy();
     expect(screen.getByTestId('card-back')).toBeTruthy();
     expect(useGameStore.getState().games[game.id].players[0].hosts[0].cardId).toBeNull();
   });
@@ -129,7 +128,8 @@ describe('field and gym editor', () => {
   it('shows points per gym and lets the player change the Pokécentro', async () => {
     const { game } = sampleGame();
     await renderRouter('./src/app', { initialUrl: `/game/${game.id}` });
-    expect(screen.getByLabelText('Ginásio de Pewter, 5 pontos')).toBeTruthy();
+    expect(screen.getByLabelText('Ginásio de Pewter, 1 carta')).toBeTruthy();
+    expect(screen.queryByText(/pts ·/)).toBeNull();
     // three gyms across: the tiles share the row's width
     const { width } = Dimensions.get('window');
     const row = Math.min(width, MAX_CONTENT_WIDTH + 32);
@@ -170,24 +170,34 @@ describe('field and gym editor', () => {
   it('replaces, stacks and removes cards from the slot menu', async () => {
     const { game, ana, hostId } = sampleGame();
     await renderRouter('./src/app', { initialUrl: `/game/${game.id}/host/${hostId}?player=${ana}` });
-    expect(screen.getByText('5')).toBeTruthy();
+    // no points here: the cards in the gym, counted
+    expect(screen.getByText('1 carta')).toBeTruthy();
+    expect(screen.queryByText('Pontos')).toBeNull();
 
-    answerAlert('Trocar');
     await fireEvent.press(screen.getByLabelText('Cima: Geodude'));
+    await fireEvent.press(screen.getByLabelText('Trocar'));
     await fireEvent.changeText(await screen.findByLabelText('Buscar carta'), 'natu');
     await fireEvent.press(screen.getAllByLabelText(/^Natu/)[0]);
     expect(await screen.findByLabelText('Cima: Natu')).toBeTruthy();
 
-    answerAlert('Empilhar outra');
     await fireEvent.press(screen.getByLabelText('Cima: Natu'));
+    await fireEvent.press(screen.getByLabelText('Empilhar outra'));
     await fireEvent.changeText(await screen.findByLabelText('Buscar carta'), 'togepi');
     await fireEvent.press(screen.getAllByLabelText(/^Togepi/)[0]);
     expect(await screen.findByLabelText('Cima: Natu, Togepi')).toBeTruthy();
     expect(screen.getByText('×2')).toBeTruthy();
 
-    answerAlert('Remover');
     await fireEvent.press(screen.getByLabelText('Cima: Natu, Togepi'));
+    await fireEvent.press(screen.getByLabelText('Remover'));
     expect(screen.getByLabelText('Cima: Natu')).toBeTruthy();
+
+    // tapped by mistake: Cancelar leaves the slot as it was
+    await fireEvent.press(screen.getByLabelText('Cima: Natu'));
+    expect(screen.getByText('Cima de Ginásio de Pewter')).toBeTruthy();
+    await fireEvent.press(screen.getByLabelText('Cancelar'));
+    expect(screen.queryByText('Cima de Ginásio de Pewter')).toBeNull();
+    expect(useGameStore.getState().games[game.id].players[0].hosts[0].slots.top).toHaveLength(1);
+    expect(screen).toHavePathname(`/game/${game.id}/host/${hostId}`);
   });
 
   it('warns about invalid stacks', async () => {
@@ -200,10 +210,16 @@ describe('field and gym editor', () => {
   it('changes the gym card and removes the gym', async () => {
     const { game, ana, hostId } = sampleGame();
     await renderRouter('./src/app', { initialUrl: `/game/${game.id}/host/${hostId}?player=${ana}` });
+    // tapped by mistake: Cancelar keeps the gym
+    await fireEvent.press(screen.getByLabelText('Opções do Ginásio Ginásio de Pewter'));
+    await fireEvent.press(screen.getByLabelText('Cancelar'));
+    expect(screen).toHavePathname(`/game/${game.id}/host/${hostId}`);
+
+    await fireEvent.press(screen.getByLabelText('Opções do Ginásio Ginásio de Pewter'));
     await fireEvent.press(screen.getByLabelText('Trocar Ginásio'));
     await fireEvent.changeText(await screen.findByLabelText('Buscar carta'), 'cinnabar');
     await fireEvent.press(screen.getAllByLabelText(/^Ginásio de Cinnabar/)[0]);
-    expect(await screen.findByText('Ginásio de Cinnabar')).toBeTruthy();
+    expect(await screen.findByLabelText('Opções do Ginásio Ginásio de Cinnabar')).toBeTruthy();
 
     answerAlert('Remover');
     await fireEvent.press(screen.getByLabelText('Remover Ginásio'));

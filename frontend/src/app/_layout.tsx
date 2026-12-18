@@ -31,7 +31,7 @@ export default function RootLayout() {
           <Stack.Screen name="index" options={{ title: 'Poke Shuffle Score', headerShown: false }} />
           <Stack.Screen name="new" options={{ title: 'Nova contagem', headerShown: false }} />
           <Stack.Screen name="game/[gameId]/index" options={{ title: 'Campo', headerShown: false }} />
-          <Stack.Screen name="game/[gameId]/host/[hostId]" options={{ title: 'Ginásio' }} />
+          <Stack.Screen name="game/[gameId]/host/[hostId]" options={{ title: 'Ginásio', headerShown: false }} />
           <Stack.Screen name="game/[gameId]/pick" options={{ title: 'Escolher carta', presentation: 'modal' }} />
           <Stack.Screen name="game/[gameId]/results" options={{ title: 'Resultado' }} />
           <Stack.Screen name="about" options={{ title: 'Sobre' }} />

@@ -102,7 +102,7 @@ it('confirms into a new Gym with free copies and opens it', async () => {
   expect(halfAt(index, host.cardId!, 'tree')?.species).toBe('viridian');
   expect(host.slots.top.map((id) => halfAt(index, id, 'top')?.species)).toEqual(['spearow']);
   expect(host.slots.left).toEqual([]);
-  expect(await screen.findByLabelText('Trocar Ginásio')).toBeTruthy(); // the host editor
+  expect(await screen.findByLabelText(/^Opções do Ginásio/)).toBeTruthy(); // the host editor
 });
 
 it('confirms by itself once every position is locked', async () => {
@@ -112,7 +112,7 @@ it('confirms by itself once every position is locked', async () => {
   await openScanner(game);
   expect(vibrate).toHaveBeenCalled();
   expect(useGameStore.getState().games[game.id].players[0].hosts).toHaveLength(1);
-  expect(await screen.findByLabelText('Trocar Ginásio')).toBeTruthy();
+  expect(await screen.findByLabelText(/^Opções do Ginásio/)).toBeTruthy();
 });
 
 it('warns when every copy of a card is already placed', async () => {

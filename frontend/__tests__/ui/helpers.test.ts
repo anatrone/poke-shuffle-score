@@ -23,6 +23,12 @@ describe('halfCrop', () => {
   });
 });
 
+it('crossLayout also fits the height: two card heights and two gaps', () => {
+  const { cardWidth, gap } = crossLayout(358, 450);
+  expect(cardWidth * CARD_RATIO * 2 + gap * 2).toBeLessThanOrEqual(450);
+  expect(cardWidth).toBeLessThan(crossLayout(358).cardWidth);
+});
+
 it('crossLayout fits two card widths and two gaps', () => {
   const { cardWidth, gap } = crossLayout(358);
   expect(cardWidth * 2 + gap * 2).toBeLessThanOrEqual(358);
@@ -68,7 +74,12 @@ describe('picker', () => {
   game = addToSlot(game, ana, hostId, 'top', '114');
 
   it('counts placed cards', () => {
-    expect(usedCards(game)).toEqual(new Map([['001', 1], ['114', 2]]));
+    expect(usedCards(game)).toEqual(
+      new Map([
+        ['001', 1],
+        ['114', 2],
+      ]),
+    );
   });
 
   it('lists only cards with a half for the position', () => {
