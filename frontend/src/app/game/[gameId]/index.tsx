@@ -5,7 +5,7 @@ import { Alert, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'rea
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { CatalogIndex } from '@/catalog';
-import { IconButton } from '@/components/buttons';
+import { Button, IconButton } from '@/components/buttons';
 import { CardBack, CardImage } from '@/components/card-image';
 import { NameModal } from '@/components/name-modal';
 import { PlayerChips } from '@/components/player-chips';
@@ -132,6 +132,12 @@ export default function FieldScreen() {
               <Text style={styles.tileName}>Ginásio</Text>
             </Pressable>
           </ScrollView>
+          <Button
+            label="Escanear Ginásio"
+            icon="line-scan"
+            onPress={() => router.push({ pathname: '/game/[gameId]/scan', params: { gameId: game.id, player: player.id } })}
+            style={styles.scan}
+          />
           <View style={styles.bar}>
             <Pressable
               accessibilityRole="button"
@@ -215,6 +221,7 @@ const styles = StyleSheet.create({
   tileName: { color: colors.text, fontSize: font.small, fontWeight: '700' },
   tileInfo: { color: colors.textMuted, fontSize: font.small },
   warning: { position: 'absolute', top: spacing.xs, right: spacing.xs },
+  scan: { marginHorizontal: spacing.lg, marginBottom: spacing.md },
   bar: {
     flexDirection: 'row',
     alignItems: 'center',

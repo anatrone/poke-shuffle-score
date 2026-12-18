@@ -63,4 +63,15 @@ describe('app.json', () => {
       android: { enableMinifyInReleaseBuilds: true, enableShrinkResourcesInReleaseBuilds: true, useLegacyPackaging: true },
     });
   });
+
+  it('asks for the camera', () => {
+    const { expo } = require('../app.json') as { expo: { android: { permissions: string[] } } };
+    expect(expo.android.permissions).toEqual(['android.permission.CAMERA']);
+  });
+
+  it('targets Android 8.0+: the scanner reads camera frames from hardware buffers (API 26)', () => {
+    const { expo } = require('../app.json') as { expo: { plugins: (string | [string, unknown])[] } };
+    const plugin = expo.plugins.find((p) => Array.isArray(p) && p[0] === 'expo-build-properties');
+    expect(plugin?.[1]).toMatchObject({ android: { minSdkVersion: 26 } });
+  });
 });

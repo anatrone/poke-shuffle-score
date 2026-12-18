@@ -75,6 +75,17 @@ When the model's confidence is at least 0.9, species are right in 194/194 region
 
 With exact alignment, the six Pokéball mistakes are Safari Ball instead of Park or Heavy Ball, and Sports Ball instead of Level Ball, on the same cards across consecutive photos. On the photos, sleeve glare makes the icons paler than on the scans, and the synthetic images do not simulate sleeves yet. That is the next thing to add to the training data.
 
+## In the app
+
+The scanner screen shows the camera in a box with the guide frame's aspect ratio, and draws the five regions over it. For every frame it can take (frames arriving while one is analysed are dropped):
+
+1. The camera delivers a **YUV 4:2:0** frame (`react-native-vision-camera`), turned upright, about 1280 x 720. YUV planes are plain byte buffers on every device. RGB frames come in hardware buffers that the emulator cannot lock for reading, and so did the GPU resizer that was tried first.
+2. `src/recognition/inputs.ts` finds the guide frame in the middle of the camera frame, as the preview crops it, and cuts each model's input there with OpenCV's `INTER_AREA`, converting YUV to RGB (BT.601, full range) pixel by pixel. Its tests compare the cuts with the Python ones in `parity.json` (within 2 levels).
+3. Both models (`react-native-fast-tflite`) read the five regions: ten inferences per frame.
+4. `src/recognition/votes.ts` and `decide.ts` keep the last 8 readings of each region. A region locks on a card when 4 of them agree with confidence ≥ 0.85, among the classes its position and the game's expansions allow. When the five lock, the phone vibrates and the Gym is saved; *Confirmar* saves it earlier, and the editor opens on it to fix anything missing.
+
+The app needs Android 8.0 (API 26) to read camera frames.
+
 ## Pipeline
 
 | Step | Script | Output |
@@ -84,6 +95,6 @@ With exact alignment, the six Pokéball mistakes are Safari Ball instead of Park
 | Training | `pipeline.train` (needs `uv sync --extra train`) | `backend/models/`: both models as Keras and TFLite (float16 weights, uint8 RGB input), with a report of their classes and validation accuracy. Not committed. |
 | Photo answer key | `pipeline.label_photos [PHOTO ...]` | `backend/assets/photos_test/labels.json` (committed) and `review/` images with the answers drawn |
 | Evaluation | `pipeline.evaluate [--jitter N] [--seed S] [--samples DIR]` (needs `--extra train`) | accuracy per model and position on the real photos, and every mistake |
-| Export | `pipeline.export` *(next)* | the TFLite models and `labels.json` bundled in the app |
+| Export | `pipeline.export_models` | `frontend/assets/ml/`: both TFLite models; `frontend/src/recognition/model-info.json`: the guide frame, regions, classes and input sizes; `parity.json`: sampled Python inputs the app's tests compare against |
 
 `labels.json` lists both models' classes in output order. Under `cards` it maps every `<position>:<species>@<ball>` to the card ids printed with it.
