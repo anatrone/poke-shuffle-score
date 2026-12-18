@@ -36,10 +36,7 @@ describe('applyReleaseSigning', () => {
     expect(result).toContain(
       "signingConfig System.getenv('ANDROID_KEYSTORE_PATH') ? signingConfigs.release : signingConfigs.debug",
     );
-    const debugBuildType = result.slice(
-      result.indexOf('buildTypes {'),
-      result.indexOf('        release {\n            //'),
-    );
+    const debugBuildType = result.slice(result.indexOf('buildTypes {'), result.indexOf('        release {\n            //'));
     expect(debugBuildType).toContain('signingConfig signingConfigs.debug');
     expect(result.match(/signingConfig signingConfigs\.debug/g)).toHaveLength(1);
   });
@@ -49,8 +46,6 @@ describe('applyReleaseSigning', () => {
   });
 
   it('fails loudly when the generated layout changes', () => {
-    expect(() => applyReleaseSigning('android { }')).toThrow(
-      /unexpected android\/app\/build.gradle layout/,
-    );
+    expect(() => applyReleaseSigning('android { }')).toThrow(/unexpected android\/app\/build.gradle layout/);
   });
 });

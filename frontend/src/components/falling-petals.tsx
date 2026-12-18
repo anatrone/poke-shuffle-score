@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { colors } from '@/ui/theme';
@@ -63,7 +63,7 @@ export function FallingPetals() {
 
 function FallingPetal({ petal }: { petal: Petal }) {
   const { width, height } = useWindowDimensions();
-  const progress = useRef(new Animated.Value(0)).current;
+  const progress = useState(() => new Animated.Value(0))[0];
   useEffect(() => {
     const fall = Animated.loop(
       Animated.timing(progress, { toValue: 1, duration: petal.duration, easing: Easing.linear, useNativeDriver: true }),

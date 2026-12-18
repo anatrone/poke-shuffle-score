@@ -75,7 +75,9 @@ class Pool:
         self.by_species: dict[str, dict[str, list[Part]]] = defaultdict(lambda: defaultdict(list))
         self.by_ball: dict[str, dict[str, list[Part]]] = defaultdict(lambda: defaultdict(list))
         for card in catalog["cards"]:
-            image = cv2.resize(crop_halves.load(cards_dir / card["image"]), (CARD_W, CARD_H), interpolation=cv2.INTER_AREA)
+            image = cv2.resize(
+                crop_halves.load(cards_dir / card["image"]), (CARD_W, CARD_H), interpolation=cv2.INTER_AREA
+            )
             parts = {"tree": card["tree"]} if card["kind"] == "tree" else card["halves"]
             for position, half in parts.items():
                 part = Part(position, half["species"], half.get("ball") or crop_halves.NO_BALL, image)

@@ -118,10 +118,7 @@ export const WINDOW = 8;
 export const AGREE = 4;
 export const CONFIDENT = 0.85;
 
-export type SlotState =
-  | { status: 'analyzing' }
-  | { status: 'uncertain'; best: Reading }
-  | { status: 'locked'; reading: Reading };
+export type SlotState = { status: 'analyzing' } | { status: 'uncertain'; best: Reading } | { status: 'locked'; reading: Reading };
 
 export interface Vote {
   history: Reading[];

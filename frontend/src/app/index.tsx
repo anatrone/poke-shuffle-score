@@ -33,7 +33,11 @@ export default function HomeScreen() {
       <ForestBackground />
       <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
         <View style={styles.topBar}>
-          <GlassButton icon="book-open-page-variant-outline" label="Glossário de cartas" onPress={() => router.push('/glossary')} />
+          <GlassButton
+            icon="book-open-page-variant-outline"
+            label="Glossário de cartas"
+            onPress={() => router.push('/glossary')}
+          />
         </View>
 
         <View style={styles.hero}>
@@ -58,18 +62,11 @@ export default function HomeScreen() {
           style={styles.history}
           contentContainerStyle={styles.historyContent}
           ListEmptyComponent={<Text style={styles.empty}>Nenhuma contagem salva ainda.</Text>}
-          renderItem={({ item }) => (
-            <HistoryPill game={item} onOpen={() => open(item)} onDelete={() => confirmDelete(item)} />
-          )}
+          renderItem={({ item }) => <HistoryPill game={item} onOpen={() => open(item)} onDelete={() => confirmDelete(item)} />}
         />
 
         <View style={styles.bottomBar}>
-          <MossButton
-            icon="restore"
-            label="Voltar à última contagem"
-            disabled={!last}
-            onPress={() => last && open(last)}
-          />
+          <MossButton icon="restore" label="Voltar à última contagem" disabled={!last} onPress={() => last && open(last)} />
           <MossButton icon="copyright" label="Sobre" onPress={() => router.push('/about')} />
         </View>
       </SafeAreaView>

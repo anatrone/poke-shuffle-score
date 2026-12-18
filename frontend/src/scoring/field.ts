@@ -92,10 +92,7 @@ export function buildField(player: Player, index: CatalogIndex): Field {
     }
     return fieldHost;
   });
-  const cards = [
-    ...hosts.flatMap((h) => (h.card ? [h.card] : [])),
-    ...hosts.flatMap((h) => h.pokemon),
-  ];
+  const cards = [...hosts.flatMap((h) => (h.card ? [h.card] : [])), ...hosts.flatMap((h) => h.pokemon)];
   return { player, hosts, cards, caveCards: player.pokecentro.cards };
 }
 
@@ -141,9 +138,7 @@ export function countSelector(field: Field, selector: Selector, self?: FieldCard
   }
   let count = field.cards.filter((c) => matches(c, selector, self)).length;
   if (selector === 'gyms' || selector.startsWith('gym:')) {
-    count += field.hosts
-      .filter((h) => h.card && matches(h.card, selector))
-      .reduce((sum, h) => sum + h.extraGyms, 0);
+    count += field.hosts.filter((h) => h.card && matches(h.card, selector)).reduce((sum, h) => sum + h.extraGyms, 0);
   }
   return count;
 }

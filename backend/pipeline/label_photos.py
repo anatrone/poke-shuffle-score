@@ -128,7 +128,10 @@ def ball_score(photo: np.ndarray, H: np.ndarray, ref: np.ndarray, position: str)
     template = cv2.cvtColor(ref[cy - r : cy + r, cx - r : cx + r], cv2.COLOR_BGR2LAB)
     pad = r + slack
     window = cv2.copyMakeBorder(warped, pad, pad, pad, pad, cv2.BORDER_REPLICATE)
-    window = cv2.cvtColor(window[cy - r - slack + pad : cy + r + slack + pad, cx - r - slack + pad : cx + r + slack + pad], cv2.COLOR_BGR2LAB)
+    window = cv2.cvtColor(
+        window[cy - r - slack + pad : cy + r + slack + pad, cx - r - slack + pad : cx + r + slack + pad],
+        cv2.COLOR_BGR2LAB,
+    )
     scores = sum(
         cv2.matchTemplate(window[..., c].astype(np.float32), template[..., c].astype(np.float32), cv2.TM_CCOEFF_NORMED)
         for c in range(3)
@@ -202,7 +205,13 @@ def draw(photo: np.ndarray, result: dict) -> np.ndarray:
         quad = (np.array(result["corners"]) * s).astype(np.int32)
         cv2.polylines(out, [quad], True, (0, 255, 0), 3)
         mid = quad.mean(axis=0)
-        offsets = {"tree": (0, 0), "top": quad[0] + quad[1], "bottom": quad[2] + quad[3], "left": quad[0] + quad[3], "right": quad[1] + quad[2]}
+        offsets = {
+            "tree": (0, 0),
+            "top": quad[0] + quad[1],
+            "bottom": quad[2] + quad[3],
+            "left": quad[0] + quad[3],
+            "right": quad[1] + quad[2],
+        }
         for pos, off in offsets.items():
             p = mid if pos == "tree" else off / 2 * 1.6 - mid * 0.6
             r = result[pos]

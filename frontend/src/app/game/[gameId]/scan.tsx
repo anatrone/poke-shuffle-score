@@ -63,7 +63,9 @@ export default function ScanScreen() {
   const finished = useRef(false);
   // the timer below ends a capture with the votes of that moment, not those of when it started
   const votes = useRef(scanner.votes);
-  votes.current = scanner.votes;
+  useEffect(() => {
+    votes.current = scanner.votes;
+  }, [scanner.votes]);
 
   useEffect(() => {
     if (!hasPermission) requestPermission();

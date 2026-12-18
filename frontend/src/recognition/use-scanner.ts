@@ -24,8 +24,10 @@ export interface Scanner {
   reset: () => void;
 }
 
+/* eslint-disable @typescript-eslint/no-require-imports -- Metro bundles assets through require() */
 const SPECIES_MODEL = require('../../assets/ml/species.tflite');
 const BALLS_MODEL = require('../../assets/ml/balls.tflite');
+/* eslint-enable @typescript-eslint/no-require-imports */
 // Enough pixels for a Gym region of about 360 px; larger frames only cost copying time.
 const CAMERA_RESOLUTION = { width: 1280, height: 720 };
 
@@ -68,10 +70,10 @@ export function useScanner(index: CatalogIndex, expansions: readonly Expansion[]
   const [votes, setVotes] = useState<Votes>(newVotes);
   const [frames, setFrames] = useState(0);
   const activeRef = useRef(active);
-  activeRef.current = active;
   // read by the frame worklet on the camera thread: no model runs between captures
   const running = useMemo(() => createSynchronizable(false), []);
   useEffect(() => {
+    activeRef.current = active;
     running.setBlocking(active);
   }, [running, active]);
 

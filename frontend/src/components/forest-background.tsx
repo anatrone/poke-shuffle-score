@@ -1,5 +1,5 @@
 import { Image } from 'expo-image';
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import { Animated, Easing, StyleSheet, View } from 'react-native';
 
 import { colors } from '@/ui/theme';
@@ -14,7 +14,7 @@ const BREATH_MS = 14000;
 
 /** The forest painting behind the home screen, slowly breathing, with petals falling. */
 export function ForestBackground() {
-  const breath = useRef(new Animated.Value(0)).current;
+  const breath = useState(() => new Animated.Value(0))[0];
   useEffect(() => {
     const loop = Animated.loop(
       Animated.sequence([

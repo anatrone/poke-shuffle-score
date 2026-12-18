@@ -19,9 +19,7 @@ interface Props {
 export function CardImage({ cardId, position, cardWidth, style }: Props) {
   const crop = halfCrop(position, cardWidth);
   return (
-    <View
-      testID={`card-${cardId}-${position}`}
-      style={[styles.frame, { width: crop.width, height: crop.height }, style]}>
+    <View testID={`card-${cardId}-${position}`} style={[styles.frame, { width: crop.width, height: crop.height }, style]}>
       <Image
         source={cardImages[cardId]}
         style={{ width: crop.imageWidth, height: crop.imageHeight, marginLeft: crop.offsetX, marginTop: crop.offsetY }}

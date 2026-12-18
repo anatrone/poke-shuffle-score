@@ -19,7 +19,14 @@ export const unstable_settings = { anchor: 'index' };
 
 const theme = {
   ...DarkTheme,
-  colors: { ...DarkTheme.colors, background: colors.background, card: colors.surface, primary: colors.primary, text: colors.text, border: colors.border },
+  colors: {
+    ...DarkTheme.colors,
+    background: colors.background,
+    card: colors.surface,
+    primary: colors.primary,
+    text: colors.text,
+    border: colors.border,
+  },
 };
 
 export default function RootLayout() {

@@ -1,17 +1,19 @@
 {
   "name": "poke-shuffle-score-repo",
   "private": true,
-  "description": "Repository tooling: conventional commit and branch name validation",
+  "description": "Repository tooling: conventional commit and branch name validation, pre-commit linting",
   "scripts": {
     "prepare": "husky",
     "lint:commit": "commitlint --edit",
     "lint:branch": "node scripts/validate-branch-name.mjs",
     "test": "node --test 'scripts/*.test.mjs'",
-    "changelog": "node scripts/changelog.mjs"
+    "changelog": "node scripts/changelog.mjs",
+    "lint": "npm --prefix frontend run lint && cd backend && uv run ruff check . && uv run ruff format --check ."
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
-    "husky": "^9.1.7"
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0"
   }
 }

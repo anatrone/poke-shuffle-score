@@ -84,11 +84,15 @@ def fit(model, backbone, train_ds, val_ds, epochs: tuple[int, int]) -> None:
     import tensorflow as tf
 
     head, fine = epochs
-    model.compile(optimizer=tf.keras.optimizers.Adam(1e-3), loss="sparse_categorical_crossentropy", metrics=["accuracy"])
+    model.compile(
+        optimizer=tf.keras.optimizers.Adam(1e-3), loss="sparse_categorical_crossentropy", metrics=["accuracy"]
+    )
     model.fit(train_ds, validation_data=val_ds, epochs=head, verbose=2)
     if fine:
         backbone.trainable = True
-        model.compile(optimizer=tf.keras.optimizers.Adam(1e-4), loss="sparse_categorical_crossentropy", metrics=["accuracy"])
+        model.compile(
+            optimizer=tf.keras.optimizers.Adam(1e-4), loss="sparse_categorical_crossentropy", metrics=["accuracy"]
+        )
         stop = tf.keras.callbacks.EarlyStopping(patience=2, restore_best_weights=True)
         model.fit(train_ds, validation_data=val_ds, epochs=fine, verbose=2, callbacks=[stop])
 

@@ -19,9 +19,19 @@ train = [
 dev = [
     "pytest>=8",
     "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
 ]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--cov=pipeline --cov-report=term-missing"
 pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["assets", "models"]
+
+[tool.ruff.lint]
+# pycodestyle, Pyflakes, isort, flake8-bugbear and pyupgrade
+select = ["E", "W", "F", "I", "B", "UP"]

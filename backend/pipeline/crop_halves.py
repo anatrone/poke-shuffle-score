@@ -129,7 +129,7 @@ def ball_classes() -> list[str]:
 
 
 def card_index(catalog: dict) -> dict[str, list[str]]:
-    """"<position>:<species>@<ball>" → card ids printed with it, for the app to pick a free copy."""
+    """ "<position>:<species>@<ball>" → card ids printed with it, for the app to pick a free copy."""
     index: dict[str, list[str]] = {}
     for card in sorted(catalog["cards"], key=lambda c: c["id"]):
         parts = {"tree": card["tree"]} if card["kind"] == "tree" else card["halves"]

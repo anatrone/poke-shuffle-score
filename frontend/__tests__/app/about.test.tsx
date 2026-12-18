@@ -58,7 +58,12 @@ describe('legal notice', () => {
 describe('support card', () => {
   it('shows the card as sections with its icons', async () => {
     await renderRouter('./src/app', { initialUrl: '/support' });
-    for (const title of ['Tipos de Pokémon/Cartas', 'Equivalentes em Forest Shuffle', 'Cartas e Expansões', 'Símbolos das cartas']) {
+    for (const title of [
+      'Tipos de Pokémon/Cartas',
+      'Equivalentes em Forest Shuffle',
+      'Cartas e Expansões',
+      'Símbolos das cartas',
+    ]) {
       expect(screen.getByText(title)).toBeTruthy();
     }
     expect(screen.getByLabelText('Tipo psíquico')).toBeTruthy();
