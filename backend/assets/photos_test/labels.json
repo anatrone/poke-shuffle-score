@@ -1,0 +1,2039 @@
+{
+ "IMG_20261217_194107.jpg": {
+  "bottom": {
+   "ball": "heavy",
+   "ball_margin": 0.423,
+   "card": "136",
+   "inliers": 77,
+   "species": "staryu"
+  },
+  "corners": [
+   [
+    1352.0,
+    2371.0
+   ],
+   [
+    1341.699951171875,
+    1205.5
+   ],
+   [
+    3204.800048828125,
+    1189.0
+   ],
+   [
+    3185.0,
+    2414.300048828125
+   ]
+  ],
+  "left": {
+   "ball": "friend",
+   "ball_margin": 0.68,
+   "card": "b25",
+   "inliers": 139,
+   "species": "raichu"
+  },
+  "right": {
+   "ball": "dive",
+   "ball_margin": 0.342,
+   "card": "b30",
+   "inliers": 101,
+   "species": "pichu_hoenn"
+  },
+  "top": {
+   "ball": "friend",
+   "ball_margin": 1.0,
+   "card": "p006",
+   "inliers": 90,
+   "species": "lugia"
+  },
+  "tree": {
+   "ball": "master",
+   "ball_margin": 1.0,
+   "card": "a07",
+   "inliers": 155,
+   "species": "goldenrod"
+  }
+ },
+ "IMG_20261217_194110.jpg": {
+  "bottom": {
+   "ball": "heavy",
+   "ball_margin": 0.482,
+   "card": "136",
+   "inliers": 63,
+   "species": "staryu"
+  },
+  "corners": [
+   [
+    1296.4000244140625,
+    2289.89990234375
+   ],
+   [
+    1281.699951171875,
+    1233.9000244140625
+   ],
+   [
+    2941.699951171875,
+    1169.5999755859375
+   ],
+   [
+    2931.199951171875,
+    2399.89990234375
+   ]
+  ],
+  "left": {
+   "ball": "friend",
+   "ball_margin": 0.692,
+   "card": "b25",
+   "inliers": 73,
+   "species": "raichu"
+  },
+  "right": {
+   "ball": "dive",
+   "ball_margin": 0.186,
+   "card": "b30",
+   "inliers": 69,
+   "species": "pichu_hoenn"
+  },
+  "top": {
+   "ball": "friend",
+   "ball_margin": 1.0,
+   "card": "p006",
+   "inliers": 50,
+   "species": "lugia"
+  },
+  "tree": {
+   "ball": "master",
+   "ball_margin": 1.0,
+   "card": "a01",
+   "inliers": 122,
+   "species": "goldenrod"
+  }
+ },
+ "IMG_20261217_194115.jpg": {
+  "bottom": {
+   "ball": "heavy",
+   "ball_margin": 0.411,
+   "card": "136",
+   "inliers": 59,
+   "species": "staryu"
+  },
+  "corners": [
+   [
+    1535.5999755859375,
+    2374.699951171875
+   ],
+   [
+    1548.4000244140625,
+    1254.199951171875
+   ],
+   [
+    3293.699951171875,
+    1286.5999755859375
+   ],
+   [
+    3269.800048828125,
+    2399.10009765625
+   ]
+  ],
+  "left": {
+   "ball": "friend",
+   "ball_margin": 0.676,
+   "card": "b25",
+   "inliers": 104,
+   "species": "raichu"
+  },
+  "right": {
+   "ball": "dive",
+   "ball_margin": 0.514,
+   "card": "b30",
+   "inliers": 74,
+   "species": "pichu_hoenn"
+  },
+  "top": {
+   "ball": "friend",
+   "ball_margin": 1.0,
+   "card": "p006",
+   "inliers": 98,
+   "species": "lugia"
+  },
+  "tree": {
+   "ball": "master",
+   "ball_margin": 1.0,
+   "card": "a01",
+   "inliers": 112,
+   "species": "goldenrod"
+  }
+ },
+ "IMG_20261217_194120.jpg": {
+  "bottom": {
+   "ball": "heavy",
+   "ball_margin": 0.367,
+   "card": "136",
+   "inliers": 77,
+   "species": "staryu"
+  },
+  "corners": [
+   [
+    1178.699951171875,
+    2410.300048828125
+   ],
+   [
+    1170.0999755859375,
+    1002.4000244140625
+   ],
+   [
+    3392.300048828125,
+    987.7999877929688
+   ],
+   [
+    3383.89990234375,
+    2429.10009765625
+   ]
+  ],
+  "left": {
+   "ball": "friend",
+   "ball_margin": 0.712,
+   "card": "b25",
+   "inliers": 115,
+   "species": "raichu"
+  },
+  "right": {
+   "ball": "dive",
+   "ball_margin": 0.342,
+   "card": "b30",
+   "inliers": 80,
+   "species": "pichu_hoenn"
+  },
+  "top": {
+   "ball": "friend",
+   "ball_margin": 1.0,
+   "card": "p006",
+   "inliers": 80,
+   "species": "lugia"
+  },
+  "tree": {
+   "ball": "master",
+   "ball_margin": 1.0,
+   "card": "a01",
+   "inliers": 153,
+   "species": "goldenrod"
+  }
+ },
+ "IMG_20261217_194312.jpg": {
+  "bottom": {
+   "ball": "moon",
+   "ball_margin": 1.0,
+   "card": "p028",
+   "inliers": 137,
+   "species": "scovillain"
+  },
+  "corners": [
+   [
+    1011.4000244140625,
+    750.9000244140625
+   ],
+   [
+    2388.800048828125,
+    727.7000122070312
+   ],
+   [
+    2428.300048828125,
+    2905.60009765625
+   ],
+   [
+    965.7999877929688,
+    2902.5
+   ]
+  ],
+  "left": {
+   "ball": "dive",
+   "ball_margin": 0.318,
+   "card": "073",
+   "inliers": 100,
+   "species": "ditto"
+  },
+  "right": {
+   "ball": "safari",
+   "ball_margin": 0.3,
+   "card": "078",
+   "inliers": 103,
+   "species": "pikachu"
+  },
+  "top": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "tree": {
+   "ball": "park",
+   "ball_margin": 1.0,
+   "card": "033",
+   "inliers": 96,
+   "species": "fuchsia"
+  }
+ },
+ "IMG_20261217_194353.jpg": {
+  "error": "no gym found"
+ },
+ "IMG_20261217_194359.jpg": {
+  "bottom": {
+   "ball": "moon",
+   "ball_margin": 1.0,
+   "card": "p028",
+   "inliers": 145,
+   "species": "scovillain"
+  },
+  "corners": [
+   [
+    979.5999755859375,
+    1319.0999755859375
+   ],
+   [
+    2247.0,
+    1304.699951171875
+   ],
+   [
+    2271.800048828125,
+    3335.60009765625
+   ],
+   [
+    933.0,
+    3321.60009765625
+   ]
+  ],
+  "left": {
+   "ball": "dive",
+   "ball_margin": 0.406,
+   "card": "073",
+   "inliers": 94,
+   "species": "ditto"
+  },
+  "right": {
+   "ball": "safari",
+   "ball_margin": 0.538,
+   "card": "078",
+   "inliers": 141,
+   "species": "pikachu"
+  },
+  "top": {
+   "ball": "dive",
+   "ball_margin": 0.385,
+   "card": "134",
+   "inliers": 73,
+   "species": "geodude"
+  },
+  "tree": {
+   "ball": "park",
+   "ball_margin": 1.0,
+   "card": "035",
+   "inliers": 98,
+   "species": "fuchsia"
+  }
+ },
+ "IMG_20261217_194402.jpg": {
+  "bottom": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "corners": [
+   [
+    1159.699951171875,
+    1716.0
+   ],
+   [
+    2429.89990234375,
+    1675.0999755859375
+   ],
+   [
+    2495.60009765625,
+    3698.800048828125
+   ],
+   [
+    1189.5,
+    3716.5
+   ]
+  ],
+  "left": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "right": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "top": {
+   "ball": "sports",
+   "ball_margin": 0.087,
+   "card": "158",
+   "inliers": 69,
+   "species": "beautifly"
+  },
+  "tree": {
+   "ball": "friend",
+   "ball_margin": 1.0,
+   "card": "023",
+   "inliers": 91,
+   "species": "cinnabar"
+  }
+ },
+ "IMG_20261217_194405.jpg": {
+  "bottom": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "corners": [
+   [
+    1003.4000244140625,
+    1518.699951171875
+   ],
+   [
+    2461.199951171875,
+    1475.5
+   ],
+   [
+    2635.10009765625,
+    3925.0
+   ],
+   [
+    930.7999877929688,
+    3947.0
+   ]
+  ],
+  "left": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "right": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "top": {
+   "ball": "sports",
+   "ball_margin": 0.105,
+   "card": "158",
+   "inliers": 51,
+   "species": "beautifly"
+  },
+  "tree": {
+   "ball": "friend",
+   "ball_margin": 1.0,
+   "card": "023",
+   "inliers": 97,
+   "species": "cinnabar"
+  }
+ },
+ "IMG_20261217_194450.jpg": {
+  "bottom": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "corners": [
+   [
+    1093.9000244140625,
+    1628.4000244140625
+   ],
+   [
+    2298.60009765625,
+    1630.0999755859375
+   ],
+   [
+    2313.0,
+    3539.60009765625
+   ],
+   [
+    1067.0999755859375,
+    3535.699951171875
+   ]
+  ],
+  "left": {
+   "ball": "level",
+   "ball_margin": 0.61,
+   "card": "086",
+   "inliers": 86,
+   "species": "eevee"
+  },
+  "right": {
+   "ball": "park",
+   "ball_margin": 1.0,
+   "card": "p009",
+   "inliers": 84,
+   "species": "sandshrew_alola"
+  },
+  "top": {
+   "ball": "sports",
+   "ball_margin": 0.078,
+   "card": "158",
+   "inliers": 74,
+   "species": "beautifly"
+  },
+  "tree": {
+   "ball": "friend",
+   "ball_margin": 1.0,
+   "card": "023",
+   "inliers": 97,
+   "species": "cinnabar"
+  }
+ },
+ "IMG_20261217_194452.jpg": {
+  "bottom": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "corners": [
+   [
+    1122.199951171875,
+    1601.0999755859375
+   ],
+   [
+    2375.89990234375,
+    1584.5999755859375
+   ],
+   [
+    2436.800048828125,
+    3650.39990234375
+   ],
+   [
+    1047.5999755859375,
+    3628.60009765625
+   ]
+  ],
+  "left": {
+   "ball": "level",
+   "ball_margin": 0.612,
+   "card": "086",
+   "inliers": 104,
+   "species": "eevee"
+  },
+  "right": {
+   "ball": "park",
+   "ball_margin": 1.0,
+   "card": "p009",
+   "inliers": 120,
+   "species": "sandshrew_alola"
+  },
+  "top": {
+   "ball": "sports",
+   "ball_margin": 0.093,
+   "card": "158",
+   "inliers": 71,
+   "species": "beautifly"
+  },
+  "tree": {
+   "ball": "friend",
+   "ball_margin": 1.0,
+   "card": "023",
+   "inliers": 90,
+   "species": "cinnabar"
+  }
+ },
+ "IMG_20261217_194606.jpg": {
+  "bottom": {
+   "ball": "heavy",
+   "ball_margin": 0.414,
+   "card": "152",
+   "inliers": 128,
+   "species": "oddish"
+  },
+  "corners": [
+   [
+    1000.4000244140625,
+    1286.4000244140625
+   ],
+   [
+    2200.699951171875,
+    1286.5999755859375
+   ],
+   [
+    2221.89990234375,
+    3183.5
+   ],
+   [
+    969.0,
+    3182.89990234375
+   ]
+  ],
+  "left": {
+   "ball": "level",
+   "ball_margin": 0.577,
+   "card": "086",
+   "inliers": 107,
+   "species": "eevee"
+  },
+  "right": {
+   "ball": "park",
+   "ball_margin": 1.0,
+   "card": "p009",
+   "inliers": 115,
+   "species": "sandshrew_alola"
+  },
+  "top": {
+   "ball": "sports",
+   "ball_margin": 0.089,
+   "card": "158",
+   "inliers": 63,
+   "species": "beautifly"
+  },
+  "tree": {
+   "ball": "friend",
+   "ball_margin": 1.0,
+   "card": "023",
+   "inliers": 101,
+   "species": "cinnabar"
+  }
+ },
+ "IMG_20261217_194608.jpg": {
+  "bottom": {
+   "ball": "heavy",
+   "ball_margin": 0.465,
+   "card": "152",
+   "inliers": 107,
+   "species": "oddish"
+  },
+  "corners": [
+   [
+    1081.199951171875,
+    1150.199951171875
+   ],
+   [
+    2291.89990234375,
+    1144.5
+   ],
+   [
+    2359.5,
+    3078.39990234375
+   ],
+   [
+    952.0999755859375,
+    3062.89990234375
+   ]
+  ],
+  "left": {
+   "ball": "level",
+   "ball_margin": 0.57,
+   "card": "086",
+   "inliers": 57,
+   "species": "eevee"
+  },
+  "right": {
+   "ball": "park",
+   "ball_margin": 1.0,
+   "card": "p009",
+   "inliers": 89,
+   "species": "sandshrew_alola"
+  },
+  "top": {
+   "ball": "sports",
+   "ball_margin": 0.093,
+   "card": "158",
+   "inliers": 30,
+   "species": "beautifly"
+  },
+  "tree": {
+   "ball": "friend",
+   "ball_margin": 1.0,
+   "card": "023",
+   "inliers": 93,
+   "species": "cinnabar"
+  }
+ },
+ "IMG_20261217_194639.jpg": {
+  "bottom": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "corners": [
+   [
+    1050.800048828125,
+    1258.0999755859375
+   ],
+   [
+    2328.199951171875,
+    1292.5999755859375
+   ],
+   [
+    2278.39990234375,
+    3321.60009765625
+   ],
+   [
+    953.2999877929688,
+    3266.300048828125
+   ]
+  ],
+  "left": {
+   "ball": "safari",
+   "ball_margin": 1.0,
+   "card": "p005",
+   "inliers": 141,
+   "species": "scizor"
+  },
+  "right": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "p016",
+   "inliers": 64,
+   "species": "lickitung"
+  },
+  "top": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "tree": {
+   "ball": "level",
+   "ball_margin": 1.0,
+   "card": "001",
+   "inliers": 145,
+   "species": "vermilion"
+  }
+ },
+ "IMG_20261217_194642.jpg": {
+  "bottom": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "corners": [
+   [
+    1067.0999755859375,
+    1398.0
+   ],
+   [
+    2377.5,
+    1401.4000244140625
+   ],
+   [
+    2417.10009765625,
+    3558.0
+   ],
+   [
+    931.9000244140625,
+    3512.89990234375
+   ]
+  ],
+  "left": {
+   "ball": "safari",
+   "ball_margin": 1.0,
+   "card": "p005",
+   "inliers": 142,
+   "species": "scizor"
+  },
+  "right": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "p016",
+   "inliers": 66,
+   "species": "lickitung"
+  },
+  "top": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "tree": {
+   "ball": "level",
+   "ball_margin": 1.0,
+   "card": "001",
+   "inliers": 144,
+   "species": "vermilion"
+  }
+ },
+ "IMG_20261217_194717.jpg": {
+  "bottom": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "corners": [
+   [
+    1113.9000244140625,
+    1667.5999755859375
+   ],
+   [
+    2382.800048828125,
+    1654.300048828125
+   ],
+   [
+    2420.0,
+    3714.199951171875
+   ],
+   [
+    1072.5,
+    3694.699951171875
+   ]
+  ],
+  "left": {
+   "ball": "safari",
+   "ball_margin": 1.0,
+   "card": "p005",
+   "inliers": 125,
+   "species": "scizor"
+  },
+  "right": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "p016",
+   "inliers": 49,
+   "species": "lickitung"
+  },
+  "top": {
+   "ball": "sports",
+   "ball_margin": 0.183,
+   "card": "140",
+   "inliers": 42,
+   "species": "mothim"
+  },
+  "tree": {
+   "ball": "level",
+   "ball_margin": 1.0,
+   "card": "001",
+   "inliers": 133,
+   "species": "vermilion"
+  }
+ },
+ "IMG_20261217_194720.jpg": {
+  "bottom": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "corners": [
+   [
+    1048.5,
+    1889.9000244140625
+   ],
+   [
+    2300.89990234375,
+    1868.9000244140625
+   ],
+   [
+    2398.5,
+    4002.39990234375
+   ],
+   [
+    951.4000244140625,
+    3992.300048828125
+   ]
+  ],
+  "left": {
+   "ball": "safari",
+   "ball_margin": 1.0,
+   "card": "p005",
+   "inliers": 128,
+   "species": "scizor"
+  },
+  "right": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "p016",
+   "inliers": 58,
+   "species": "lickitung"
+  },
+  "top": {
+   "ball": "sports",
+   "ball_margin": 0.201,
+   "card": "140",
+   "inliers": 48,
+   "species": "mothim"
+  },
+  "tree": {
+   "ball": "level",
+   "ball_margin": 1.0,
+   "card": "001",
+   "inliers": 138,
+   "species": "vermilion"
+  }
+ },
+ "IMG_20261217_194747.jpg": {
+  "bottom": {
+   "ball": "level",
+   "ball_margin": 0.52,
+   "card": "122",
+   "inliers": 90,
+   "species": "psyduck"
+  },
+  "corners": [
+   [
+    1003.9000244140625,
+    1185.4000244140625
+   ],
+   [
+    2243.89990234375,
+    1228.300048828125
+   ],
+   [
+    2183.39990234375,
+    3190.60009765625
+   ],
+   [
+    899.0999755859375,
+    3134.60009765625
+   ]
+  ],
+  "left": {
+   "ball": "safari",
+   "ball_margin": 1.0,
+   "card": "p005",
+   "inliers": 131,
+   "species": "scizor"
+  },
+  "right": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "p016",
+   "inliers": 100,
+   "species": "lickitung"
+  },
+  "top": {
+   "ball": "sports",
+   "ball_margin": 0.212,
+   "card": "140",
+   "inliers": 43,
+   "species": "mothim"
+  },
+  "tree": {
+   "ball": "level",
+   "ball_margin": 1.0,
+   "card": "001",
+   "inliers": 162,
+   "species": "vermilion"
+  }
+ },
+ "IMG_20261217_194749.jpg": {
+  "bottom": {
+   "ball": "level",
+   "ball_margin": 0.513,
+   "card": "122",
+   "inliers": 129,
+   "species": "psyduck"
+  },
+  "corners": [
+   [
+    1061.9000244140625,
+    1109.4000244140625
+   ],
+   [
+    2284.5,
+    1144.800048828125
+   ],
+   [
+    2270.5,
+    3094.39990234375
+   ],
+   [
+    884.5,
+    3038.300048828125
+   ]
+  ],
+  "left": {
+   "ball": "safari",
+   "ball_margin": 1.0,
+   "card": "p005",
+   "inliers": 162,
+   "species": "scizor"
+  },
+  "right": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "p016",
+   "inliers": 95,
+   "species": "lickitung"
+  },
+  "top": {
+   "ball": "sports",
+   "ball_margin": 0.223,
+   "card": "140",
+   "inliers": 32,
+   "species": "mothim"
+  },
+  "tree": {
+   "ball": "level",
+   "ball_margin": 1.0,
+   "card": "001",
+   "inliers": 152,
+   "species": "vermilion"
+  }
+ },
+ "IMG_20261217_194752.jpg": {
+  "bottom": {
+   "ball": "level",
+   "ball_margin": 0.482,
+   "card": "122",
+   "inliers": 68,
+   "species": "psyduck"
+  },
+  "corners": [
+   [
+    1361.699951171875,
+    1632.4000244140625
+   ],
+   [
+    2222.5,
+    1666.9000244140625
+   ],
+   [
+    2189.5,
+    3020.699951171875
+   ],
+   [
+    1284.9000244140625,
+    2987.5
+   ]
+  ],
+  "left": {
+   "ball": "safari",
+   "ball_margin": 1.0,
+   "card": "p005",
+   "inliers": 158,
+   "species": "scizor"
+  },
+  "right": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "p016",
+   "inliers": 71,
+   "species": "lickitung"
+  },
+  "top": {
+   "ball": "sports",
+   "ball_margin": 0.215,
+   "card": "140",
+   "inliers": 54,
+   "species": "mothim"
+  },
+  "tree": {
+   "ball": "level",
+   "ball_margin": 1.0,
+   "card": "001",
+   "inliers": 91,
+   "species": "vermilion"
+  }
+ },
+ "IMG_20261217_194754.jpg": {
+  "bottom": {
+   "ball": "level",
+   "ball_margin": 0.488,
+   "card": "122",
+   "inliers": 98,
+   "species": "psyduck"
+  },
+  "corners": [
+   [
+    1267.0999755859375,
+    1719.800048828125
+   ],
+   [
+    2151.60009765625,
+    1738.800048828125
+   ],
+   [
+    2132.199951171875,
+    3147.199951171875
+   ],
+   [
+    1197.199951171875,
+    3116.0
+   ]
+  ],
+  "left": {
+   "ball": "safari",
+   "ball_margin": 1.0,
+   "card": "p005",
+   "inliers": 182,
+   "species": "scizor"
+  },
+  "right": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "p016",
+   "inliers": 97,
+   "species": "lickitung"
+  },
+  "top": {
+   "ball": "sports",
+   "ball_margin": 0.218,
+   "card": "140",
+   "inliers": 68,
+   "species": "mothim"
+  },
+  "tree": {
+   "ball": "level",
+   "ball_margin": 1.0,
+   "card": "001",
+   "inliers": 126,
+   "species": "vermilion"
+  }
+ },
+ "IMG_20261217_194909.jpg": {
+  "bottom": {
+   "ball": "dive",
+   "ball_margin": 0.394,
+   "card": "121",
+   "inliers": 82,
+   "species": "lapras"
+  },
+  "corners": [
+   [
+    3799.89990234375,
+    812.7000122070312
+   ],
+   [
+    3809.10009765625,
+    2064.0
+   ],
+   [
+    1835.0,
+    2062.60009765625
+   ],
+   [
+    1846.300048828125,
+    776.2000122070312
+   ]
+  ],
+  "left": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "right": {
+   "ball": "friend",
+   "ball_margin": 0.507,
+   "card": "113",
+   "inliers": 103,
+   "species": "magnemite"
+  },
+  "top": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "tree": {
+   "ball": "sports",
+   "ball_margin": 1.0,
+   "card": "056",
+   "inliers": 77,
+   "species": "saffron"
+  }
+ },
+ "IMG_20261217_194913.jpg": {
+  "bottom": {
+   "ball": "dive",
+   "ball_margin": 0.401,
+   "card": "121",
+   "inliers": 106,
+   "species": "lapras"
+  },
+  "corners": [
+   [
+    3890.0,
+    764.2000122070312
+   ],
+   [
+    3926.89990234375,
+    1997.4000244140625
+   ],
+   [
+    2000.0999755859375,
+    2043.5
+   ],
+   [
+    1992.9000244140625,
+    632.2999877929688
+   ]
+  ],
+  "left": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "right": {
+   "ball": "friend",
+   "ball_margin": 0.578,
+   "card": "113",
+   "inliers": 66,
+   "species": "magnemite"
+  },
+  "top": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "tree": {
+   "ball": "sports",
+   "ball_margin": 1.0,
+   "card": "056",
+   "inliers": 54,
+   "species": "saffron"
+  }
+ },
+ "IMG_20261217_194955.jpg": {
+  "bottom": {
+   "ball": "dive",
+   "ball_margin": 0.417,
+   "card": "121",
+   "inliers": 71,
+   "species": "lapras"
+  },
+  "corners": [
+   [
+    1570.0999755859375,
+    2221.60009765625
+   ],
+   [
+    1574.0,
+    1194.9000244140625
+   ],
+   [
+    3207.10009765625,
+    1187.5999755859375
+   ],
+   [
+    3193.0,
+    2259.39990234375
+   ]
+  ],
+  "left": {
+   "ball": "park",
+   "ball_margin": 1.0,
+   "card": "p007",
+   "inliers": 200,
+   "species": "mega_manectric"
+  },
+  "right": {
+   "ball": "friend",
+   "ball_margin": 0.599,
+   "card": "113",
+   "inliers": 109,
+   "species": "magnemite"
+  },
+  "top": {
+   "ball": "safari",
+   "ball_margin": 0.21,
+   "card": "139",
+   "inliers": 63,
+   "species": "mothim"
+  },
+  "tree": {
+   "ball": "sports",
+   "ball_margin": 1.0,
+   "card": "056",
+   "inliers": 74,
+   "species": "saffron"
+  }
+ },
+ "IMG_20261217_194957.jpg": {
+  "bottom": {
+   "ball": "dive",
+   "ball_margin": 0.412,
+   "card": "121",
+   "inliers": 74,
+   "species": "lapras"
+  },
+  "corners": [
+   [
+    1544.199951171875,
+    2318.300048828125
+   ],
+   [
+    1530.0999755859375,
+    1282.0
+   ],
+   [
+    3179.800048828125,
+    1243.0999755859375
+   ],
+   [
+    3188.0,
+    2333.800048828125
+   ]
+  ],
+  "left": {
+   "ball": "park",
+   "ball_margin": 1.0,
+   "card": "p007",
+   "inliers": 173,
+   "species": "mega_manectric"
+  },
+  "right": {
+   "ball": "friend",
+   "ball_margin": 0.592,
+   "card": "113",
+   "inliers": 105,
+   "species": "magnemite"
+  },
+  "top": {
+   "ball": "safari",
+   "ball_margin": 0.198,
+   "card": "139",
+   "inliers": 48,
+   "species": "mothim"
+  },
+  "tree": {
+   "ball": "sports",
+   "ball_margin": 1.0,
+   "card": "056",
+   "inliers": 74,
+   "species": "saffron"
+  }
+ },
+ "IMG_20261217_195100.jpg": {
+  "bottom": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "corners": [
+   [
+    1110.9000244140625,
+    1409.5
+   ],
+   [
+    2282.60009765625,
+    1419.699951171875
+   ],
+   [
+    2274.10009765625,
+    3282.5
+   ],
+   [
+    1054.699951171875,
+    3254.89990234375
+   ]
+  ],
+  "left": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "b30",
+   "inliers": 84,
+   "species": "mudkip"
+  },
+  "right": {
+   "ball": "dive",
+   "ball_margin": 1.0,
+   "card": "p011",
+   "inliers": 82,
+   "species": "jigglypuff"
+  },
+  "top": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "tree": {
+   "ball": "dive",
+   "ball_margin": 1.0,
+   "card": "049",
+   "inliers": 116,
+   "species": "cerulean"
+  }
+ },
+ "IMG_20261217_195104.jpg": {
+  "bottom": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "corners": [
+   [
+    1024.5999755859375,
+    1061.300048828125
+   ],
+   [
+    2421.60009765625,
+    1060.5999755859375
+   ],
+   [
+    2543.89990234375,
+    3293.5
+   ],
+   [
+    969.7000122070312,
+    3319.199951171875
+   ]
+  ],
+  "left": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "b30",
+   "inliers": 90,
+   "species": "mudkip"
+  },
+  "right": {
+   "ball": "dive",
+   "ball_margin": 1.0,
+   "card": "p011",
+   "inliers": 87,
+   "species": "jigglypuff"
+  },
+  "top": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "tree": {
+   "ball": "dive",
+   "ball_margin": 1.0,
+   "card": "049",
+   "inliers": 126,
+   "species": "cerulean"
+  }
+ },
+ "IMG_20261217_195151.jpg": {
+  "bottom": {
+   "ball": "heavy",
+   "ball_margin": 0.291,
+   "card": "139",
+   "inliers": 64,
+   "species": "jynx"
+  },
+  "corners": [
+   [
+    3504.800048828125,
+    1274.0999755859375
+   ],
+   [
+    3482.300048828125,
+    2312.300048828125
+   ],
+   [
+    1843.0999755859375,
+    2286.5
+   ],
+   [
+    1883.699951171875,
+    1183.4000244140625
+   ]
+  ],
+  "left": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "b30",
+   "inliers": 76,
+   "species": "mudkip"
+  },
+  "right": {
+   "ball": "dive",
+   "ball_margin": 1.0,
+   "card": "p011",
+   "inliers": 67,
+   "species": "jigglypuff"
+  },
+  "top": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "tree": {
+   "ball": "dive",
+   "ball_margin": 1.0,
+   "card": "049",
+   "inliers": 84,
+   "species": "cerulean"
+  }
+ },
+ "IMG_20261217_195153.jpg": {
+  "bottom": {
+   "ball": "heavy",
+   "ball_margin": 0.296,
+   "card": "139",
+   "inliers": 73,
+   "species": "jynx"
+  },
+  "corners": [
+   [
+    3614.800048828125,
+    1259.9000244140625
+   ],
+   [
+    3596.699951171875,
+    2286.300048828125
+   ],
+   [
+    1989.0999755859375,
+    2262.60009765625
+   ],
+   [
+    2022.800048828125,
+    1181.4000244140625
+   ]
+  ],
+  "left": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "b30",
+   "inliers": 109,
+   "species": "mudkip"
+  },
+  "right": {
+   "ball": "dive",
+   "ball_margin": 1.0,
+   "card": "p011",
+   "inliers": 136,
+   "species": "jigglypuff"
+  },
+  "top": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "tree": {
+   "ball": "dive",
+   "ball_margin": 1.0,
+   "card": "049",
+   "inliers": 120,
+   "species": "cerulean"
+  }
+ },
+ "IMG_20261217_195235.jpg": {
+  "bottom": {
+   "ball": "heavy",
+   "ball_margin": 0.255,
+   "card": "139",
+   "inliers": 84,
+   "species": "jynx"
+  },
+  "corners": [
+   [
+    1114.199951171875,
+    1340.300048828125
+   ],
+   [
+    2202.89990234375,
+    1309.0999755859375
+   ],
+   [
+    2260.300048828125,
+    3031.39990234375
+   ],
+   [
+    1124.199951171875,
+    3048.39990234375
+   ]
+  ],
+  "left": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "b30",
+   "inliers": 100,
+   "species": "mudkip"
+  },
+  "right": {
+   "ball": "dive",
+   "ball_margin": 1.0,
+   "card": "p011",
+   "inliers": 127,
+   "species": "jigglypuff"
+  },
+  "top": {
+   "ball": "friend",
+   "ball_margin": 0.319,
+   "card": "116",
+   "inliers": 50,
+   "species": "taillow"
+  },
+  "tree": {
+   "ball": "dive",
+   "ball_margin": 1.0,
+   "card": "049",
+   "inliers": 124,
+   "species": "cerulean"
+  }
+ },
+ "IMG_20261217_195243.jpg": {
+  "bottom": {
+   "ball": "heavy",
+   "ball_margin": 0.234,
+   "card": "139",
+   "inliers": 92,
+   "species": "jynx"
+  },
+  "corners": [
+   [
+    1130.300048828125,
+    1406.0999755859375
+   ],
+   [
+    2199.39990234375,
+    1379.5999755859375
+   ],
+   [
+    2266.5,
+    3084.800048828125
+   ],
+   [
+    1107.800048828125,
+    3101.800048828125
+   ]
+  ],
+  "left": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "b30",
+   "inliers": 103,
+   "species": "mudkip"
+  },
+  "right": {
+   "ball": "dive",
+   "ball_margin": 1.0,
+   "card": "p011",
+   "inliers": 139,
+   "species": "jigglypuff"
+  },
+  "top": {
+   "ball": "friend",
+   "ball_margin": 0.323,
+   "card": "116",
+   "inliers": 44,
+   "species": "taillow"
+  },
+  "tree": {
+   "ball": "dive",
+   "ball_margin": 1.0,
+   "card": "049",
+   "inliers": 123,
+   "species": "cerulean"
+  }
+ },
+ "IMG_20261217_195311.jpg": {
+  "bottom": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "corners": [
+   [
+    1160.300048828125,
+    2105.0
+   ],
+   [
+    2273.10009765625,
+    2127.60009765625
+   ],
+   [
+    2289.5,
+    4002.800048828125
+   ],
+   [
+    1049.0999755859375,
+    3963.5
+   ]
+  ],
+  "left": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "right": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "top": {
+   "ball": "heavy",
+   "ball_margin": 0.404,
+   "card": "124",
+   "inliers": 68,
+   "species": "spearow"
+  },
+  "tree": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "017",
+   "inliers": 136,
+   "species": "viridian"
+  }
+ },
+ "IMG_20261217_195314.jpg": {
+  "bottom": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "corners": [
+   [
+    1159.9000244140625,
+    1870.4000244140625
+   ],
+   [
+    2419.60009765625,
+    1896.0
+   ],
+   [
+    2409.39990234375,
+    3922.10009765625
+   ],
+   [
+    1092.4000244140625,
+    3888.800048828125
+   ]
+  ],
+  "left": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "right": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "top": {
+   "ball": "heavy",
+   "ball_margin": 0.409,
+   "card": "124",
+   "inliers": 70,
+   "species": "spearow"
+  },
+  "tree": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "017",
+   "inliers": 152,
+   "species": "viridian"
+  }
+ },
+ "IMG_20261217_195344.jpg": {
+  "bottom": {
+   "ball": "heavy",
+   "ball_margin": 0.455,
+   "card": "160",
+   "inliers": 96,
+   "species": "exeggcute"
+  },
+  "corners": [
+   [
+    3315.300048828125,
+    1011.2000122070312
+   ],
+   [
+    3338.89990234375,
+    2197.300048828125
+   ],
+   [
+    1449.4000244140625,
+    2239.5
+   ],
+   [
+    1444.9000244140625,
+    999.2999877929688
+   ]
+  ],
+  "left": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "right": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "top": {
+   "ball": "heavy",
+   "ball_margin": 0.363,
+   "card": "124",
+   "inliers": 46,
+   "species": "spearow"
+  },
+  "tree": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "017",
+   "inliers": 141,
+   "species": "viridian"
+  }
+ },
+ "IMG_20261217_195350.jpg": {
+  "bottom": {
+   "ball": "heavy",
+   "ball_margin": 0.498,
+   "card": "160",
+   "inliers": 98,
+   "species": "exeggcute"
+  },
+  "corners": [
+   [
+    3324.5,
+    1123.5999755859375
+   ],
+   [
+    3348.0,
+    2278.800048828125
+   ],
+   [
+    1513.699951171875,
+    2345.5
+   ],
+   [
+    1498.199951171875,
+    1113.0999755859375
+   ]
+  ],
+  "left": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "right": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "top": {
+   "ball": "heavy",
+   "ball_margin": 0.361,
+   "card": "124",
+   "inliers": 40,
+   "species": "spearow"
+  },
+  "tree": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "017",
+   "inliers": 130,
+   "species": "viridian"
+  }
+ },
+ "IMG_20261217_195437.jpg": {
+  "bottom": {
+   "ball": "heavy",
+   "ball_margin": 0.542,
+   "card": "160",
+   "inliers": 132,
+   "species": "exeggcute"
+  },
+  "corners": [
+   [
+    3306.39990234375,
+    1341.300048828125
+   ],
+   [
+    3299.699951171875,
+    2449.300048828125
+   ],
+   [
+    1541.5,
+    2495.89990234375
+   ],
+   [
+    1546.4000244140625,
+    1302.699951171875
+   ]
+  ],
+  "left": {
+   "ball": "sports",
+   "ball_margin": 0.394,
+   "card": "110",
+   "inliers": 112,
+   "species": "rhyhorn"
+  },
+  "right": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "top": {
+   "ball": "heavy",
+   "ball_margin": 0.36,
+   "card": "124",
+   "inliers": 35,
+   "species": "spearow"
+  },
+  "tree": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "017",
+   "inliers": 134,
+   "species": "viridian"
+  }
+ },
+ "IMG_20261217_195447.jpg": {
+  "bottom": {
+   "ball": "heavy",
+   "ball_margin": 0.481,
+   "card": "160",
+   "inliers": 122,
+   "species": "exeggcute"
+  },
+  "corners": [
+   [
+    2177.39990234375,
+    3353.699951171875
+   ],
+   [
+    1010.0,
+    3331.699951171875
+   ],
+   [
+    1020.2000122070312,
+    1482.699951171875
+   ],
+   [
+    2241.89990234375,
+    1514.4000244140625
+   ]
+  ],
+  "left": {
+   "ball": "sports",
+   "ball_margin": 0.356,
+   "card": "110",
+   "inliers": 131,
+   "species": "rhyhorn"
+  },
+  "right": {
+   "ball": "none",
+   "species": "empty"
+  },
+  "top": {
+   "ball": "heavy",
+   "ball_margin": 0.36,
+   "card": "124",
+   "inliers": 51,
+   "species": "spearow"
+  },
+  "tree": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "017",
+   "inliers": 133,
+   "species": "viridian"
+  }
+ },
+ "IMG_20261217_195506.jpg": {
+  "bottom": {
+   "ball": "heavy",
+   "ball_margin": 0.457,
+   "card": "160",
+   "inliers": 104,
+   "species": "exeggcute"
+  },
+  "corners": [
+   [
+    3188.60009765625,
+    1216.300048828125
+   ],
+   [
+    3158.300048828125,
+    2279.5
+   ],
+   [
+    1465.5,
+    2263.5
+   ],
+   [
+    1503.0,
+    1124.4000244140625
+   ]
+  ],
+  "left": {
+   "ball": "sports",
+   "ball_margin": 0.353,
+   "card": "110",
+   "inliers": 100,
+   "species": "rhyhorn"
+  },
+  "right": {
+   "ball": "safari",
+   "ball_margin": 0.182,
+   "card": "084",
+   "inliers": 80,
+   "species": "cubone"
+  },
+  "top": {
+   "ball": "heavy",
+   "ball_margin": 0.343,
+   "card": "124",
+   "inliers": 50,
+   "species": "spearow"
+  },
+  "tree": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "017",
+   "inliers": 89,
+   "species": "viridian"
+  }
+ },
+ "IMG_20261217_195509.jpg": {
+  "bottom": {
+   "ball": "heavy",
+   "ball_margin": 0.536,
+   "card": "160",
+   "inliers": 102,
+   "species": "exeggcute"
+  },
+  "corners": [
+   [
+    3490.800048828125,
+    1158.5
+   ],
+   [
+    3461.89990234375,
+    2300.800048828125
+   ],
+   [
+    1653.9000244140625,
+    2298.300048828125
+   ],
+   [
+    1697.699951171875,
+    1039.300048828125
+   ]
+  ],
+  "left": {
+   "ball": "sports",
+   "ball_margin": 0.37,
+   "card": "110",
+   "inliers": 109,
+   "species": "rhyhorn"
+  },
+  "right": {
+   "ball": "safari",
+   "ball_margin": 0.18,
+   "card": "084",
+   "inliers": 103,
+   "species": "cubone"
+  },
+  "top": {
+   "ball": "heavy",
+   "ball_margin": 0.325,
+   "card": "124",
+   "inliers": 31,
+   "species": "spearow"
+  },
+  "tree": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "017",
+   "inliers": 134,
+   "species": "viridian"
+  }
+ },
+ "IMG_20261217_195512.jpg": {
+  "bottom": {
+   "ball": "heavy",
+   "ball_margin": 0.454,
+   "card": "160",
+   "inliers": 99,
+   "species": "exeggcute"
+  },
+  "corners": [
+   [
+    3469.699951171875,
+    1137.5999755859375
+   ],
+   [
+    3430.5,
+    2379.39990234375
+   ],
+   [
+    1482.0,
+    2315.10009765625
+   ],
+   [
+    1533.699951171875,
+    1059.699951171875
+   ]
+  ],
+  "left": {
+   "ball": "sports",
+   "ball_margin": 0.381,
+   "card": "110",
+   "inliers": 112,
+   "species": "rhyhorn"
+  },
+  "right": {
+   "ball": "safari",
+   "ball_margin": 0.182,
+   "card": "084",
+   "inliers": 78,
+   "species": "cubone"
+  },
+  "top": {
+   "ball": "heavy",
+   "ball_margin": 0.389,
+   "card": "124",
+   "inliers": 48,
+   "species": "spearow"
+  },
+  "tree": {
+   "ball": "heavy",
+   "ball_margin": 1.0,
+   "card": "017",
+   "inliers": 93,
+   "species": "viridian"
+  }
+ }
+}
