@@ -22,7 +22,6 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from pipeline.export_app_icon import TOLERANCE, is_current
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "docs" / "manual" / "cover-art.png"
@@ -137,11 +136,19 @@ def params(name: str) -> list[int]:
     return [cv2.IMWRITE_WEBP_QUALITY, WEBP_QUALITY]
 
 
-def encoded(name: str, image: np.ndarray) -> np.ndarray:
-    """The image as its committed (lossy) file decodes."""
-    ok, data = cv2.imencode(Path(name).suffix, image, params(name))
-    assert ok
-    return cv2.imdecode(data, cv2.IMREAD_UNCHANGED)
+# A lossy file is current when it decodes close to the render. Encoders differ a little between
+# machines (libwebp on macOS and on the Linux CI), so the file cannot be compared with a fresh
+# encoding; compression error is about 1.5 levels on average, a 2 px shift of the art about 7.
+MEAN_ERROR = 2.5
+P99_ERROR = 16
+
+
+def lossy_current(path: Path, expected: np.ndarray) -> bool:
+    current = cv2.imread(str(path), cv2.IMREAD_UNCHANGED)
+    if current is None or current.shape != expected.shape:
+        return False
+    error = np.abs(current.astype(np.int16) - expected.astype(np.int16))
+    return float(error.mean()) <= MEAN_ERROR and float(np.percentile(error, 99)) <= P99_ERROR
 
 
 def render(art: np.ndarray) -> dict[str, np.ndarray]:
@@ -157,7 +164,7 @@ def main(argv: list[str] | None = None, source: Path = SOURCE, out: Path = OUT, 
     for name, image in images.items():
         path = out / name
         if check:
-            if not is_current(path, encoded(name, image)):
+            if not lossy_current(path, image):
                 stale.append(path)
         else:
             out.mkdir(parents=True, exist_ok=True)

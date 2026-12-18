@@ -81,3 +81,15 @@ def test_check_reports_missing_and_stale_files(tmp_path, capsys):
 def test_missing_source(tmp_path):
     with pytest.raises(FileNotFoundError):
         splash.main([], source=tmp_path / "none.png", out=tmp_path, geometry_path=tmp_path / "g.json")
+
+
+def test_lossy_check_accepts_compression_but_not_changes(tmp_path, layers):
+    art = layers["art.webp"]
+    path = tmp_path / "art.webp"
+    # another encoder setting stands for another machine's libwebp
+    cv2.imwrite(str(path), art, [cv2.IMWRITE_WEBP_QUALITY, 80])
+    assert splash.lossy_current(path, art)
+    cv2.imwrite(str(path), np.roll(art, 2, axis=1), [cv2.IMWRITE_WEBP_QUALITY, splash.WEBP_QUALITY])
+    assert not splash.lossy_current(path, art)
+    cv2.imwrite(str(path), art[:-1], [cv2.IMWRITE_WEBP_QUALITY, splash.WEBP_QUALITY])
+    assert not splash.lossy_current(path, art)
