@@ -88,7 +88,9 @@ def test_evaluate_runs_the_models_on_the_cut_regions(tmp_path):
         **{p: {"species": "empty", "ball": "none"} for p in ("top", "bottom", "left", "right")},
     }
     species, balls = Fixed("empty"), Fixed("heavy")
-    results = ev.evaluate({"a.jpg": label, "b.jpg": {"error": "no gym found"}}, tmp_path, species, balls, 0, 0, tmp_path / "s")
+    results = ev.evaluate(
+        {"a.jpg": label, "b.jpg": {"error": "no gym found"}}, tmp_path, species, balls, 0, 0, tmp_path / "s"
+    )
     assert [(r[0], r[1], r[3] == r[4]) for r in results] == [
         ("species", "tree", False),
         ("balls", "tree", True),

@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-require-imports */
 import type { Expansion } from '@/catalog';
 
 export interface ExpansionInfo {

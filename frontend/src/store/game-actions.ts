@@ -125,13 +125,25 @@ export function replaceInSlot(
 ): SavedGame {
   const cards = slotCards(game, playerId, hostId, slot);
   if (index < 0 || index >= cards.length) throw new Error(`no card ${index} in ${slot}`);
-  return setSlot(game, playerId, hostId, slot, cards.map((c, i) => (i === index ? cardId : c)));
+  return setSlot(
+    game,
+    playerId,
+    hostId,
+    slot,
+    cards.map((c, i) => (i === index ? cardId : c)),
+  );
 }
 
 export function removeFromSlot(game: SavedGame, playerId: string, hostId: string, slot: Slot, index: number): SavedGame {
   const cards = slotCards(game, playerId, hostId, slot);
   if (index < 0 || index >= cards.length) throw new Error(`no card ${index} in ${slot}`);
-  return setSlot(game, playerId, hostId, slot, cards.filter((_, i) => i !== index));
+  return setSlot(
+    game,
+    playerId,
+    hostId,
+    slot,
+    cards.filter((_, i) => i !== index),
+  );
 }
 
 /** Replaces a whole host (e.g. from the editor or the scanner), keeping its id. */
@@ -143,11 +155,7 @@ export function saveHost(game: SavedGame, playerId: string, host: Host): SavedGa
   return dropManualPoints(next, (id) => id.split(':')[0] !== host.id);
 }
 
-export function setPokecentro(
-  game: SavedGame,
-  playerId: string,
-  patch: Partial<Player['pokecentro']>,
-): SavedGame {
+export function setPokecentro(game: SavedGame, playerId: string, patch: Partial<Player['pokecentro']>): SavedGame {
   if (patch.cards !== undefined && (!Number.isInteger(patch.cards) || patch.cards < 0)) {
     throw new Error('Pokécentro cards must be a non-negative integer');
   }

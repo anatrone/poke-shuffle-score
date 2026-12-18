@@ -129,7 +129,8 @@ def main(argv: list[str] | None = None, photos: Path = PHOTOS, synth_dir: Path =
     written = generate(labels, photos, synth_dir, args.copies, args.seed, args.fold)
     out = held_out(labels, args.fold)
     gyms = sorted({gym(label) for label in out.values()})
-    print(f"{len(labels)} photos: {len(labels) - len(out)} trained on, {len(out)} held out (Gyms {', '.join(gyms) or 'none'})")
+    trained = len(labels) - len(out)
+    print(f"{len(labels)} photos: {trained} trained on, {len(out)} held out (Gyms {', '.join(gyms) or 'none'})")
     print(f"wrote {dict(written)} images ({removed} from an earlier run removed)")
     return 0
 

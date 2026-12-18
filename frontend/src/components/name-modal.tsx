@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Modal, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { colors, font, radius, spacing } from '@/ui/theme';
@@ -16,9 +16,12 @@ interface Props {
 /** Small dialog to type a player name (✕ cancels, ✓ saves). */
 export function NameModal({ visible, title, initial = '', onCancel, onSave }: Props) {
   const [name, setName] = useState(initial);
-  useEffect(() => {
+  // the name starts over each time the dialog opens
+  const [shown, setShown] = useState(visible);
+  if (shown !== visible) {
+    setShown(visible);
     if (visible) setName(initial);
-  }, [visible, initial]);
+  }
   const save = () => name.trim() && onSave(name.trim());
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel}>

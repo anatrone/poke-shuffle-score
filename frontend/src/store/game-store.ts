@@ -44,8 +44,7 @@ export const useGameStore = create<GameStore>()(
           const { [gameId]: _removed, ...games } = s.games;
           return { games };
         }),
-      update: (gameId, change) =>
-        set((s) => ({ games: { ...s.games, [gameId]: change(requireGame(s.games, gameId)) } })),
+      update: (gameId, change) => set((s) => ({ games: { ...s.games, [gameId]: change(requireGame(s.games, gameId)) } })),
       addHost: (gameId, playerId, cardId) => {
         const [game, hostId] = addHost(requireGame(get().games, gameId), playerId, cardId);
         set((s) => ({ games: { ...s.games, [gameId]: game } }));

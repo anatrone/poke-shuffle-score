@@ -22,7 +22,6 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "docs" / "manual" / "cover-art.png"
 OUT = ROOT / "frontend" / "assets" / "images" / "splash"

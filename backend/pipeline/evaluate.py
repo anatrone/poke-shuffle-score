@@ -23,7 +23,7 @@ import cv2
 import numpy as np
 
 from pipeline import synth_dataset as synth
-from pipeline.crop_halves import EMPTY, NO_BALL, POSITIONS, POKEDEX
+from pipeline.crop_halves import EMPTY, NO_BALL, POKEDEX, POSITIONS
 
 ROOT = Path(__file__).resolve().parents[1]
 PHOTOS = ROOT / "assets" / "photos_test"

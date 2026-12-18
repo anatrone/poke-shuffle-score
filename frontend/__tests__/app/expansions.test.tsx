@@ -39,9 +39,7 @@ it('shows the expansion symbols in the history', async () => {
   await renderRouter('./src/app', { initialUrl: '/' });
 
   expect(screen.getByLabelText('Expansões: Liga Kanto, Liga Sinnoh')).toBeTruthy();
-  expect(
-    screen.getByLabelText('Expansões: Liga Kanto, Liga Johto, Liga Hoenn, Liga Sinnoh, Cartas promocionais'),
-  ).toBeTruthy();
+  expect(screen.getByLabelText('Expansões: Liga Kanto, Liga Johto, Liga Hoenn, Liga Sinnoh, Cartas promocionais')).toBeTruthy();
   expect(screen.getAllByTestId('expansion-icon-kanto')).toHaveLength(2);
   expect(screen.getAllByTestId('expansion-icon-sinnoh')).toHaveLength(2);
   expect(screen.getAllByTestId('expansion-icon-promo')).toHaveLength(1);

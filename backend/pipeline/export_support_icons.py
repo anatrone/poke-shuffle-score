@@ -25,7 +25,9 @@ from pipeline.export_app_icon import is_current
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "docs" / "manual" / "card-of-support.png"
 OUT = ROOT / "frontend" / "assets" / "images" / "support"
-DRAGON_SOURCE = ROOT / "backend" / "assets" / "cards" / "horizontal" / "promotional_cards" / "pokemon_shuffle_card_es01.png"
+DRAGON_SOURCE = (
+    ROOT / "backend" / "assets" / "cards" / "horizontal" / "promotional_cards" / "pokemon_shuffle_card_es01.png"
+)
 # Mew's badge on ES01 (560x870), radius about 26.
 DRAGON_CENTRE = (45, 648)
 
@@ -128,7 +130,14 @@ def badge(image: np.ndarray, cx: float, cy: float) -> np.ndarray:
     crop = image[y0 : y0 + 2 * TYPE_HALF, x0 : x0 + 2 * TYPE_HALF]
     gray = cv2.GaussianBlur(cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY), (3, 3), 0)
     found = cv2.HoughCircles(
-        gray, cv2.HOUGH_GRADIENT, dp=1, minDist=40, param1=120, param2=18, minRadius=TYPE_RADIUS[0], maxRadius=TYPE_RADIUS[1]
+        gray,
+        cv2.HOUGH_GRADIENT,
+        dp=1,
+        minDist=40,
+        param1=120,
+        param2=18,
+        minRadius=TYPE_RADIUS[0],
+        maxRadius=TYPE_RADIUS[1],
     )
     if found is None:
         raise ValueError(f"no badge near {(cx, cy)}")
@@ -151,7 +160,7 @@ def badge(image: np.ndarray, cx: float, cy: float) -> np.ndarray:
 def render(image: np.ndarray, dragon_card: np.ndarray | None = None) -> dict[str, np.ndarray]:
     out: dict[str, np.ndarray] = {}
     for cy, names in TYPE_ROWS:
-        for cx, name in zip(TYPE_X, names):
+        for cx, name in zip(TYPE_X, names, strict=True):
             out[f"type-{name}"] = square(badge(image, cx, cy), TYPE_SIZE)
     if dragon_card is None:
         dragon_card = load(DRAGON_SOURCE)

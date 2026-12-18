@@ -50,9 +50,7 @@ describe('scoreGame', () => {
     const spearow = score(player('a', [host('cinnabar', { top: ['spearow'] }), host('cinnabar', { top: ['hoothoot'] })]));
     expect(pointsOf(spearow, 'spearow')).toBe(6);
     // Electabuzz: 1 x gym + 1 x planta
-    const electabuzz = score(
-      player('a', [host('cinnabar', { left: ['electabuzz'], bottom: ['bulbasaur'] }), host('cinnabar')]),
-    );
+    const electabuzz = score(player('a', [host('cinnabar', { left: ['electabuzz'], bottom: ['bulbasaur'] }), host('cinnabar')]));
     expect(pointsOf(electabuzz, 'electabuzz')).toBe(3);
   });
 
@@ -68,7 +66,11 @@ describe('scoreGame', () => {
 
   it('per_distinct', () => {
     const result = score(
-      player('a', [host('cinnabar', { bottom: ['jumpluff'], top: ['natu'] }), host('cinnabar', { top: ['natu'] }), host('cinnabar', { top: ['starly'] })]),
+      player('a', [
+        host('cinnabar', { bottom: ['jumpluff'], top: ['natu'] }),
+        host('cinnabar', { top: ['natu'] }),
+        host('cinnabar', { top: ['starly'] }),
+      ]),
     );
     expect(pointsOf(result, 'jumpluff')).toBe(4);
   });
@@ -87,15 +89,29 @@ describe('scoreGame', () => {
   });
 
   it('distinct_at_least: different gym types, otherwise base', () => {
-    const eight = score(player('a', EIGHT_GYMS.map((g) => host(g))));
+    const eight = score(
+      player(
+        'a',
+        EIGHT_GYMS.map((g) => host(g)),
+      ),
+    );
     expect(pointsOf(eight, 'pewter')).toBe(10);
-    const seven = score(player('a', [...EIGHT_GYMS.slice(0, 7), 'cinnabar'].map((g) => host(g))));
+    const seven = score(
+      player(
+        'a',
+        [...EIGHT_GYMS.slice(0, 7), 'cinnabar'].map((g) => host(g)),
+      ),
+    );
     expect(pointsOf(seven, 'pewter')).toBe(0);
     const mankey = (plants: string[]) =>
       pointsOf(score(player('a', [host('cinnabar', { top: ['mankey'], bottom: plants })])), 'mankey');
     expect(mankey([])).toBe(5);
     const three = score(
-      player('a', [host('cinnabar', { top: ['mankey'], bottom: ['bulbasaur'] }), host('cinnabar', { bottom: ['oddish'] }), host('cinnabar', { bottom: ['chikorita'] })]),
+      player('a', [
+        host('cinnabar', { top: ['mankey'], bottom: ['bulbasaur'] }),
+        host('cinnabar', { bottom: ['oddish'] }),
+        host('cinnabar', { bottom: ['chikorita'] }),
+      ]),
     );
     expect(pointsOf(three, 'mankey')).toBe(15);
   });
@@ -117,7 +133,9 @@ describe('scoreGame', () => {
 
   it('host_has, host_lacks and alone_on_host look at the other Pokémon on the same host', () => {
     expect(pointsOf(score(player('a', [host('cinnabar', { left: ['rattata'], right: ['ponyta'] })])), 'rattata')).toBe(15);
-    expect(pointsOf(score(player('a', [host('cinnabar', { left: ['rattata'] }), host('cinnabar', { right: ['ponyta'] })])), 'rattata')).toBe(0);
+    expect(
+      pointsOf(score(player('a', [host('cinnabar', { left: ['rattata'] }), host('cinnabar', { right: ['ponyta'] })])), 'rattata'),
+    ).toBe(0);
     expect(pointsOf(score(player('a', [host('cinnabar', { left: ['charizard'], top: ['natu'] })])), 'charizard')).toBe(7);
     expect(pointsOf(score(player('a', [host('cinnabar', { left: ['charizard'], right: ['ponyta'] })])), 'charizard')).toBe(0);
     expect(pointsOf(score(player('a', [host('cinnabar', { left: ['mudkip'] })])), 'mudkip')).toBe(10);
@@ -136,16 +154,28 @@ describe('scoreGame', () => {
     const saffron = score(player('a', [host('saffron'), host('saffron'), host('saffron')]));
     expect(sumOf(saffron, 'saffron')).toBe(9);
     // Gigantamax Lapras counts as Lapras
-    const lapras = score(player('a', [host('cinnabar', { bottom: ['lapras'] }), host('cinnabar', { bottom: ['gigantamax_lapras'] })]));
+    const lapras = score(
+      player('a', [host('cinnabar', { bottom: ['lapras'] }), host('cinnabar', { bottom: ['gigantamax_lapras'] })]),
+    );
     expect(sumOf(lapras, 'lapras') + sumOf(lapras, 'gigantamax_lapras')).toBe(15);
-    const many = score(player('a', Array.from({ length: 9 }, () => host('saffron'))));
+    const many = score(
+      player(
+        'a',
+        Array.from({ length: 9 }, () => host('saffron')),
+      ),
+    );
     expect(sumOf(many, 'saffron')).toBe(49);
   });
 
   it('distinct_set_table: one venenoso set, using the longest table', () => {
     const moths = ['butterfree', 'dustox', 'beautifly', 'venomoth', 'mothim', 'ledyba', 'masquerain'];
     const set = (species: string[]) => {
-      const result = score(player('a', species.map((s) => host('cinnabar', { top: [s] }))));
+      const result = score(
+        player(
+          'a',
+          species.map((s) => host('cinnabar', { top: [s] })),
+        ),
+      );
       return result.total - species.length; // minus 1 point per Cinnabar
     };
     expect(set(['butterfree'])).toBe(0);
@@ -156,12 +186,22 @@ describe('scoreGame', () => {
   });
 
   it('count_table, distinct_table and range_table', () => {
-    const charmander = score(player('a', [host('cinnabar', { right: ['charmander_promo'], left: ['diglett', 'diglett', 'diglett'] })]));
+    const charmander = score(
+      player('a', [host('cinnabar', { right: ['charmander_promo'], left: ['diglett', 'diglett', 'diglett'] })]),
+    );
     expect(pointsOf(charmander, 'charmander_promo')).toBe(6);
     const treecko = score(player('a', [host('cinnabar', { bottom: ['treecko'] }), host('cinnabar', { bottom: ['oddish'] })]));
     expect(pointsOf(treecko, 'treecko')).toBe(3);
     const scovillain = (gyms: number) =>
-      pointsOf(score(player('a', [host('cinnabar', { bottom: ['scovillain'] }), ...Array.from({ length: gyms - 1 }, () => host('cinnabar'))])), 'scovillain');
+      pointsOf(
+        score(
+          player('a', [
+            host('cinnabar', { bottom: ['scovillain'] }),
+            ...Array.from({ length: gyms - 1 }, () => host('cinnabar')),
+          ]),
+        ),
+        'scovillain',
+      );
     expect(scovillain(5)).toBe(15);
     expect(scovillain(6)).toBe(7);
     expect(scovillain(11)).toBe(3);
@@ -187,14 +227,18 @@ describe('scoreGame', () => {
 
 describe('cards that change their host', () => {
   it('Caterpie makes its gym count twice for its type and for gyms', () => {
-    const result = score(player('a', [host('celadon', { right: ['caterpie'] }), host('saffron', { right: ['caterpie'] }), host('saffron')]));
+    const result = score(
+      player('a', [host('celadon', { right: ['caterpie'] }), host('saffron', { right: ['caterpie'] }), host('saffron')]),
+    );
     expect(pointsOf(result, 'celadon')).toBe(5); // 3 gyms + 2 Caterpie copies
     expect(sumOf(result, 'saffron')).toBe(9); // 3 Saffron
     expect(pointsOf(result, 'caterpie')).toBe(0);
   });
 
   it('Caterpie does nothing on a Pokédex and adds no different gym type', () => {
-    const result = score(player('a', [host(null, { left: ['caterpie'], right: ['jigglypuff'] }), host('cinnabar', { right: ['caterpie'] })]));
+    const result = score(
+      player('a', [host(null, { left: ['caterpie'], right: ['jigglypuff'] }), host('cinnabar', { right: ['caterpie'] })]),
+    );
     expect(pointsOf(result, 'jigglypuff')).toBe(2);
     const pewter = score(player('a', [host('pewter', { right: ['caterpie'] }), ...EIGHT_GYMS.slice(1, 7).map((g) => host(g))]));
     expect(pointsOf(pewter, 'pewter')).toBe(0);
@@ -214,7 +258,8 @@ describe('cards that change their host', () => {
 });
 
 describe('Pokécentros', () => {
-  const field = (cardId: string, cards: number) => score(player('a', [host('cinnabar', { left: ['ponyta'] })], { cardId, cards })).pokecentro;
+  const field = (cardId: string, cards: number) =>
+    score(player('a', [host('cinnabar', { left: ['ponyta'] })], { cardId, cards })).pokecentro;
 
   it('base and Sinnoh variants', () => {
     expect(field('pc01', 5)).toBe(5);
@@ -236,15 +281,23 @@ it('rejects a card placed in a slot it has no half for', () => {
 });
 
 it('scores a full two-player game (hand-checked)', () => {
-  const ana = player('ana', [
-    host('cinnabar', { top: ['natu'], bottom: ['squirtle'], left: ['ponyta'], right: ['sandshrew'] }),
-    host('vermilion', { left: ['charmander'], right: ['vulpix'] }),
-  ], { cardId: 'pc01', cards: 3 });
-  const bia = player('bia', [
-    host('pewter', { top: ['geodude'], bottom: ['lapras'] }),
-    host('cinnabar', { bottom: ['lapras'] }),
-    host(null, { top: ['spearow'] }),
-  ], { cardId: 'pc06', cards: 2 });
+  const ana = player(
+    'ana',
+    [
+      host('cinnabar', { top: ['natu'], bottom: ['squirtle'], left: ['ponyta'], right: ['sandshrew'] }),
+      host('vermilion', { left: ['charmander'], right: ['vulpix'] }),
+    ],
+    { cardId: 'pc01', cards: 3 },
+  );
+  const bia = player(
+    'bia',
+    [
+      host('pewter', { top: ['geodude'], bottom: ['lapras'] }),
+      host('cinnabar', { bottom: ['lapras'] }),
+      host(null, { top: ['spearow'] }),
+    ],
+    { cardId: 'pc06', cards: 2 },
+  );
   const [a, b] = scoreGame({ players: [ana, bia] });
   // Ana: Cinnabar 1, Natu 5, Squirtle 5, 3 different fogo 3 x 5, Sandshrew 2, Vermilion majority 3, cave 3
   expect(a.total).toBe(1 + 5 + 5 + 15 + 2 + 3 + 3);

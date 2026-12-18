@@ -71,7 +71,13 @@ export function glossaryEntries(index: CatalogIndex): GlossaryEntry[] {
     const halves = card.kind === 'tree' ? { tree: card.tree } : card.halves;
     const present = Object.values(halves).filter((h) => h != null);
     const species = present.map((h) => index.species(h.species));
-    const key = [card.kind, card.expansion, ...Object.entries(halves).map(([p, h]) => `${p}:${h!.species}@${h!.ball}`).sort()].join('|');
+    const key = [
+      card.kind,
+      card.expansion,
+      ...Object.entries(halves)
+        .map(([p, h]) => `${p}:${h!.species}@${h!.ball}`)
+        .sort(),
+    ].join('|');
     add(key, {
       id: card.id,
       kind: card.kind === 'tree' ? 'gym' : card.kind,

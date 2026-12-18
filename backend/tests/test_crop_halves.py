@@ -57,9 +57,7 @@ def test_ball_classes():
 
 def test_card_index_covers_every_half_once(catalog):
     index = ch.card_index(catalog)
-    assert sum(len(ids) for ids in index.values()) == sum(
-        1 if c["kind"] == "tree" else 2 for c in catalog["cards"]
-    )
+    assert sum(len(ids) for ids in index.values()) == sum(1 if c["kind"] == "tree" else 2 for c in catalog["cards"])
     assert index["top:spearow@dive"] == ["114"]
     assert index["tree:secret@none"]
 

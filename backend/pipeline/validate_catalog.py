@@ -22,16 +22,54 @@ SPECIES_KINDS = {"pokemon", "gym", "arena"}
 CARD_KINDS = {"tree": ("tree",), "vertical": ("top", "bottom"), "horizontal": ("left", "right")}
 OTHER_KINDS = {"rocket", "pokecentro"}
 TYPES = {
-    "terrestre", "agua", "venenoso", "normal", "fogo", "planta", "voador",
-    "inseto", "eletrico", "psiquico", "sombrio", "fantasma", "metal", "fada", "dragao",
+    "terrestre",
+    "agua",
+    "venenoso",
+    "normal",
+    "fogo",
+    "planta",
+    "voador",
+    "inseto",
+    "eletrico",
+    "psiquico",
+    "sombrio",
+    "fantasma",
+    "metal",
+    "fada",
+    "dragao",
 }
 BALLS = {
-    "poke", "level", "dive", "heavy", "sports", "safari", "friend", "park", "love", "master",
-    "gold", "moon", "hisuian",
+    "poke",
+    "level",
+    "dive",
+    "heavy",
+    "sports",
+    "safari",
+    "friend",
+    "park",
+    "love",
+    "master",
+    "gold",
+    "moon",
+    "hisuian",
 }
 GYMS = {
-    "vermilion", "pewter", "viridian", "cinnabar", "fuchsia", "celadon", "cerulean", "saffron",
-    "goldenrod", "azalea", "lavaridge", "violet", "mauville", "police_jenny", "eterna", "secret",
+    "vermilion",
+    "pewter",
+    "viridian",
+    "cinnabar",
+    "fuchsia",
+    "celadon",
+    "cerulean",
+    "saffron",
+    "goldenrod",
+    "azalea",
+    "lavaridge",
+    "violet",
+    "mauville",
+    "police_jenny",
+    "eterna",
+    "secret",
 }
 ARENAS = {"planta", "fogo", "veneno"}
 # selectors without a value; the rest are "<prefix>:<value>"
@@ -210,8 +248,10 @@ def main(argv: list[str] | None = None) -> int:
     errors = validate(catalog)
     for e in errors:
         print(e)
-    print(f"{len(catalog['species'])} species, {len(catalog['cards']) + len(catalog['other_cards'])} cards: "
-          + ("OK" if not errors else f"{len(errors)} problem(s)"))
+    print(
+        f"{len(catalog['species'])} species, {len(catalog['cards']) + len(catalog['other_cards'])} cards: "
+        + ("OK" if not errors else f"{len(errors)} problem(s)")
+    )
     return 1 if errors else 0
 
 

@@ -54,12 +54,7 @@ export function PillButton({ icon, label, onPress, disabled, primary }: Props & 
       accessibilityState={{ disabled: !!disabled }}
       disabled={disabled}
       onPress={onPress}
-      style={({ pressed }) => [
-        styles.pill,
-        gold && styles.pillPrimary,
-        disabled && styles.disabled,
-        pressed && styles.pressed,
-      ]}>
+      style={({ pressed }) => [styles.pill, gold && styles.pillPrimary, disabled && styles.disabled, pressed && styles.pressed]}>
       <MaterialCommunityIcons name={icon} size={22} color={fg} />
       <Text style={[styles.pillText, { color: fg }]}>{label}</Text>
     </Pressable>

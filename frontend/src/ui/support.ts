@@ -1,6 +1,6 @@
 // The support card (docs/manual/card-of-support.png) as data: the app shows it as text, with
 // the icons pipeline.export_support_icons cuts from the picture.
-/* eslint-disable @typescript-eslint/no-require-imports */
+
 import type { Expansion } from '@/catalog';
 
 export interface SupportType {

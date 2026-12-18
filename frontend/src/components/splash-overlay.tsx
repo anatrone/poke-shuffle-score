@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Animated, StyleSheet, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -33,7 +33,7 @@ function Cover() {
   const insets = useSafeAreaInsets();
   const hydrated = useGameStore((s) => s.hydrated);
   const finish = useSplash((s) => s.finish);
-  const opacity = useRef(new Animated.Value(1)).current;
+  const opacity = useState(() => new Animated.Value(1))[0];
   const [minimumShown, setMinimumShown] = useState(false);
   const layout = splashLayout(width, height, insets.bottom);
 

@@ -85,8 +85,7 @@ export default function NewGameScreen() {
   const [expansions, setExpansions] = useState<Expansion[]>([]);
   const full = names.length >= MAX_PLAYERS;
 
-  const toggle = (e: Expansion) =>
-    setExpansions(expansions.includes(e) ? expansions.filter((x) => x !== e) : [...expansions, e]);
+  const toggle = (e: Expansion) => setExpansions(expansions.includes(e) ? expansions.filter((x) => x !== e) : [...expansions, e]);
 
   const add = () => {
     if (full) return;
@@ -136,12 +135,7 @@ export default function NewGameScreen() {
           </View>
         )}
         {names.map((name, i) => (
-          <PlayerRow
-            key={`${name}-${i}`}
-            name={name}
-            seat={i}
-            onRemove={() => setNames(names.filter((_, j) => j !== i))}
-          />
+          <PlayerRow key={`${name}-${i}`} name={name} seat={i} onRemove={() => setNames(names.filter((_, j) => j !== i))} />
         ))}
         {full && <Text style={styles.hint}>Mesa cheia: o jogo é para até {MAX_PLAYERS} jogadores.</Text>}
       </Panel>

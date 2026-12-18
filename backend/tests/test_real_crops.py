@@ -13,7 +13,10 @@ from pipeline.crop_halves import EMPTY, NO_BALL, POSITIONS
 def label(gym: str, top: str = EMPTY) -> dict:
     """A photo's label: the Gym card, a Pokémon on top (or nothing), the rest empty."""
     x, y, w, h = sd.REGIONS["tree"]
-    out = {"corners": [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], "tree": {"card": gym, "species": "viridian", "ball": "heavy"}}
+    out = {
+        "corners": [[x, y], [x + w, y], [x + w, y + h], [x, y + h]],
+        "tree": {"card": gym, "species": "viridian", "ball": "heavy"},
+    }
     for p in POSITIONS[1:]:
         out[p] = {"species": EMPTY, "ball": NO_BALL}
     if top != EMPTY:
@@ -22,7 +25,11 @@ def label(gym: str, top: str = EMPTY) -> dict:
 
 
 def test_folds_keep_a_gym_together_and_come_out_even():
-    labels = {f"{gym}-{i}.jpg": label(gym) for gym, count in [("a", 6), ("b", 4), ("c", 3), ("d", 3), ("e", 2)] for i in range(count)}
+    labels = {
+        f"{gym}-{i}.jpg": label(gym)
+        for gym, count in [("a", 6), ("b", 4), ("c", 3), ("d", 3), ("e", 2)]
+        for i in range(count)
+    }
     of = rc.folds(labels)
     assert set(of) == {"a", "b", "c", "d", "e"}
     sizes = [len(rc.held_out(labels, f)) for f in range(rc.FOLDS)]

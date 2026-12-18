@@ -41,7 +41,11 @@ def test_parity_samples_the_python_inputs():
     frame = em.formula_frame()
     assert frame.shape == (synth.FRAME_H, synth.FRAME_W, 3)
     # the formula the app's test reproduces
-    assert tuple(frame[10, 20]) == ((20 * 7 + 10 * 3) % 256, (20 * 20 + 10 * 5) % 256, ((20 // 8) * 31 + (10 // 8) * 17) % 256)
+    assert tuple(frame[10, 20]) == (
+        (20 * 7 + 10 * 3) % 256,
+        (20 * 20 + 10 * 5) % 256,
+        ((20 // 8) * 31 + (10 // 8) * 17) % 256,
+    )
     for model, size in (("species", synth.SPECIES_INPUT), ("balls", synth.BALL_INPUT)):
         assert set(samples[model]) == set(crop_halves.POSITIONS)
         for rows in samples[model].values():

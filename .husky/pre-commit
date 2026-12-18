@@ -4,3 +4,4 @@ if [ "$branch" = "dev" ] || [ "$branch" = "master" ]; then
   exit 1
 fi
 node scripts/validate-branch-name.mjs "$branch"
+npx --no -- lint-staged

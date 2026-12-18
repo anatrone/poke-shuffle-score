@@ -110,8 +110,17 @@ def test_species_field_problems_are_reported(catalog):
     broken["species"]["arena_fogo"]["arena"] = "gelo"
     broken["species"]["abra"]["types"] = []
     errors = "\n".join(vc.validate_species(broken))
-    for fragment in ("missing cost", "bad kind", "bad expansion", "unknown types", "counts_as unknown",
-                     "unknown selector", "unknown gym", "unknown arena", "pokemon without types"):
+    for fragment in (
+        "missing cost",
+        "bad kind",
+        "bad expansion",
+        "unknown types",
+        "counts_as unknown",
+        "unknown selector",
+        "unknown gym",
+        "unknown arena",
+        "pokemon without types",
+    ):
         assert fragment in errors
 
 
@@ -133,7 +142,15 @@ def test_rule_problems_are_reported(rule, fragment):
 
 def test_valid_selectors():
     names = {"Diglett"}
-    for sel in ("gyms", "type:fogo", "ball:same_as_self", "gym:pewter", "expansion:hoenn", "slot:bottom", "name:Diglett"):
+    for sel in (
+        "gyms",
+        "type:fogo",
+        "ball:same_as_self",
+        "gym:pewter",
+        "expansion:hoenn",
+        "slot:bottom",
+        "name:Diglett",
+    ):
         assert vc.check_selector(sel, names) is None, sel
 
 

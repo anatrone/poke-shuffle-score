@@ -25,10 +25,7 @@ const RELEASE_SIGNING_SELECTION = `signingConfig System.getenv('${KEYSTORE_ENV.p
 export function applyReleaseSigning(buildGradle: string): string {
   if (buildGradle.includes(KEYSTORE_ENV.path)) return buildGradle;
 
-  const withSigningConfig = buildGradle.replace(
-    /(signingConfigs \{\n)/,
-    `$1${RELEASE_SIGNING_CONFIG}`,
-  );
+  const withSigningConfig = buildGradle.replace(/(signingConfigs \{\n)/, `$1${RELEASE_SIGNING_CONFIG}`);
   const withReleaseType = withSigningConfig.replace(
     /(buildTypes \{[\s\S]*?release \{[\s\S]*?)signingConfig signingConfigs\.debug/,
     `$1${RELEASE_SIGNING_SELECTION}`,

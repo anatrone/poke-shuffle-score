@@ -16,7 +16,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from pipeline.export_app_icon import TOLERANCE, is_current
+from pipeline.export_app_icon import is_current
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "docs" / "manual" / "legend.png"

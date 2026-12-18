@@ -7,11 +7,15 @@ const index = new CatalogIndex();
 
 describe('field selectors', () => {
   const field = buildField(
-    player('a', [
-      host('cinnabar', { top: ['natu'], bottom: ['illumise'], left: ['diglett_alola'], right: ['sandshrew'] }),
-      host('arena_fogo', { left: ['ponyta'] }),
-      host(null, { top: ['hoothoot'] }),
-    ], { cardId: 'pc01', cards: 2 }),
+    player(
+      'a',
+      [
+        host('cinnabar', { top: ['natu'], bottom: ['illumise'], left: ['diglett_alola'], right: ['sandshrew'] }),
+        host('arena_fogo', { left: ['ponyta'] }),
+        host(null, { top: ['hoothoot'] }),
+      ],
+      { cardId: 'pc01', cards: 2 },
+    ),
     index,
   );
   const natu = field.cards.find((c) => c.speciesKey === 'natu')!;
