@@ -1,10 +1,10 @@
-// The live scanner: camera frames → guide frame → both models at the five positions → votes.
+// The scanner: while a capture runs, camera frames → guide frame → both models at the five positions → votes.
 // Native parts (VisionCamera, its GPU resizer, TFLite) live here; tests mock this module.
 import { Asset } from 'expo-asset';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { loadTensorflowModel, type TfliteModel } from 'react-native-fast-tflite';
 import { useFrameOutput, type CameraFrameOutput } from 'react-native-vision-camera';
-import { scheduleOnRN } from 'react-native-worklets';
+import { createSynchronizable, scheduleOnRN } from 'react-native-worklets';
 
 import type { CatalogIndex, Expansion } from '@/catalog';
 
@@ -60,18 +60,24 @@ function toArrayBuffer(bytes: Uint8Array): ArrayBuffer {
   return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
 }
 
-export function useScanner(index: CatalogIndex, expansions: readonly Expansion[] | undefined, paused: boolean): Scanner {
+/** `active`: the models run on the camera frames only while it is on (a capture), not while the player aims. */
+export function useScanner(index: CatalogIndex, expansions: readonly Expansion[] | undefined, active: boolean): Scanner {
   const species = useBundledModel(SPECIES_MODEL);
   const balls = useBundledModel(BALLS_MODEL);
   const allowed = useMemo(() => allowedClasses(index, expansions), [index, expansions]);
   const [votes, setVotes] = useState<Votes>(newVotes);
   const [frames, setFrames] = useState(0);
-  const pausedRef = useRef(paused);
-  pausedRef.current = paused;
+  const activeRef = useRef(active);
+  activeRef.current = active;
+  // read by the frame worklet on the camera thread: no model runs between captures
+  const running = useMemo(() => createSynchronizable(false), []);
+  useEffect(() => {
+    running.setBlocking(active);
+  }, [running, active]);
 
   const onScores = useCallback(
     (scores: FrameScores) => {
-      if (pausedRef.current) return;
+      if (!activeRef.current) return;
       setVotes((v) => addFrame(v, scores, allowed));
       setFrames((n) => n + 1);
     },
@@ -91,7 +97,7 @@ export function useScanner(index: CatalogIndex, expansions: readonly Expansion[]
     onFrame(frame) {
       'worklet';
       try {
-        if (speciesModel == null || ballsModel == null || !frame.isPlanar) return;
+        if (!running.getDirty() || speciesModel == null || ballsModel == null || !frame.isPlanar) return;
         const planes = frame.getPlanes();
         if (planes.length < 3) return;
         const [luma, u, v] = planes;
