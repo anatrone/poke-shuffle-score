@@ -270,7 +270,7 @@ describe('about, disclaimer and support', () => {
   it('opens the disclaimer and the support card from About', async () => {
     await renderRouter('./src/app', { initialUrl: '/' });
     await fireEvent.press(screen.getByLabelText('Sobre'));
-    expect(await screen.findByText(/Daniel Sas/)).toBeTruthy();
+    expect((await screen.findAllByText(/Daniel Sas/)).length).toBeGreaterThan(0);
     expect(screen.queryByLabelText('Aviso legal do Pokémon Shuffle')).toBeNull();
     await fireEvent.press(screen.getByLabelText('Ver aviso legal'));
     expect(await screen.findByLabelText('Aviso legal do Pokémon Shuffle')).toBeTruthy();

@@ -25,6 +25,16 @@ def test_sizes_and_channels(images):
     assert images["android-icon-monochrome"].shape == (432, 432, 4)
     assert images["splash-icon"].shape == (1024, 1024, 4)
     assert images["favicon"].shape == (48, 48, 3)
+    logo = images["logo"]
+    assert logo.shape[1] == eai.LOGO_WIDTH and logo.shape[2] == 4
+    assert 1.4 < logo.shape[1] / logo.shape[0] < 2.6  # "Pokémon" over the SHUFFLE tiles
+
+
+def test_bare_logo_is_cropped_to_the_logo(images):
+    alpha = images["logo"][..., 3]
+    # no empty border left around it, and the navy is gone
+    assert alpha[0].max() > 0 or alpha[:, 0].max() > 0
+    assert alpha[0, 0] == 0 and alpha[-1, -1] == 0
 
 
 @pytest.mark.parametrize(

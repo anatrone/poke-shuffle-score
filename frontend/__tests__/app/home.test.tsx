@@ -44,7 +44,7 @@ describe('home', () => {
   it('opens About from the copyright button', async () => {
     await renderRouter('./src/app', { initialUrl: '/' });
     await fireEvent.press(screen.getByLabelText('Sobre'));
-    expect(await screen.findByText(/Daniel Sas/)).toBeTruthy();
+    expect(await screen.findByText('App de pontuação')).toBeTruthy();
   });
 });
 
