@@ -59,7 +59,7 @@ First run, on 12,000 synthetic scenes (54k species and 48k Pokéball images; val
 
 ## Real photos
 
-`backend/assets/photos_test/` holds 40 phone photos of 7 Gyms built up slot by slot, in sleeves, on a dark table, some turned a quarter or half way. The photos are not committed (167 MB); their answer key `labels.json` is.
+`backend/assets/photos_test/` holds 67 phone photos of 11 Gym cards built up slot by slot, in sleeves, on a dark table, some turned a quarter or half way. The second batch (27 photos) shows Park, Heavy, Level, Safari and Sports Balls on purpose, the ones the first batch confused. The photos are not committed; their answer key `labels.json` is.
 
 The answer key comes from `pipeline.label_photos`, not from the models: every visible card is matched against the card scans with SIFT. The tree card found is the Gym, and its corners are kept. Another card belongs to a slot when its centre lies where that slot's card would, half under the Gym. Cards shown at the same place by several printings (other Pokéballs) are told apart by template matching of the ball icon on the Lab channels, since sleeve glare washes colour out but keeps hue. One blurred photo has no Gym found and is left out. The review images (`photos_test/review/`, not committed) were checked by eye.
 
@@ -73,16 +73,34 @@ The answer key comes from `pipeline.label_photos`, not from the models: every vi
 
 When the model's confidence is at least 0.9, species are right in 194/194 regions (exact) and 176/177 (jitter 2), and Pokéballs in 149/151 and 128/132. The scanner can therefore lock a slot only after a few confident frames agree.
 
-With exact alignment, the six Pokéball mistakes are Safari Ball instead of Park or Heavy Ball, and Sports Ball instead of Level Ball, on the same cards across consecutive photos. On the photos, sleeve glare makes the icons paler than on the scans, and the synthetic images do not simulate sleeves yet. That is the next thing to add to the training data.
+The figures above are for the first 40 photos. With exact alignment, the six Pokéball mistakes are Safari Ball instead of Park or Heavy Ball, and Sports Ball instead of Level Ball, on the same cards across consecutive photos. On the photos, sleeve glare makes the icons paler than on the scans, and the synthetic images do not simulate sleeves.
+
+### Training on real photos
+
+`pipeline.real_crops` adds the real photos to the training set. Each photo is warped onto the guide frame 20 times, each a little off (`--jitter 1.5`), half of them with the synthetic camera effects on top. Its five regions and ball patches go into the synthetic training folders, named `real_*.jpg`.
+
+To measure the gain on photos the model has not seen, the Gym cards are split into three folds of 22 photos each. Photos of one Gym card stay in the same fold, since they show one build shot several times as cards were added. With `--fold N` the fold is left out of training, and `pipeline.evaluate --fold N` measures it.
+
+Pokéball model, all 66 placed photos, each measured by the model trained without its fold:
+
+| Model | Pokéballs (268 patches) | Mistakes on slots |
+| --- | --- | --- |
+| synthetic only | 259 (96.6%) | 5 |
+| with the real photos | 264 (98.5%) | 4 |
+
+Synthetic validation accuracy stays the same (99.4–99.6%). Most of the gain is on the Gym's ball, which the app does not ask for: each Gym is printed with one ball. On the slots, four of the mistakes of either model are on species printed with a single ball (Lickitung, Alolan Sandshrew), which the app does not ask for either. The bundled model is trained on all 66 photos.
+
+The species model is not retrained: it misses 1 region in 330, a Growlithe read as the right half instead of the left, which the app's position filter corrects.
 
 ## In the app
 
-The scanner screen shows the camera in a box with the guide frame's aspect ratio, and draws the five regions over it. For every frame it can take (frames arriving while one is analysed are dropped):
+The scanner screen shows the camera in a box with the guide frame's aspect ratio, with corner marks for the five regions. The player lays the Gym and its cards out in them and presses the capture button. Only then are frames read, nothing is saved, and while the player aims no model runs. During a capture, for every frame it can take (frames arriving while one is analysed are dropped):
 
 1. The camera delivers a **YUV 4:2:0** frame (`react-native-vision-camera`), turned upright, about 1280 x 720. YUV planes are plain byte buffers on every device. RGB frames come in hardware buffers that the emulator cannot lock for reading, and so did the GPU resizer that was tried first.
 2. `src/recognition/inputs.ts` finds the guide frame in the middle of the camera frame, as the preview crops it, and cuts each model's input there with OpenCV's `INTER_AREA`, converting YUV to RGB (BT.601, full range) pixel by pixel. Its tests compare the cuts with the Python ones in `parity.json` (within 2 levels).
 3. Both models (`react-native-fast-tflite`) read the five regions: ten inferences per frame.
-4. `src/recognition/votes.ts` and `decide.ts` keep the last 8 readings of each region. A region locks on a card when 4 of them agree with confidence ≥ 0.85, among the classes its position and the game's expansions allow. When the five lock, the phone vibrates and the Gym is saved; *Confirmar* saves it earlier, and the editor opens on it to fix anything missing.
+4. `src/recognition/decide.ts` picks each region's answer among the classes its position and the game's expansions allow, the Gym region included "empty". Below a score of 0.5 a region reads empty rather than the closest card: on the real photos the right answer scored 0.72 or more, and a misframed Gym 0.33 or less.
+5. `src/recognition/votes.ts` keeps the last 8 readings of each region. A region locks on a card when 4 of them agree with confidence ≥ 0.85. A capture ends after 10 frames, when the five regions lock, or after 4 seconds, and keeps each region's most frequent answer. If the Gym region read empty, nothing is added and the player is asked to frame again; otherwise the phone vibrates, the Gym is saved, and the editor opens on it to fix anything missing.
 
 The app needs Android 8.0 (API 26) to read camera frames.
 
@@ -94,7 +112,8 @@ The app needs Android 8.0 (API 26) to read camera frames.
 | Synthetic training images | `pipeline.synth_dataset` | `backend/assets/synth/`: inputs of both models (224 px regions, 112 px ball patches) in class folders, and `manifest.json`. Regenerated, not committed (`--scenes`, `--seed`; `--preview FILE` for a contact sheet). |
 | Training | `pipeline.train` (needs `uv sync --extra train`) | `backend/models/`: both models as Keras and TFLite (float16 weights, uint8 RGB input), with a report of their classes and validation accuracy. Not committed. |
 | Photo answer key | `pipeline.label_photos [PHOTO ...]` | `backend/assets/photos_test/labels.json` (committed) and `review/` images with the answers drawn |
-| Evaluation | `pipeline.evaluate [--jitter N] [--seed S] [--samples DIR]` (needs `--extra train`) | accuracy per model and position on the real photos, and every mistake |
+| Real-photo training images | `pipeline.real_crops [--fold N] [--copies N]` | `backend/assets/synth/*/train/*/real_*.jpg`: the regions and ball patches of the real photos, a little off each time, next to the synthetic ones (a new run replaces them; `--copies 0` only removes them) |
+| Evaluation | `pipeline.evaluate [--jitter N] [--seed S] [--samples DIR] [--fold N]` (needs `--extra train`) | accuracy per model and position on the real photos (with `--fold`, only the photos `real_crops --fold` left out), and every mistake |
 | Export | `pipeline.export_models` | `frontend/assets/ml/`: both TFLite models; `frontend/src/recognition/model-info.json`: the guide frame, regions, classes and input sizes; `parity.json`: sampled Python inputs the app's tests compare against |
 
 `labels.json` lists both models' classes in output order. Under `cards` it maps every `<position>:<species>@<ball>` to the card ids printed with it.

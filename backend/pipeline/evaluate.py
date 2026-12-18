@@ -6,9 +6,10 @@ lines the Gym up with it; here the photo is warped so the Gym's corners land on 
 region, optionally a little off (`--jitter`, as a hand would hold it), and the five regions go
 through the models exactly as the synthetic images did.
 
-Usage: uv run python -m pipeline.evaluate [--jitter N] [--seed S] [--samples DIR]
+Usage: uv run python -m pipeline.evaluate [--jitter N] [--seed S] [--samples DIR] [--fold N]
 Prints accuracy per model and position and every mistake. With --samples, the cut regions of each
-photo are saved there as images, to see what the models saw.
+photo are saved there as images, to see what the models saw. With --fold N, only the photos that
+pipeline.real_crops --fold N kept out of training are measured.
 """
 
 from __future__ import annotations
@@ -130,6 +131,11 @@ def main(argv: list[str] | None = None, photos: Path = PHOTOS, models: Path = MO
         print(f"no {path}: run uv run python -m pipeline.label_photos")
         return 1
     labels = json.loads(path.read_text())
+    if "--fold" in args:
+        from pipeline.real_crops import held_out, usable
+
+        labels = held_out(usable(labels), int(args[args.index("--fold") + 1]))
+        print(f"{len(labels)} held-out photos")
     species, balls = Model(models / "species"), Model(models / "balls")
     results = evaluate(labels, photos, species, balls, jitter, seed, samples)
     report(results)
