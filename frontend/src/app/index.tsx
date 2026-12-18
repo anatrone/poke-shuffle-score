@@ -8,6 +8,7 @@ import { HistoryPill } from '@/components/history-pill';
 import { GlassButton, MossButton } from '@/components/round-buttons';
 import { sortedGames, useGameStore, type SavedGame } from '@/store';
 import { formatDateTime } from '@/ui/format';
+import { MAX_CONTENT_WIDTH } from '@/ui/responsive';
 import { colors, font, spacing } from '@/ui/theme';
 
 export default function HomeScreen() {
@@ -102,7 +103,14 @@ const styles = StyleSheet.create({
     textShadowRadius: 6,
   },
   history: { flex: 1 },
-  historyContent: { paddingHorizontal: spacing.lg, gap: spacing.sm, paddingBottom: spacing.md },
+  historyContent: {
+    width: '100%',
+    maxWidth: MAX_CONTENT_WIDTH,
+    alignSelf: 'center',
+    paddingHorizontal: spacing.lg,
+    gap: spacing.sm,
+    paddingBottom: spacing.md,
+  },
   empty: {
     color: colors.text,
     textAlign: 'center',

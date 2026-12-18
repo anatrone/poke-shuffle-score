@@ -36,6 +36,14 @@ describe('home', () => {
     expect(await screen.findByLabelText('Bia, 0 pontos')).toBeTruthy();
   });
 
+  it('shows two players in a history pill and counts the rest', async () => {
+    seed(createGame(['Ana', 'Bia', 'Caio', 'Duda', 'Edu']));
+    await renderRouter('./src/app', { initialUrl: '/' });
+    expect(screen.getByText('+3')).toBeTruthy();
+    expect(screen.getByLabelText('e mais 3')).toBeTruthy();
+    expect(screen.queryByText(/Caio/)).toBeNull();
+  });
+
   it('cannot go back to a game when there is none', async () => {
     await renderRouter('./src/app', { initialUrl: '/' });
     expect(screen.getByLabelText('Voltar à última contagem')).toBeDisabled();
@@ -44,7 +52,7 @@ describe('home', () => {
   it('opens About from the copyright button', async () => {
     await renderRouter('./src/app', { initialUrl: '/' });
     await fireEvent.press(screen.getByLabelText('Sobre'));
-    expect(await screen.findByText(/Daniel Sas/)).toBeTruthy();
+    expect(await screen.findByText('App de pontuação')).toBeTruthy();
   });
 });
 
@@ -69,6 +77,37 @@ describe('glossary', () => {
     expect(screen.getByText('Nenhuma carta com esses filtros.')).toBeTruthy();
   });
 
+  it('shows the details of a card: types and its code', async () => {
+    await renderRouter('./src/app', { initialUrl: '/card/es01' });
+    expect(screen.getByText('Mew / Mewtwo')).toBeTruthy();
+    expect(screen.getByText('Cartas promocionais')).toBeTruthy();
+    expect(screen.getByText('Esquerda e direita')).toBeTruthy();
+    expect(screen.getByText('Dragão')).toBeTruthy();
+    expect(screen.getByText('Código')).toBeTruthy();
+    expect(screen.getByText('ES01')).toBeTruthy();
+  });
+
+  it('says so when the card does not exist', async () => {
+    await renderRouter('./src/app', { initialUrl: '/card/nope' });
+    expect(screen.getByText('Carta não encontrada.')).toBeTruthy();
+  });
+
+  it('filters by type and clears every filter at once', async () => {
+    await renderRouter('./src/app', { initialUrl: '/glossary' });
+    expect(screen.queryByLabelText('Limpar filtros')).toBeNull();
+
+    await fireEvent.press(screen.getByLabelText('Dragão'));
+    expect(screen.getByText('1 carta')).toBeTruthy();
+    expect(screen.getByLabelText('Mew e Mewtwo (es01)')).toBeTruthy();
+
+    await fireEvent.press(screen.getByLabelText('Esquerda e direita'));
+    expect(screen.getByLabelText('Esquerda e direita')).toBeChecked();
+    await fireEvent.press(screen.getByLabelText('Limpar filtros'));
+    expect(screen.getByText(label(ENTRIES))).toBeTruthy();
+    expect(screen.getByLabelText('Dragão')).not.toBeChecked();
+    expect(screen.getByLabelText('Esquerda e direita')).not.toBeChecked();
+  });
+
   it('opens a card full screen', async () => {
     await renderRouter('./src/app', { initialUrl: '/glossary' });
     await act(async () => {
@@ -77,6 +116,12 @@ describe('glossary', () => {
     expect(screen.getByText('1 carta (3 com as cópias)')).toBeTruthy();
     await fireEvent.press(screen.getByLabelText('Equipe Rocket (067)'));
     expect(await screen.findByLabelText('Carta Equipe Rocket')).toBeTruthy();
-    expect(screen.getByText(/Liga Kanto · Outras · 3 cópias \(067, 068, 069\)/)).toBeTruthy();
+    expect(screen.getByText('Liga Kanto')).toBeTruthy();
+    expect(screen.getByText('Outras')).toBeTruthy();
+    expect(screen.getByText('3 cópias')).toBeTruthy();
+    for (const code of ['067', '068', '069']) expect(screen.getByText(code)).toBeTruthy();
+
+    await fireEvent.press(screen.getByLabelText('Voltar'));
+    expect(await screen.findByLabelText('Buscar carta')).toBeTruthy();
   });
 });

@@ -1,7 +1,7 @@
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { colors } from '@/ui/theme';
+import { colors, font, radius, spacing } from '@/ui/theme';
 
 import type { IconName } from './buttons';
 
@@ -43,7 +43,48 @@ export function MossButton({ icon, label, onPress, disabled }: Props) {
   );
 }
 
+/** Full-width pill button over the painting: golden when primary, glass otherwise. */
+export function PillButton({ icon, label, onPress, disabled, primary }: Props & { primary?: boolean }) {
+  const gold = primary && !disabled;
+  const fg = gold ? colors.onPrimary : disabled ? colors.textMuted : colors.text;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: !!disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.pill,
+        gold && styles.pillPrimary,
+        disabled && styles.disabled,
+        pressed && styles.pressed,
+      ]}>
+      <MaterialCommunityIcons name={icon} size={22} color={fg} />
+      <Text style={[styles.pillText, { color: fg }]}>{label}</Text>
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
+  pill: {
+    alignSelf: 'stretch',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.sm,
+    minHeight: 52,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.md,
+    borderRadius: radius.pill,
+    backgroundColor: colors.glass,
+    borderWidth: 1,
+    borderColor: colors.glassBorder,
+  },
+  pillPrimary: { backgroundColor: colors.primary, borderColor: colors.primary },
+  pillText: { fontSize: font.body + 1, fontWeight: '700', flexShrink: 1, textAlign: 'center' },
+  // a faded gold button would vanish over the painting: a disabled one turns to glass
+  disabled: { borderStyle: 'dashed' },
   glass: {
     width: 52,
     height: 52,

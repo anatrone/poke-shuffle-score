@@ -11,6 +11,14 @@ export const KIND_LABELS: Record<CardKindFilter, string> = {
   other: 'Outras',
 };
 
+/** What the kind buttons say under their drawing. */
+export const KIND_SHORT_LABELS: Record<CardKindFilter, string> = {
+  gym: 'Inteiras',
+  vertical: 'Cima/baixo',
+  horizontal: 'Lados',
+  other: 'Outras',
+};
+
 export const TYPE_LABELS: Record<string, string> = {
   agua: 'Água',
   dragao: 'Dragão',

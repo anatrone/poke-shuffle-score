@@ -5,7 +5,7 @@ navy background with a faint pattern. The logo is cut out with an alpha matte, s
 on the pattern (icons) or on a plain colour (splash, themed icon).
 
 Writes frontend/assets/images/{icon,android-icon-foreground,android-icon-background,
-android-icon-monochrome,splash-icon,favicon}.png.
+android-icon-monochrome,splash-icon,favicon,logo}.png; logo is the bare logo, for screens.
 
 Usage: uv run python -m pipeline.export_app_icon [--check]
 With --check nothing is written; the exit code is 1 when an output is missing or stale.
@@ -38,6 +38,7 @@ ICON = 1024
 SPLASH = 1024
 LOGO_IN_SPLASH = 0.58
 FAVICON = 48
+LOGO_WIDTH = 900  # the bare logo, shown about 300dp wide at 3x density
 # The cover's pattern repeats across the top rows, above the logo.
 PATTERN_ROWS = 420
 # Colour distance from the navy that marks logo pixels.
@@ -141,6 +142,7 @@ def render(image: np.ndarray) -> dict[str, np.ndarray]:
             (FAVICON, FAVICON),
             interpolation=cv2.INTER_AREA,
         ),
+        "logo": fit(logo, LOGO_WIDTH),
     }
 
 

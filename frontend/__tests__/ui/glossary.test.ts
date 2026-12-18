@@ -1,5 +1,6 @@
 import { CatalogIndex, catalog } from '@/catalog';
 import { copiesIn, countLabel, filterGlossary, glossaryEntries, toggle, typesIn, TYPE_LABELS } from '@/ui/glossary';
+import { TYPE_ICONS } from '@/ui/support';
 
 const index = new CatalogIndex();
 const entries = glossaryEntries(index);
@@ -81,5 +82,12 @@ describe('glossary', () => {
     expect(countLabel(1, 1)).toBe('1 carta');
     expect(countLabel(4, 4)).toBe('4 cartas');
     expect(countLabel(12, 30)).toBe('12 cartas (30 com as cópias)');
+  });
+});
+
+describe('type icons', () => {
+  it('has a badge for every type in the catalog', () => {
+    const types = typesIn(glossaryEntries(new CatalogIndex()));
+    expect(types.filter((t) => TYPE_ICONS[t] == null)).toEqual([]);
   });
 });
