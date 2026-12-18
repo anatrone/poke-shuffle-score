@@ -2,11 +2,10 @@ import { DarkTheme, ThemeProvider } from 'expo-router';
 import { Stack } from 'expo-router/stack';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { DisclaimerGate } from '@/components/disclaimer-gate';
-import { useGameStore } from '@/store';
+import { SplashOverlay } from '@/components/splash-overlay';
 import { colors } from '@/ui/theme';
 
 SplashScreen.preventAutoHideAsync();
@@ -24,11 +23,6 @@ const theme = {
 };
 
 export default function RootLayout() {
-  const hydrated = useGameStore((s) => s.hydrated);
-  useEffect(() => {
-    if (hydrated) SplashScreen.hideAsync();
-  }, [hydrated]);
-
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <ThemeProvider value={theme}>
@@ -45,6 +39,7 @@ export default function RootLayout() {
           <Stack.Screen name="disclaimer" options={{ title: 'Aviso legal', presentation: 'modal' }} />
         </Stack>
         <DisclaimerGate />
+        <SplashOverlay />
       </ThemeProvider>
     </GestureHandlerRootView>
   );

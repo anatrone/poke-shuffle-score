@@ -71,6 +71,9 @@
     },
     "setupFiles": [
       "<rootDir>/test-utils/jest-setup.ts"
+    ],
+    "setupFilesAfterEnv": [
+      "<rootDir>/test-utils/skip-splash.ts"
     ]
   }
 }

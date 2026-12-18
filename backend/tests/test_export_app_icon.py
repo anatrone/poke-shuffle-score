@@ -61,11 +61,9 @@ def test_monochrome_is_white_and_shows_the_bright_parts_only(images):
     assert visible.sum() < 0.8 * foreground.sum()
 
 
-def test_app_json_backgrounds_match_the_cover(images):
+def test_app_json_icon_background_matches_the_cover(images):
     expo = json.loads((eai.ROOT / "frontend" / "app.json").read_text())["expo"]
-    splash = next(p[1] for p in expo["plugins"] if isinstance(p, list) and p[0] == "expo-splash-screen")
     assert expo["android"]["adaptiveIcon"]["backgroundColor"] == eai.BACKGROUND_HEX
-    assert splash["backgroundColor"] == eai.BACKGROUND_HEX
     b, g, r = eai.background_colour(eai.load())
     assert f"#{int(r):02X}{int(g):02X}{int(b):02X}" == eai.BACKGROUND_HEX
 
