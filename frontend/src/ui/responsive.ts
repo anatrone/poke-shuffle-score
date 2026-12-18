@@ -28,3 +28,7 @@ export function cardDisplayWidth(width: number, height: number, ratio: number, m
   const byHeight = (height - CARD_CHROME) / ratio;
   return Math.max(160, Math.min(byWidth, byHeight));
 }
+
+
+/** Gyms across a player's field. The field keeps the content width, so three fit any screen. */
+export const FIELD_COLUMNS = 3;

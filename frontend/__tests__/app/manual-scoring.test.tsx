@@ -1,9 +1,10 @@
 import { act, fireEvent, screen, within } from '@testing-library/react-native';
 import { renderRouter } from 'expo-router/testing-library';
-import { Alert, type AlertButton } from 'react-native';
+import { Alert, type AlertButton, Dimensions, StyleSheet } from 'react-native';
 
 import { catalog } from '@/catalog';
 import { addHost, addToSlot, createGame, useGameStore, type SavedGame } from '@/store';
+import { cellWidth, MAX_CONTENT_WIDTH } from '@/ui/responsive';
 
 // The first render loads every route, which can take a few seconds on CI runners.
 jest.setTimeout(30_000);
@@ -129,6 +130,11 @@ describe('field and gym editor', () => {
     const { game } = sampleGame();
     await renderRouter('./src/app', { initialUrl: `/game/${game.id}` });
     expect(screen.getByLabelText('Ginásio de Pewter, 5 pontos')).toBeTruthy();
+    // three gyms across: the tiles share the row's width
+    const { width } = Dimensions.get('window');
+    const row = Math.min(width, MAX_CONTENT_WIDTH + 32);
+    const tile = StyleSheet.flatten(screen.getByLabelText('Adicionar Ginásio').props.style);
+    expect(tile.width).toBeCloseTo(cellWidth(row, 3, 16, 8));
     await fireEvent.press(screen.getByLabelText('Aumentar no Pokécentro'));
     await fireEvent.press(screen.getByLabelText('Aumentar no Pokécentro'));
     await fireEvent.press(screen.getByLabelText('Diminuir no Pokécentro'));
@@ -138,7 +144,8 @@ describe('field and gym editor', () => {
     expect(useGameStore.getState().games[game.id].players[0].pokecentro).toEqual({ cardId: 'pc06', cards: 1 });
     expect(screen.getByLabelText('Ana, 7 pontos')).toBeTruthy();
     await fireEvent.press(screen.getByLabelText('Bia, 0 pontos'));
-    expect(screen.getByText('Bia')).toBeTruthy();
+    expect(screen.getByLabelText('Opções de Bia')).toBeTruthy();
+    expect(screen.getByText('0 Ginásios no campo')).toBeTruthy();
   });
 
   it('adds, renames and removes players', async () => {

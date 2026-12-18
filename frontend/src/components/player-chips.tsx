@@ -37,7 +37,7 @@ export function PlayerChips({ players, scores, selectedId, onSelect }: Props) {
 }
 
 const styles = StyleSheet.create({
-  row: { gap: spacing.sm, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm },
+  row: { gap: spacing.sm, paddingHorizontal: spacing.lg, paddingVertical: spacing.xs, alignItems: 'center' },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -45,13 +45,13 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
     paddingHorizontal: spacing.md,
     borderRadius: radius.pill,
-    backgroundColor: colors.surfaceAlt,
+    backgroundColor: colors.glass,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: colors.glassBorder,
     maxWidth: 200,
   },
   selected: { backgroundColor: colors.primary, borderColor: colors.primary },
-  name: { color: colors.text, fontSize: font.body, fontWeight: '600', flexShrink: 1 },
+  name: { color: colors.text, fontSize: font.body, fontWeight: '700', flexShrink: 1 },
   points: { color: colors.primary, fontSize: font.body, fontWeight: '800' },
   selectedText: { color: colors.onPrimary },
 });
