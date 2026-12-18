@@ -1,6 +1,15 @@
-import { manualImages } from '@/catalog/images';
-import { ImageViewer } from '@/components/image-viewer';
+import { Stack, useRouter } from 'expo-router';
+
+import { DisclaimerContent } from '@/components/disclaimer-content';
+import { ForestPage } from '@/components/forest-page';
+import { GlassButton } from '@/components/round-buttons';
 
 export default function DisclaimerScreen() {
-  return <ImageViewer source={manualImages.disclaimer} label="Aviso legal do Pokémon Shuffle" />;
+  const router = useRouter();
+  return (
+    <ForestPage top={<GlassButton icon="arrow-left" label="Voltar" onPress={() => router.back()} />}>
+      <Stack.Screen options={{ headerShown: false }} />
+      <DisclaimerContent />
+    </ForestPage>
+  );
 }

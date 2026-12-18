@@ -38,3 +38,19 @@ describe('about', () => {
     expect(await screen.findByLabelText('Nova contagem')).toBeTruthy();
   });
 });
+
+describe('legal notice', () => {
+  it('is written out, with the reskin note and the legal text, and goes back', async () => {
+    await renderRouter('./src/app', { initialUrl: '/about' });
+    await fireEvent.press(screen.getByLabelText('Ver aviso legal'));
+    expect(await screen.findByText('Aviso legal')).toBeTruthy();
+    expect(screen.getByText('Daniel Sas')).toBeTruthy();
+    expect(screen.getByText('@sas_')).toBeTruthy();
+    expect(screen.getByText(/entre em contato para que as medidas necessárias/)).toBeTruthy();
+    // titles in italics, as on the printed notice
+    const italic = screen.getAllByText('Forest Shuffle').concat(screen.getAllByText('skin'));
+    for (const run of italic) expect(run).toHaveStyle({ fontStyle: 'italic' });
+    await fireEvent.press(screen.getByLabelText('Voltar'));
+    expect(await screen.findByText('App de pontuação')).toBeTruthy();
+  });
+});

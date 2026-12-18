@@ -45,16 +45,17 @@ describe('first launch', () => {
   it('shows the disclaimer once, until accepted', async () => {
     useGameStore.setState({ disclaimerAccepted: false });
     await renderRouter('./src/app', { initialUrl: '/' });
-    expect(screen.getByText('Aviso')).toBeTruthy();
+    expect(screen.getByText('Aviso legal')).toBeTruthy();
+    expect(screen.getByText(/liberdades quanto às classes/)).toBeTruthy();
     await fireEvent.press(screen.getByLabelText('Entendi'));
     expect(useGameStore.getState().disclaimerAccepted).toBe(true);
-    expect(screen.queryByText('Aviso')).toBeNull();
+    expect(screen.queryByText('Aviso legal')).toBeNull();
   });
 
   it('waits for saved data before deciding', async () => {
     useGameStore.setState({ disclaimerAccepted: false, hydrated: false });
     await renderRouter('./src/app', { initialUrl: '/' });
-    expect(screen.queryByText('Aviso')).toBeNull();
+    expect(screen.queryByText('Aviso legal')).toBeNull();
   });
 });
 
@@ -271,9 +272,10 @@ describe('about, disclaimer and support', () => {
     await renderRouter('./src/app', { initialUrl: '/' });
     await fireEvent.press(screen.getByLabelText('Sobre'));
     expect((await screen.findAllByText(/Daniel Sas/)).length).toBeGreaterThan(0);
-    expect(screen.queryByLabelText('Aviso legal do Pokémon Shuffle')).toBeNull();
+    expect(screen.queryByText(/liberdades quanto às classes/)).toBeNull();
     await fireEvent.press(screen.getByLabelText('Ver aviso legal'));
-    expect(await screen.findByLabelText('Aviso legal do Pokémon Shuffle')).toBeTruthy();
+    expect(await screen.findByText(/liberdades quanto às classes/)).toBeTruthy();
+    expect(screen.getByText(/não é afiliado, endossado ou licenciado/)).toBeTruthy();
   });
 
   it('shows the support card', async () => {
